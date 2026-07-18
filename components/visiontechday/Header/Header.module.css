@@ -1,0 +1,434 @@
+/* ==========================================================
+   VISION TECH DAY — HEADER
+========================================================== */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  border-bottom: 1px solid transparent;
+  background: rgba(2, 7, 19, 0.22);
+  transition:
+    background var(--vtd-transition-default),
+    border-color var(--vtd-transition-default),
+    box-shadow var(--vtd-transition-default),
+    backdrop-filter var(--vtd-transition-default);
+}
+
+.headerScrolled {
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+  background: rgba(2, 7, 19, 0.88);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.container {
+  width: min(1248px, calc(100% - 48px));
+  min-height: 88px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 32px;
+}
+
+/* ==========================================================
+   LOGO
+========================================================== */
+
+.logoButton {
+  width: max-content;
+
+  height: 52px;
+
+  padding: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  border: 0;
+
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.logo {
+  display: block;
+
+  width: 170px;
+  height: auto;
+
+  object-fit: contain;
+
+ margin-top: 0;
+
+  transition:
+    transform var(--vtd-transition-default),
+    opacity var(--vtd-transition-default);
+}
+
+.logoButton:hover .logo {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.logoButton:focus-visible {
+  outline: 3px solid rgba(96, 165, 250, 0.45);
+  outline-offset: 8px;
+  border-radius: 10px;
+}
+
+/* ==========================================================
+   NAVEGAÇÃO
+========================================================== */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 2.5vw, 40px);
+}
+
+.navigationLink {
+  position: relative;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.77rem;
+  font-weight: 750;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color var(--vtd-transition-fast),
+    transform var(--vtd-transition-fast);
+}
+
+.navigationLink::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 2px;
+  border-radius: var(--vtd-radius-pill);
+  background: var(--vtd-gradient-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--vtd-transition-default);
+}
+
+.navigationLink:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.navigationLink:hover::after {
+  transform: scaleX(1);
+}
+
+.navigationLink:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.55);
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+/* ==========================================================
+   AÇÕES
+========================================================== */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.cta,
+.mobileCta {
+  height: 52px;
+  padding: 0 27px;
+  border: 0;
+  border-radius: var(--vtd-radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--vtd-primary-hover),
+    var(--vtd-primary),
+    #3b82f6
+  );
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 13px 32px rgba(37, 99, 235, 0.26);
+  transition:
+    transform var(--vtd-transition-default),
+    box-shadow var(--vtd-transition-default),
+    filter var(--vtd-transition-default);
+}
+
+.cta:hover,
+.mobileCta:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 18px 42px rgba(37, 99, 235, 0.38);
+}
+
+.cta:focus-visible,
+.mobileCta:focus-visible {
+  outline: 3px solid rgba(96, 165, 250, 0.45);
+  outline-offset: 4px;
+}
+
+.mobileCta {
+  display: none;
+}
+
+/* ==========================================================
+   MENU MOBILE
+========================================================== */
+
+.menuButton {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--vtd-border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.menuButton:focus-visible {
+  outline: 3px solid rgba(96, 165, 250, 0.45);
+  outline-offset: 4px;
+}
+
+.menuIcon {
+  position: relative;
+  width: 22px;
+  height: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.menuIcon span {
+  width: 100%;
+  height: 2px;
+  border-radius: var(--vtd-radius-pill);
+  background: currentColor;
+  transition:
+    transform var(--vtd-transition-default),
+    opacity var(--vtd-transition-default);
+}
+
+.menuIconOpen span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menuIconOpen span:nth-child(2) {
+  opacity: 0;
+}
+
+.menuIconOpen span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ==========================================================
+   DESKTOP MENOR
+========================================================== */
+
+@media (max-width: 1160px) {
+  .container {
+    grid-template-columns: 220px 1fr 190px;
+    gap: 20px;
+  }
+
+  .navigation {
+    gap: 20px;
+  }
+
+  .navigationLink {
+    font-size: 0.7rem;
+  }
+
+  .logo {
+    width: 145px;
+  }
+}
+
+/* ==========================================================
+   TABLET E MOBILE
+========================================================== */
+
+@media (max-width: 900px) {
+  .header,
+  .headerScrolled {
+    border-bottom-color: rgba(255, 255, 255, 0.07);
+    background: rgba(2, 7, 19, 0.92);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .container {
+  width: 92%;
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+  .logo {
+    width: 138px;
+  }
+
+  .navigation {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    left: 0;
+    z-index: 10;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    border: 1px solid var(--vtd-border);
+    border-radius: 22px;
+    background: rgba(5, 13, 30, 0.98);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition:
+      opacity var(--vtd-transition-default),
+      visibility var(--vtd-transition-default),
+      transform var(--vtd-transition-default);
+  }
+
+  .navigationOpen {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .navigationLink {
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 12px;
+    color: var(--vtd-text);
+    font-size: 0.78rem;
+    text-align: left;
+  }
+
+  .navigationLink::after {
+    display: none;
+  }
+
+  .navigationLink:hover {
+    transform: none;
+    background: rgba(59, 130, 246, 0.09);
+  }
+
+  .actions {
+    gap: 10px;
+  }
+
+  .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 180px;
+  height: 52px;
+
+  padding-top: 2px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: linear-gradient(135deg, #245eea 0%, #3886ff 100%);
+
+  color: #fff;
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  box-sizing: border-box;
+}
+  .mobileCta {
+    width: 100%;
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+/* ==========================================================
+   MOBILE PEQUENO
+========================================================== */
+
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+    height: 72px;
+  }
+
+  .logo {
+    width: 126px;
+  }
+
+  .navigation {
+    top: calc(100% + 8px);
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .menuButton {
+    width: 44px;
+    height: 44px;
+  }
+}
+.navigationLink,
+.cta,
+.mobileCta {
+  text-decoration: none;
+}
+
+.navigationLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

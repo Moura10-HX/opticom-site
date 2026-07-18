@@ -1,0 +1,40 @@
+/* ==========================================================
+   VISION TECH DAY — BASE THEME
+========================================================== */
+
+.vtdTheme {
+  position: relative;
+  min-height: 100vh;
+  background: var(--vtd-bg);
+  color: var(--vtd-text);
+  isolation: isolate;
+}
+
+.vtdTheme,
+.vtdTheme * {
+  box-sizing: border-box;
+}
+
+.vtdTheme button,
+.vtdTheme input,
+.vtdTheme textarea,
+.vtdTheme select {
+  font: inherit;
+}
+
+.vtdTheme button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vtdTheme img {
+  max-width: 100%;
+}
+
+.vtdTheme ::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #ffffff;
+}
+
+.vtdTheme a {
+  color: inherit;
+}

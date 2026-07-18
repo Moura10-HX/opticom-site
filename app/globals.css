@@ -183,3 +183,14 @@ ol {
     transition-duration: 0.01ms !important;
   }
 }
+html {
+  scroll-behavior: smooth;
+}
+
+#evento,
+#palestrantes,
+#programacao,
+#informacoes,
+#inscricao {
+  scroll-margin-top: 96px;
+}

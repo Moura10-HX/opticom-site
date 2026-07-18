@@ -1,0 +1,96 @@
+/* ==========================================================
+   VISION TECH DAY — DESIGN TOKENS
+   Escopo isolado do restante do site Opticom
+========================================================== */
+
+.vtdTheme {
+  /* Cores principais */
+  --vtd-primary: #2563eb;
+  --vtd-primary-hover: #1d4ed8;
+  --vtd-primary-light: #59b7ff;
+  --vtd-secondary: #38bdf8;
+
+  /* Fundos */
+  --vtd-bg: #030816;
+  --vtd-bg-secondary: #071224;
+  --vtd-surface: #0b162a;
+  --vtd-card: #0e1c35;
+
+  /* Glass */
+  --vtd-glass: rgba(255, 255, 255, 0.05);
+  --vtd-glass-strong: rgba(255, 255, 255, 0.08);
+
+  /* Bordas */
+  --vtd-border: rgba(255, 255, 255, 0.08);
+  --vtd-border-strong: rgba(255, 255, 255, 0.14);
+  --vtd-border-blue: rgba(59, 130, 246, 0.28);
+
+  /* Textos */
+  --vtd-title: #ffffff;
+  --vtd-text: #cbd5e1;
+  --vtd-text-soft: #94a3b8;
+  --vtd-text-blue: #8ec5ff;
+
+  /* Container */
+  --vtd-container: 1400px;
+
+  /* Espaçamentos */
+  --vtd-space-xs: 8px;
+  --vtd-space-sm: 16px;
+  --vtd-space-md: 24px;
+  --vtd-space-lg: 40px;
+  --vtd-space-xl: 64px;
+  --vtd-space-2xl: 96px;
+  --vtd-space-3xl: 140px;
+
+  /* Bordas arredondadas */
+  --vtd-radius-sm: 12px;
+  --vtd-radius-md: 18px;
+  --vtd-radius-lg: 24px;
+  --vtd-radius-xl: 32px;
+  --vtd-radius-pill: 999px;
+
+  /* Sombras */
+  --vtd-shadow-card: 0 18px 45px rgba(0, 0, 0, 0.2);
+  --vtd-shadow-blue: 0 20px 60px rgba(37, 99, 235, 0.3);
+  --vtd-shadow-button: 0 24px 60px rgba(37, 99, 235, 0.4);
+
+  /* Blur */
+  --vtd-blur-glass: 18px;
+  --vtd-blur-glow: 140px;
+
+  /* Tipografia */
+  --vtd-fs-hero: clamp(4.5rem, 8vw, 7rem);
+  --vtd-fs-display: clamp(2.8rem, 5vw, 3.5rem);
+  --vtd-fs-h1: clamp(2.4rem, 4vw, 3rem);
+  --vtd-fs-h2: clamp(2rem, 3vw, 2.2rem);
+  --vtd-fs-h3: 1.6rem;
+  --vtd-fs-body: 1.08rem;
+  --vtd-fs-small: 0.92rem;
+
+  /* Gradientes */
+  --vtd-gradient-primary:
+    linear-gradient(
+      90deg,
+      #59b7ff,
+      #3b82f6,
+      #2563eb
+    );
+
+  --vtd-gradient-background:
+    radial-gradient(
+      circle at top right,
+      rgba(37, 99, 235, 0.18),
+      transparent 40%
+    ),
+    linear-gradient(
+      180deg,
+      #030816 0%,
+      #040b1d 100%
+    );
+
+  /* Transições */
+  --vtd-transition-fast: 180ms ease;
+  --vtd-transition-default: 280ms ease;
+  --vtd-transition-slow: 500ms ease;
+}
