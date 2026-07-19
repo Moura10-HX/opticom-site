@@ -1,3 +1,5 @@
+"use client";
+
 import {
   CalendarDays,
   Clock3,
@@ -5,17 +7,36 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-import { FaInstagram } from "react-icons/fa";
-
 import styles from "./Location.module.css";
 
 const mapsUrl =
   "https://www.google.com/maps/search/?api=1&query=Av.+Tiradentes,+501,+Londrina,+PR";
 
-const whatsappShareUrl =
-  "https://wa.me/?text=Participe%20do%20Vision%20Tech%20Day%202026%20em%20Londrina!";
-
 export default function Location() {
+  const shareWhatsApp = () => {
+    const message = encodeURIComponent(
+      `🚀 Vamos juntos para o Vision Tech Day 2026!
+
+A Opticom preparou um evento exclusivo para empresários, gestores e profissionais do mercado óptico.
+
+📅 01 de agosto de 2026
+🕑 14h00
+📍 Auditório do Twin Towers
+Av. Tiradentes, 501
+Londrina - PR
+
+✅ Faça sua inscrição gratuita:
+
+https://www.opticom.com.br/visiontechday#inscricao`
+    );
+
+    window.open(
+      `https://wa.me/?text=${message}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
   return (
     <section
       className={styles.section}
@@ -67,6 +88,7 @@ export default function Location() {
 
               <div>
                 <small>Local</small>
+
                 <strong>
                   Av. Tiradentes, 501
                   <br />
@@ -85,8 +107,17 @@ export default function Location() {
             >
               Ver no mapa
             </a>
+            <a
+            className={styles.whatsappButton}
+            href="https://wa.me/554333250600?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20o%20Vision%20Tech%20Day%202026."
+             target="_blank"
+            rel="noreferrer"
+            >
+           <MessageCircle aria-hidden="true" />
+            <span>Mais informações</span>
+          </a>
           </div>
-
+          
           <div className={styles.mapWrapper}>
             <iframe
               className={styles.map}
@@ -98,35 +129,22 @@ export default function Location() {
           </div>
 
           <div className={styles.share}>
-            <h3>Compartilhe este evento</h3>
+            <h3>Convide um amigo</h3>
 
             <p>
-              Convide colegas e amigos para participar deste grande
-              encontro.
+              Para estar com você nesta expriência.
+              Compartilhe agora no botão abaixo!
             </p>
 
-            <div className={styles.shareButtons}>
-              <a
-                href={whatsappShareUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Compartilhar no WhatsApp"
-              >
-                <MessageCircle aria-hidden="true" />
-                <span>WhatsApp</span>
-              </a>
-
-              <a
-                href="https://www.instagram.com/opticomlab/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram da Opticom"
-              >
-                <FaInstagram aria-hidden="true" />
-                <span>Instagram</span>
-              </a>
-
-            </div>
+            <button
+              type="button"
+              className={styles.inviteButton}
+              onClick={shareWhatsApp}
+              aria-label="Convidar um amigo pelo WhatsApp"
+            >
+              <MessageCircle aria-hidden="true" />
+              <span>CONVIDAR UM AMIGO</span>
+            </button>
           </div>
         </div>
       </div>

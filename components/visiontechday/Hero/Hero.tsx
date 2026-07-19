@@ -173,11 +173,11 @@ export default function Hero() {
             />
 
             <EventInfo
-              icon={<LocationIcon />}
-              label="Local"
-              value="Twin Towers"
-              detail="Av. Tiradentes, 501 • Londrina"
-            />
+          icon={<LocationIcon />}
+          label="Local"
+          value="Twin Towers"
+           detail="Av. Tiradentes, 501"
+          />
           </div>
 
           <div className={styles.actions}>

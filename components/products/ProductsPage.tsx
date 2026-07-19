@@ -384,7 +384,7 @@ function ProductsHeader() {
           aria-label="Opticom Laboratório Óptico - Página inicial"
         >
           <Image
-            src="/images/logo.svg"
+            src="/images/opticom-lab.svg"
             alt="Opticom Laboratório Óptico"
             width={220}
             height={72}
@@ -797,7 +797,7 @@ function ProductsFooter() {
           <p>
             Tecnologia, qualidade e precisão
             <br />
-            para enxergar o futuro.
+            a serviço da visão.
           </p>
 
           <div className={styles.socialLinks}>
