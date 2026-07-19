@@ -1339,7 +1339,7 @@ function Footer() {
         <div className={styles.footerBrand}>
           <div className={styles.footerLogoWrapper}>
             <Image
-              src="/images/logo.svg"
+              src="/images/opticom-lab.svg"
               alt="Opticom Laboratório Óptico"
               width={190}
               height={62}
@@ -1350,7 +1350,7 @@ function Footer() {
           <p>
             Tecnologia, qualidade e precisão
             <br />
-            para enxergar o futuro.
+            a serviço da visão.
           </p>
 
           <div className={styles.socialLinks}>
@@ -1363,8 +1363,13 @@ function Footer() {
               <InstagramIcon />
               </a>
 
-            <a href="#" aria-label="Facebook">
-              <FacebookIcon />
+            <a
+            href="https://www.facebook.com/share/1D1fem3L3N/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook da Opticom"
+            >
+            <FacebookIcon />
             </a>
 
             <a href="#" aria-label="LinkedIn">
@@ -1387,9 +1392,9 @@ function Footer() {
 
           <Link href="#">Lentes Progressivas</Link>
           <Link href="#">Lentes Monofocais</Link>
-          <Link href="#">Lentes Blue Light</Link>
-          <Link href="#">Lentes Fotossensíveis</Link>
-          <Link href="#">Lentes de Alto Índice</Link>
+          <Link href="#">Lentes Controle de Miopia</Link>
+          <Link href="#">Lentes Inteligentes</Link>
+          <Link href="#">Lentes Ocupacionais</Link>
           <Link href="#">Ver Todos</Link>
         </div>
 
@@ -1400,10 +1405,9 @@ function Footer() {
           <h3>TRATAMENTOS</h3>
 
           <Link href="#">Antirreflexo</Link>
-          <Link href="#">Filtro Azul</Link>
-          <Link href="#">Endurecido</Link>
-          <Link href="#">Hidrorrepelente</Link>
-          <Link href="#">Espelhado</Link>
+          <Link href="#">Blue Shield</Link>
+          <Link href="#">Sun Active</Link>
+          <Link href="#">Polarizado</Link>
           <Link href="#">Ver todos</Link>
         </div>
 
@@ -1416,7 +1420,6 @@ function Footer() {
           <Link href="#">Quem Somos</Link>
           <Link href="#">Nossa História</Link>
           <Link href="#">Missão e Valores</Link>
-          <Link href="#">Estrutura</Link>
           <Link href="#">Trabalhe Conosco</Link>
         </div>
 
@@ -1431,7 +1434,18 @@ function Footer() {
             contato@opticom.com.br
           </a>
 
-          <span>Londrina - PR</span>
+          <a
+  href="https://www.google.com/maps/search/?api=1&query=Rua%20Bartolomeu%20Bueno%2C%20226%2C%20Vila%20Ipiranga%2C%20Londrina%2C%20PR"
+  target="_blank"
+  rel="noopener noreferrer"
+  className={styles.footerAddress}
+>
+  Rua Bartolomeu Bueno, 226
+  <br />
+  Vila Ipiranga — Londrina/PR
+  <br />
+  <strong>Ver localização no Google Maps</strong>
+</a>
           <span>Atendemos todo o Brasil</span>
         </div>
 
@@ -1471,7 +1485,6 @@ function Footer() {
           </form>
         </div>
       </div>
-
       <div className={styles.footerBottom}>
         <span>
           © 2026 Opticom Laboratório Óptico. Todos os direitos
@@ -1495,7 +1508,29 @@ export default function Opticom() {
   return (
     <div className={styles.site}>
       <Header />
+      <Link
+  href="/visiontechday"
+  className={styles.eventBanner}
+  aria-label="Inscreva-se gratuitamente no Vision Tech Day"
+>
+  <span className={styles.eventBannerTag}>
+    EVENTO GRATUITO
+  </span>
 
+  <span className={styles.eventBannerText}>
+    <strong>Vision Tech Day 2026</strong>
+    <span>01/08 • 14h • Londrina/PR</span>
+  </span>
+
+  <span className={styles.eventBannerCta}>
+    FAÇA SUA INSCRIÇÃO
+    <ArrowRightIcon className={styles.eventBannerIcon} />
+  </span>
+</Link>
+
+<main>
+  
+</main>
       <main>
         <HeroSection />
         <TrustBar />
