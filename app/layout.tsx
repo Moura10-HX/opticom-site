@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import MetaPixel from "@/components/MetaPixel";
 
 const siteTitle =
   "Opticom | Laboratório Óptico Especialista em Lentes FreeForm";
@@ -49,7 +50,13 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+
+  other: {
+  "facebook-domain-verification":
+    "43q6w8gt37vxmk15h77p4x687iwt0p",
+},
 };
+
 
 export default function RootLayout({
   children,
@@ -58,7 +65,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body>
+  {children}
+  <MetaPixel />
+</body>
     </html>
   );
 }
