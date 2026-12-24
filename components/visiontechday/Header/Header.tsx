@@ -136,21 +136,21 @@ export default function Header() {
           ))}
 
           <a
-            href="#inscricao"
+            href="/"
             className={styles.mobileCta}
             onClick={closeMenu}
           >
-            Quero participar
+            Site da Opticom
           </a>
         </nav>
 
         <div className={styles.actions}>
           <a
-            href="#inscricao"
+            href="/"
             className={styles.cta}
             onClick={closeMenu}
           >
-            Quero participar
+            Site da Opticom
           </a>
 
           <button

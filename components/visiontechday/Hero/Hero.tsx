@@ -81,13 +81,13 @@ function EventInfo({
 }
 
 export default function Hero() {
-  const scrollToRegistration = () => {
-    const registrationSection =
-      document.getElementById("inscricao");
+  const scrollToInformation = () => {
+    const informationSection =
+      document.getElementById("informacoes");
 
-    if (!registrationSection) return;
+    if (!informationSection) return;
 
-    registrationSection.scrollIntoView({
+    informationSection.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
@@ -121,7 +121,7 @@ export default function Hero() {
               aria-hidden="true"
             />
 
-            Evento exclusivo para o mercado óptico
+            Próxima edição • 2027
           </span>
 
           <h1
@@ -137,7 +137,7 @@ export default function Hero() {
             </span>
 
             <span className={styles.titleYear}>
-              2026
+              2027
             </span>
           </h1>
 
@@ -161,22 +161,22 @@ export default function Hero() {
             <EventInfo
               icon={<CalendarIcon />}
               label="Data"
-              value="01 de agosto"
-              detail="Sábado • 2026"
+              value="A definir"
+              detail="Edição 2027"
             />
 
             <EventInfo
               icon={<ClockIcon />}
               label="Horário"
-              value="14h00"
-              detail="Início do evento"
+              value="A definir"
+              detail="Em breve"
             />
 
             <EventInfo
           icon={<LocationIcon />}
           label="Local"
-          value="Twin Towers"
-           detail="Av. Tiradentes, 501"
+          value="A definir"
+           detail="Em breve"
           />
           </div>
 
@@ -184,14 +184,14 @@ export default function Hero() {
             <button
               type="button"
               className={styles.primaryButton}
-              onClick={scrollToRegistration}
+              onClick={scrollToInformation}
             >
-              <span>Quero participar</span>
+              <span>Saiba mais</span>
               <ArrowIcon />
             </button>
 
             <span className={styles.registrationNote}>
-              Inscrição gratuita • Vagas limitadas
+              Inscrições ainda não abertas
             </span>
           </div>
         </div>
@@ -252,26 +252,6 @@ export default function Hero() {
               </div>
             </div>
 
-            <span
-              className={styles.organizerDivider}
-              aria-hidden="true"
-            />
-
-            <div className={styles.organizer}>
-              <span className={styles.organizerLabel}>
-                Apoio
-              </span>
-
-              <div className={styles.logoWrapper}>
-                <Image
-                  src="/visiontechday/logos/fafiltec3.svg"
-                  alt="Fafiltec"
-                  width={235}
-                  height={82}
-                  className={styles.fafiltecLogo}
-                />
-              </div>
-            </div>
           </div>
         </div>
       </div>

@@ -776,6 +776,7 @@
 
   .visual {
     min-height: auto;
+    margin-top: 0;
   }
 
   .imageFrame {
@@ -806,6 +807,7 @@
 @media (max-width: 768px) {
   .hero {
     padding-top: 98px;
+    padding-bottom: 32px;
   }
 
   .container {
@@ -898,8 +900,8 @@
 
   .organizersWrapper {
     width: 92%;
-    margin-top: 38px;
-    transform: translateY(40%);
+    margin-top: 0;
+    transform: none;
   }
 
   .organizers {
@@ -976,7 +978,7 @@
   }
 
   .organizersWrapper {
-    transform: translateY(34%);
+    transform: none;
   }
 
   .opticomLogo,

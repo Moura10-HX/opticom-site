@@ -1421,6 +1421,7 @@ function Footer() {
           <Link href="#">Nossa História</Link>
           <Link href="#">Missão e Valores</Link>
           <Link href="#">Trabalhe Conosco</Link>
+          <Link href="/visiontechday">Vision Tech Day 2027</Link>
         </div>
 
         <div className={styles.footerColumn}>
@@ -1508,29 +1509,6 @@ export default function Opticom() {
   return (
     <div className={styles.site}>
       <Header />
-      <Link
-  href="/visiontechday"
-  className={styles.eventBanner}
-  aria-label="Inscreva-se gratuitamente no Vision Tech Day"
->
-  <span className={styles.eventBannerTag}>
-    EVENTO GRATUITO
-  </span>
-
-  <span className={styles.eventBannerText}>
-    <strong>Vision Tech Day 2026</strong>
-    <span>01/08 • 14h • Londrina/PR</span>
-  </span>
-
-  <span className={styles.eventBannerCta}>
-    FAÇA SUA INSCRIÇÃO
-    <ArrowRightIcon className={styles.eventBannerIcon} />
-  </span>
-</Link>
-
-<main>
-  
-</main>
       <main>
         <HeroSection />
         <TrustBar />
