@@ -20,8 +20,11 @@ export default function MetaPixel() {
       return;
     }
 
+    if (pathname === "/cadastro" || pathname.startsWith("/cadastro/")) return;
     window.fbq?.("track", "PageView");
   }, [pathname]);
+
+  if (pathname === "/cadastro" || pathname.startsWith("/cadastro/")) return null;
 
   return (
     <>
