@@ -60,7 +60,6 @@ export default function Retrospective() {
                   width={photo.width}
                   height={photo.height}
                   sizes={index === 0 ? "(max-width: 760px) 92vw, 66vw" : "(max-width: 760px) 46vw, 33vw"}
-                  unoptimized
                   className={styles.photoImage}
                 />
               </div>
@@ -92,7 +91,7 @@ export default function Retrospective() {
             <span aria-live="polite">{selected + 1} / {photos.length}</span>
             <button type="button" aria-label="Fechar galeria" onClick={() => dialogRef.current?.close()}>✕</button>
           </div>
-          <Image src={imageBase + photos[selected].file} alt={photos[selected].alt} width={photos[selected].width} height={photos[selected].height} unoptimized className={styles.viewerImage} />
+          <Image src={imageBase + photos[selected].file} alt={photos[selected].alt} width={photos[selected].width} height={photos[selected].height} sizes="(max-width: 760px) 92vw, 1000px" className={styles.viewerImage} />
           <div className={styles.viewerBottom}>
             <button type="button" aria-label="Foto anterior" onClick={() => changePhoto(-1)}>←</button>
             <p aria-live="polite">{photos[selected].caption}</p>
