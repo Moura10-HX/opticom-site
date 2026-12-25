@@ -3,52 +3,6 @@
 import Image from "next/image";
 import styles from "./Hero.module.css";
 
-type EventInfoProps = {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  detail: string;
-};
-
-function CalendarIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M7 2v3M17 2v3M3.5 9h17M5.5 4h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
-      <path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01" />
-    </svg>
-  );
-}
-
-function ClockIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3.5 2" />
-    </svg>
-  );
-}
-
-function LocationIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </svg>
-  );
-}
-
 function ArrowIcon() {
   return (
     <svg
@@ -58,25 +12,6 @@ function ArrowIcon() {
     >
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
-  );
-}
-
-function EventInfo({
-  icon,
-  label,
-  value,
-  detail,
-}: EventInfoProps) {
-  return (
-    <div className={styles.infoItem}>
-      <span className={styles.infoIcon}>{icon}</span>
-
-      <div className={styles.infoContent}>
-        <span className={styles.infoLabel}>{label}</span>
-        <strong>{value}</strong>
-        <small>{detail}</small>
-      </div>
-    </div>
   );
 }
 
@@ -153,32 +88,6 @@ export default function Hero() {
             conhecimentos e preparar seus negócios para o
             futuro.
           </p>
-
-          <div
-            className={styles.infoGrid}
-            aria-label="Informações do evento"
-          >
-            <EventInfo
-              icon={<CalendarIcon />}
-              label="Data"
-              value="A definir"
-              detail="Edição 2027"
-            />
-
-            <EventInfo
-              icon={<ClockIcon />}
-              label="Horário"
-              value="A definir"
-              detail="Em breve"
-            />
-
-            <EventInfo
-          icon={<LocationIcon />}
-          label="Local"
-          value="A definir"
-           detail="Em breve"
-          />
-          </div>
 
           <div className={styles.actions}>
             <button

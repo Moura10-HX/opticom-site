@@ -22,7 +22,7 @@ export default function UpcomingEdition() {
           </article>
           <article id="inscricao" className={styles.card}>
             <h3>Inscrições</h3>
-            <p>As inscrições ainda não estão abertas. A data de abertura será divulgada nesta página.</p>
+            <p>As inscrições ainda não estão abertas.</p>
           </article>
         </div>
         <Link className={styles.link} href="/">Voltar ao site da Opticom <span aria-hidden="true">→</span></Link>

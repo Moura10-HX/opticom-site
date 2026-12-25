@@ -1520,7 +1520,6 @@ function VisionTechDaySection() {
             <p>Tecnologia, conhecimento e visão de futuro para o mercado óptico.</p>
           </div>
           <div className={styles.eventAction}>
-            <span className={styles.eventStatus}>Data a definir</span>
             <Link href="/visiontechday" className={styles.eventLink}>
               Conheça o Vision Tech Day
               <ArrowRightIcon className={styles.eventArrow} />

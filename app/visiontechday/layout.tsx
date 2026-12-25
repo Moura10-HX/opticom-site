@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Vision Tech Day 2027",
 
   description:
-    "Conheça o Vision Tech Day 2027 e reveja os melhores momentos da primeira edição de 2026. A data e as inscrições serão anunciadas posteriormente.",
+    "Conheça o Vision Tech Day 2027 e reveja os melhores momentos da primeira edição de 2026.",
 
   alternates: {
     canonical: "/visiontechday",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Vision Tech Day 2027 | Opticom",
     description:
-      "Tecnologia, conhecimento e visão de futuro para óticas. Data e inscrições a divulgar.",
+      "Tecnologia, conhecimento e visão de futuro para óticas.",
     url: "/visiontechday",
     siteName: "Opticom",
     locale: "pt_BR",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Vision Tech Day 2027 | Opticom",
     description:
-      "Tecnologia, conhecimento e visão de futuro para óticas. Data e inscrições a divulgar.",
+      "Tecnologia, conhecimento e visão de futuro para óticas.",
     images: ["/visiontechday/retrospectiva-2026/auditorio.webp"],
   },
 
