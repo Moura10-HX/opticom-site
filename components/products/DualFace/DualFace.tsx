@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./DualFace.module.css";
+import { DualFaceFilm } from "./DualFaceFilm";
 
 const benefits = [
   { title: "Campos intermediário e de perto ampliados", text: "A distribuição da adição pelas duas superfícies favorece campos mais amplos tanto para telas quanto para leitura.", tag: "01" },
@@ -13,17 +14,6 @@ const benefits = [
 function BrandMark() {
   return <Image src="/products/hayamax/dualface-logo.webp" alt="DualFace — Tecnologia inovadora"
     width={850} height={250} sizes="(max-width: 760px) 88vw, 540px" className={styles.logo} />;
-}
-
-function LensDiagram() {
-  return <figure className={styles.diagram}>
-    <Image src="/products/hayamax/dualface-malha-optica.webp" alt="Ilustração da face externa variável e da face interna compensada para controle das distorções, representadas por uma malha luminosa de pontos de cálculo." width={760} height={580} sizes="(max-width: 760px) 92vw, 50vw" className={styles.lensArt} priority />
-    <figcaption className={styles.diagramCaption}>
-      <div className={styles.diagramLegend}><span><b>01</b> FACE EXTERNA VARIÁVEL</span><span><b>02</b> FACE INTERNA COMPENSADA PARA CONTROLE DAS DISTORÇÕES</span></div>
-      <div className={styles.diagramEngineering}>DESIGN GEOMÉTRICO + CÁLCULO DIGITAL FREEFORM</div>
-      <span>Ilustração conceitual · sem escala</span>
-    </figcaption>
-  </figure>;
 }
 
 function Wave() {
@@ -54,16 +44,25 @@ export function DualFaceDetail() {
     <main>
       <section className={styles.hero} aria-labelledby="dualface-title">
         <div className={styles.heroInner}>
-          <div className={styles.heroText}>
-            <span className={styles.eyebrow}><i/> LANÇAMENTO · JANEIRO DE 2027</span>
-            <h1 className={styles.srOnly} id="dualface-title">HayaMax DualFace</h1>
-            <BrandMark/>
-            <h2>Duas superfícies.<br/><span>Campos intermediário e de perto com design único.</span></h2>
-            <p>A tecnologia DualFace integra a curvatura frontal variável ao cálculo óptico da face interna para ampliar os campos intermediário e de perto das lentes progressivas freeform.</p>
-            <div className={styles.heroStat}><strong>30<small>%</small></strong><div><b>de ganho, em média*</b><br/>Campos intermediário e de perto</div></div>
-            <Link href="#tecnologia-dualface" className={styles.lightButton}>Explore a tecnologia <span aria-hidden="true">↓</span></Link>
+          <div className={styles.heroIntro}>
+            <div className={styles.heroBrand}>
+              <span className={styles.eyebrow}><i/> LANÇAMENTO · JANEIRO DE 2027</span>
+              <h1 className={styles.srOnly} id="dualface-title">HayaMax DualFace</h1>
+              <BrandMark/>
+            </div>
+            <div className={styles.heroText}>
+              <h2>Duas superfícies.<br/><span>Uma nova perspectiva.</span></h2>
+              <p>A tecnologia DualFace combina uma base externa de curvatura variável, com potência dióptrica predefinida, à engenharia digital do desenho interno para otimizar e ampliar os campos visuais.</p>
+            </div>
           </div>
-          <LensDiagram/>
+          <DualFaceFilm/>
+          <div className={styles.heroBottom}>
+            <div className={styles.heroStat}><strong>+30<small>%</small></strong><div><b>de ganho, em média*</b><br/>Campos intermediário e de perto</div></div>
+            <div className={styles.heroAction}>
+              <p>Conheça a construção que integra as duas superfícies da lente progressiva freeform.</p>
+              <Link href="#tecnologia-dualface" className={styles.lightButton}>Explore a tecnologia <span aria-hidden="true">↓</span></Link>
+            </div>
+          </div>
         </div>
         <div className={styles.heroFooter}><span>DUALFACE, TECNOLOGIA E ENGENHARIA ÓPTICA</span><span>01 / CÁLCULO PONTO A PONTO</span></div>
       </section>
@@ -71,10 +70,10 @@ export function DualFaceDetail() {
         <div className={styles.wrap}>
           <span className={styles.label}>O PRINCÍPIO DUALFACE</span>
           <h2>A evolução começa na geometria da lente.</h2>
-          <p className={styles.lead}>A inovação da DualFace está na forma de construir a progressão. Em vez de concentrar toda a construção da adição na face interna, a tecnologia integra as duas superfícies: a curvatura frontal variável contribui para a potência de perto otimizada, permitindo que a parcela de adição construída na face interna seja menor, sem reduzir a adição prescrita e controlando as distorções oblíquas, que estão entre as principais causas de queixas na adaptação às lentes multifocais.</p>
+          <p className={styles.lead}>A inovação da DualFace está na forma de construir a progressão. Em vez de concentrar toda a construção da adição na face interna, a tecnologia integra as duas superfícies: a base externa de curvatura variável possui potência dióptrica predefinida, e a engenharia digital desenvolve o desenho interno para otimizar e completar os campos visuais, permitindo que a parcela de adição construída na face interna seja menor, sem reduzir a adição prescrita e controlando as distorções oblíquas, que estão entre as principais causas de queixas na adaptação às lentes multifocais.</p>
           <div className={styles.twoCol}>
-            <article className={styles.techCard}><span>01 / GEOMETRIA</span><h3>Curvatura frontal variável por adição e curva base.</h3><p>A superfície frontal contribui gradualmente para a potência de perto. Em conjunto com a face interna, essa geometria favorece uma transição progressiva mais suave e o aproveitamento dos campos intermediário e de perto, otimizados em um design sofisticado e com menor incidência de distorções periféricas.</p></article>
-            <article className={styles.techCard}><span>02 / ENGENHARIA DIGITAL</span><h3>Cálculo digital que une as duas superfícies.</h3><p>Com uma parcela menor de adição a construir na face interna, cada ponto é calculado em harmonia com a superfície frontal. A distribuição da potência possibilita curvas mais suaves e menor volume de material, favorecendo a menor incidência do efeito refrativo da luz.</p></article>
+            <article className={styles.techCard}><span>01 / GEOMETRIA</span><h3>Base externa com potência dióptrica predefinida.</h3><p>Com um design de curvatura variável por adição e curva base, a superfície frontal contribui gradualmente para a potência de perto. Em conjunto com a face interna, essa geometria favorece uma transição progressiva mais suave e o aproveitamento dos campos intermediário e de perto, otimizados em um design sofisticado e com menor incidência de distorções periféricas.</p></article>
+            <article className={styles.techCard}><span>02 / ENGENHARIA DIGITAL</span><h3>Engenharia digital do desenho interno.</h3><p>A engenharia digital desenvolve o desenho interno para otimizar e completar os campos visuais. Com uma parcela menor de adição a construir na face interna, cada ponto é calculado em harmonia com a superfície frontal. A distribuição da potência possibilita curvas mais suaves e menor volume de material, favorecendo a menor incidência do efeito refrativo da luz.</p></article>
           </div>
           <div className={styles.precision}>
             <div><span className={styles.label}>TECNOLOGIA DUALFACE</span><h3>Cada ponto importa.</h3><p>A integração das duas superfícies permite distribuir a potência ao longo da progressão. O cálculo individual de cada região considera a prescrição e os parâmetros de uso, buscando maior aproveitamento visual sem comprometer a potência prescrita.</p></div>
@@ -104,7 +103,7 @@ export function DualFaceDetail() {
       </section>
       <section className={styles.cta}>
         <Wave/>
-        <div className={styles.wrap}><span className={styles.eyebrow}>HAYAMAX DUALFACE</span><h2>Ofereça as lentes HayaMax DualFace e conquiste o consumidor com o programa de adaptação garantida.</h2><p>Consulte a Opticom e saia na frente com essa tecnologia no seu ponto de venda. Conheça as condições do programa de adaptação e a disponibilidade com seu consultor.</p><Link className={styles.lightButton} href="/contato">Fale com a Opticom <span aria-hidden="true">→</span></Link></div>
+        <div className={styles.wrap}><span className={styles.eyebrow}>HAYAMAX DUALFACE</span><h2>Ofereça tecnologia de ponta e surpreenda o seu cliente.</h2><p>Consulte a Opticom e saia na frente com essa tecnologia no seu ponto de venda. Conheça as condições do programa de adaptação e a disponibilidade com seu consultor.</p><Link className={styles.lightButton} href="/contato">Fale com a Opticom <span aria-hidden="true">→</span></Link></div>
       </section>
     </main>
     <footer className={styles.footer}><Link href="/produtos#progressivas">← Voltar ao portfólio HayaMax</Link><span>Opticom Laboratório Óptico</span></footer>
