@@ -52,7 +52,8 @@ with sync_playwright() as p:
   page.get_by_role("checkbox",name="Hayamax",exact=True).check()
   page.get_by_text("Verificação concluída.",exact=True).wait_for()
   button=page.get_by_role("button",name="Enviar cadastro")
-  consent=page.get_by_role("checkbox",name="Sou o próprio sócio administrador",exact=False)
+  consent=page.get_by_role("checkbox",name="Concordo com o tratamento das informações fornecidas",exact=False)
+  assert page.get_by_text("Transferência internacional:",exact=False).is_visible()
   assert not consent.is_checked() and not button.is_enabled() and not send
   consent.check()
   assert button.is_enabled()
@@ -64,7 +65,7 @@ with sync_playwright() as p:
   button.click()
   page.get_by_text(MESSAGE,exact=True).wait_for()
   assert len(send)==1 and send[0]["transferConsent"]["accepted"] is True
-  assert send[0]["transferConsent"]["version"].endswith("-v2")
+  assert send[0]["transferConsent"]["version"].endswith("-v3")
   assert "focus" not in send[0]["registration"]["extra"]
   assert not external and not errors
  browser.close()

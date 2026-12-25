@@ -1,5 +1,5 @@
 import type { Registration } from "./schema";
-import {transferConsentText} from "./consent";
+import {transferConsentText,transferConsentDisclosure} from "./consent";
 import { createTransport, type SendMailOptions } from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 
@@ -69,7 +69,7 @@ export function registrationMessageContent(registration:Registration,protocol:st
     ...(registration.transferConsent?[
       "REGISTRO DE ACEITE — TRANSFERÊNCIA INTERNACIONAL\nVersão: "+registration.transferConsent.version+
       "\nAceite declarado (UTC): "+registration.transferConsent.acceptedAt+
-      "\nDeclaração: "+transferConsentText+
+      "\nDeclaração: "+transferConsentText+"\nAutorização específica em destaque: "+transferConsentDisclosure+
       "\nVincule este aceite, sua versão, data e protocolo ao cadastro no ERP SAO antes de excluir o e-mail; confira a identidade do titular na análise."
     ]:[]),
     "USO INTERNO E CONFIDENCIAL\nAcesso exclusivo da equipe autorizada. Não encaminhe nem copie dados pessoais para caixas não autorizadas. Após confirmar transferência integral ao ERP SAO, exclua a mensagem de recebimento e eventual cópia enviada, incluindo lixeira e arquivos locais segundo a política aprovada. Pendentes ou não aprovados: prazo máximo de 90 dias após a última análise, ressalvadas exceções legais documentadas."
