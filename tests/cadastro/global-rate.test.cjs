@@ -11,7 +11,7 @@ const schema=require(path.join(root,"schema.js")),submission=require(path.join(r
 const serpro=require(path.join(root,"serpro.js"));
 const host="opticom-cadastro-limit.synthetic-test.workers.dev",secret="A".repeat(43);
 const env={CADASTRO_GLOBAL_RATE_HOST:host,CADASTRO_GLOBAL_RATE_SECRET:secret};
-const fixture=()=>schema.parseRegistration({company:serpro.mockCompany("L9J5BYRT000101"),administrator:{...schema.emptyAdministrator,name:"Pessoa Exemplo",cpf:"123.456.789-09",birthDate:"15/06/1980",whatsapp:"43900000000"},references:[],extra:{...schema.emptyExtra,businessType:"Ótica independente",focus:"Ambos",interested:["Hayamax","Zeiss"],channel:"Loja física",acknowledged:true}});
+const fixture=()=>schema.parseRegistration({company:{...serpro.mockCompany("L9J5BYRT000101"),stateRegistration:"ISENTO",whatsapp:"43900000001"},administrator:{...schema.emptyAdministrator,name:"Pessoa Exemplo",cpf:"123.456.789-09",birthDate:"15/06/1980",whatsapp:"43900000000"},references:[],extra:{...schema.emptyExtra,businessType:"Ótica independente",interested:["Hayamax","Zeiss"],channel:"Loja física",acknowledged:true}});
 async function withEnv(callback){
  const saved={};for(const k of Object.keys(env)){saved[k]=process.env[k];process.env[k]=env[k];}
  try{return await callback();}finally{for(const k of Object.keys(env)){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}}

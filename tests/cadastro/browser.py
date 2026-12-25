@@ -40,6 +40,14 @@ with sync_playwright() as p:
     assert field(desktop,"Razão social").input_value()=="ÓTICA DEMONSTRAÇÃO LTDA (FICTÍCIA)"
     assert desktop.get_by_label("UF").input_value()=="PR"
     assert all(desktop.get_by_label(label,exact=False).count()==0 for label in ["Data de abertura","Natureza jurídica","Atividade principal (CNAE)"])
+    assert desktop.get_by_role("checkbox").count()==0
+    assert desktop.get_by_text("Dados públicos do CNPJ preenchidos via BrasilAPI",exact=False).count()==0
+    desktop.get_by_role("button",name="Continuar").click()
+    desktop.get_by_role("alert").get_by_text("Informe a inscrição estadual",exact=False).wait_for()
+    field(desktop,"Inscrição estadual").fill("ISENTO")
+    desktop.get_by_role("button",name="Continuar").click()
+    desktop.get_by_role("alert").get_by_text("Informe um WhatsApp comercial",exact=False).wait_for()
+    field(desktop,"WhatsApp com DDD").fill("43900000001")
     desktop.screenshot(path=str(root/"02-dados-empresa.png"),full_page=True)
     desktop.get_by_role("button",name="Continuar").click()
     desktop.get_by_role("heading",name="Sócio administrador",exact=True).wait_for()
@@ -69,24 +77,25 @@ with sync_playwright() as p:
     desktop.get_by_role("button",name="Continuar").click()
     desktop.get_by_role("heading",name="Perfil comercial",exact=True).wait_for()
     field(desktop,"Tipo de empresa").select_option("Ótica independente")
-    field(desktop,"Principal foco de vendas").select_option("Ambos")
+    assert field(desktop,"Principal foco de vendas").count()==0
     field(desktop,"Canal de atuação").select_option("Loja física")
     for brand in ["Hayamax","Varilux","Zeiss","Hoya","Outros"]:
         assert desktop.get_by_role("checkbox",name=brand,exact=True).count()==1
     desktop.get_by_role("checkbox",name="Hayamax",exact=True).check()
     desktop.get_by_role("checkbox",name="Zeiss",exact=True).check()
     assert desktop.get_by_text("Interesse no portfólio: Hayamax, Zeiss",exact=True).count()==1
+    desktop.get_by_role("button",name="Concluir simulação").click()
+    desktop.get_by_role("alert").get_by_text("Confirme o aceite",exact=False).wait_for()
     desktop.get_by_text("Revisei os dados e compreendi",exact=False).click()
     assert desktop.get_by_text("123.456.789-09",exact=False).count()==0
     desktop.screenshot(path=str(root/"05-perfil-comercial.png"),full_page=True)
     desktop.locator("summary").click()
-    desktop.get_by_text("Na proposta de envio por e-mail",exact=False).wait_for()
+    desktop.get_by_text("O Resend realiza o envio do cadastro",exact=False).wait_for()
     aviso=desktop.locator("#aviso-privacidade").last
     assert "Resend" in aviso.inner_text()
     assert "Estados Unidos" in aviso.inner_text()
     assert "30 dias" in aviso.inner_text()
-    assert "serviço remetente (cadastro@mailer.opticom.com.br)" in aviso.inner_text()
-    assert "caixa de destino do Financeiro da Opticom, hospedada no Titan (financeiro@opticom.com.br)" in aviso.inner_text()
+    assert "financeiro@opticom.com.br" in aviso.inner_text()
     assert desktop.evaluate("localStorage.length===0 && sessionStorage.length===0")
     desktop.screenshot(path=str(root/"05b-aviso-privacidade.png"),full_page=True)
     desktop.locator("summary").click()
@@ -96,6 +105,7 @@ with sync_playwright() as p:
     desktop.get_by_role("button",name="Continuar").click()
     assert desktop.get_by_role("checkbox",name="Hayamax",exact=True).is_checked()
     assert desktop.get_by_role("checkbox",name="Zeiss",exact=True).is_checked()
+    desktop.get_by_text("Revisei os dados e compreendi",exact=False).click()
     desktop.get_by_role("button",name="Concluir simulação").click()
     desktop.get_by_role("heading",name="Simulação concluída!").wait_for()
     desktop.screenshot(path=str(root/"06-confirmacao-demo.png"),full_page=False)
@@ -116,6 +126,8 @@ with sync_playwright() as p:
     mobile.get_by_text("Dados fictícios preenchidos.",exact=False).wait_for()
     assert field(mobile,"Razão social").input_value()=="ÓTICA DEMONSTRAÇÃO LTDA (FICTÍCIA)"
     assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    field(mobile,"Inscrição estadual").fill("123456789")
+    field(mobile,"WhatsApp com DDD").fill("43900000001")
     mobile.screenshot(path=str(root/"08-mobile-preenchido.png"),full_page=True)
     mobile.get_by_role("button",name="Continuar").click()
     field(mobile,"Nome completo").fill("Pessoa Exemplo")
@@ -127,7 +139,7 @@ with sync_playwright() as p:
     mobile.get_by_role("button",name="Continuar").click()
     mobile.get_by_role("heading",name="Perfil comercial",exact=True).wait_for()
     field(mobile,"Tipo de empresa").select_option("Ótica independente")
-    field(mobile,"Principal foco de vendas").select_option("Ambos")
+    assert field(mobile,"Principal foco de vendas").count()==0
     field(mobile,"Canal de atuação").select_option("Loja física")
     mobile.get_by_role("checkbox",name="Hayamax",exact=True).check()
     mobile.get_by_text("Revisei os dados e compreendi",exact=False).click()

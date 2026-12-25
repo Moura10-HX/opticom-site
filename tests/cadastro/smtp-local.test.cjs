@@ -20,7 +20,7 @@ const ca=fs.readFileSync(path.join(certDir,"ca.crt"));
 const tlsContext=tls.createSecureContext({key,cert,minVersion:"TLSv1.2"});
 const config={user:"cadastro-site@opticom.com.br",appPassword:"SYNTHETIC-fixture-credential",port:465};
 const protocol="CAD-"+"1".repeat(32);
-function fixture(){return schema.parseRegistration({company:mockCompany("L9J5BYRT000101"),administrator:{...schema.emptyAdministrator,name:"Pessoa Exemplo",cpf:"123.456.789-09",birthDate:"15/06/1980",whatsapp:"43900000000"},references:[{company:"Fornecedor fictício",phone:"43900000001"}],extra:{...schema.emptyExtra,businessType:"Ótica independente",focus:"Ambos",interested:["Hayamax","Zeiss"],channel:"Loja física",acknowledged:true}});}
+function fixture(){return schema.parseRegistration({company:{...mockCompany("L9J5BYRT000101"),stateRegistration:"ISENTO",whatsapp:"43900000001"},administrator:{...schema.emptyAdministrator,name:"Pessoa Exemplo",cpf:"123.456.789-09",birthDate:"15/06/1980",whatsapp:"43900000000"},references:[{company:"Fornecedor fictício",phone:"43900000001"}],extra:{...schema.emptyExtra,businessType:"Ótica independente",interested:["Hayamax","Zeiss"],channel:"Loja física",acknowledged:true}});}
 async function fakeSmtp({implicit=false,allowStarttls=true,rejectRecipient=false,dropAfterData=false}={}){
   const stats={authenticated:0,plainAuth:0,mail:[],recipients:[],messages:[],starttls:0};
   const sockets=new Set();

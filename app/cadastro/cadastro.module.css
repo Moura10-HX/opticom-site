@@ -61,3 +61,8 @@
 .securityStatus{font-size:12px;color:#526987;line-height:1.45}
 .privacySummary{cursor:pointer;font-weight:700;color:#163762;line-height:1.5}
 .privacyLink{color:#123d82;text-decoration:underline;text-underline-offset:2px}
+
+/* Final consent stays next to submission on desktop and immediately above it on mobile. */
+.finalActions{margin-top:28px;border-top:1px solid #e2e9f2;padding-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px}
+.finalActions .check{margin:0;font-size:12px}.finalActions .primary{min-width:150px}
+@media(max-width:900px){.finalActions{grid-template-columns:1fr 1fr;gap:12px}.finalActions .check{grid-column:1/-1;grid-row:1}.finalActions .primary{min-width:0}.finalActions .outline{grid-row:2}}

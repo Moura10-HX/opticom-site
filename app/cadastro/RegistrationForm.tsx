@@ -83,7 +83,7 @@ export default function RegistrationForm({preview,canSend,siteKey,provider}:{pre
     const cnpj=normalizeCnpj(raw);
     if(previousCnpj.current===cnpj)return;
     const token=lookupTokenRef.current;
-    if(!preview&&(!token||!transferConsent)){setLookup({kind:"error",text:"Conclua a verificação de segurança antes de consultar."});return;}
+    if(!preview&&!token){setLookup({kind:"error",text:"Conclua a verificação de segurança antes de consultar."});return;}
     previousCnpj.current=cnpj;
     autoAttempted.current=cnpj;
     if(!preview){onLookupToken(null);setLookupReset(v=>v+1);}
@@ -92,18 +92,18 @@ export default function RegistrationForm({preview,canSend,siteKey,provider}:{pre
     queryRef.current=controller;
     setLookup({kind:"loading",text:"Consultando os dados da empresa..."});
     try {
-      const res=await fetch("/api/cadastro/consultar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(preview?{cnpj}:{cnpj,turnstileToken:token,transferConsent}),signal:controller.signal});
+      const res=await fetch("/api/cadastro/consultar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(preview?{cnpj}:{cnpj,turnstileToken:token}),signal:controller.signal});
       const data=await res.json();
       if(controller.signal.aborted)return;
       if(!res.ok || !data.company)throw new Error(data.error || "Consulta indisponível.");
-      setForm(f=>normalizeCnpj(f.company.cnpj)===cnpj?{...f,company:{...f.company,...data.company,cnpj:formatCnpj(cnpj)}}:f);
-      setLookup({kind:"success",text:data.source==="demo"?"Dados fictícios preenchidos. Revise e complemente os campos destacados." : data.source==="serpro"?"Dados da consulta oficial (Receita Federal via Serpro) preenchidos. Revise e complemente as informações.":"Dados públicos do CNPJ preenchidos via BrasilAPI. Revise e complemente os campos; a base pode ter defasagem."});
+      setForm(f=>normalizeCnpj(f.company.cnpj)===cnpj?{...f,company:{...f.company,...data.company,cnpj:formatCnpj(cnpj),stateRegistration:f.company.stateRegistration,whatsapp:f.company.whatsapp}}:f);
+      setLookup({kind:"success",text:data.source==="demo"?"Dados fictícios preenchidos. Revise e complemente os campos.":"Dados preenchidos. Confira e complete as informações."});
     } catch(e){
       if(controller.signal.aborted)return;
       previousCnpj.current="";
       setLookup({kind:"error",text:e instanceof Error?e.message:"Não foi possível consultar. Você pode preencher os dados manualmente."});
     }
-  },[preview,onLookupToken,transferConsent]);
+  },[preview,onLookupToken]);
 
   useEffect(()=>{
     if(step!==0 || !isValidCnpj(c.cnpj) || (!preview&&!lookupReady) || autoAttempted.current===normalizeCnpj(c.cnpj))return;
@@ -117,7 +117,8 @@ export default function RegistrationForm({preview,canSend,siteKey,provider}:{pre
     if(validation){setError(validation);return;}
     setError("");
     if(step<3){setStep(step+1);return;}
-    if(!preview&&(!canSend||!transferConsent)){setError("Envio ainda não habilitado.");return;}
+    if(!preview&&!canSend){setError("Envio ainda não habilitado.");return;}
+    if(!preview&&!transferConsent){setError("Confirme o aceite do aviso de privacidade antes de enviar.");return;}
     for(let s=0;s<3;s++){const message=validateStep(form,s);if(message){setStep(s);setError(message);return;}}
     if(submittingRef.current||submissionBlocked)return;
     const token=sendTokenRef.current;
@@ -137,13 +138,12 @@ export default function RegistrationForm({preview,canSend,siteKey,provider}:{pre
       if(typeof data.protocol==="string")setProtocol(data.protocol);
       if(!res.ok || (preview?data.simulated!==true:data.success!==true))throw new Error(data.error || "Não foi possível concluir.");
       setForm({company:{...emptyCompany},administrator:{...emptyAdministrator},references:[],extra:{...emptyExtra}});
-      setSubmitted(true);
+      setTransferConsent(null);setSubmitted(true);
     } catch(e){if(!preview&&!serverResponded){setSubmissionBlocked(true);setError("Não foi possível confirmar o envio. Antes de repetir, consulte a Opticom.");}else setError(e instanceof Error?e.message:"Tente novamente.");} finally {submittingRef.current=false;setSubmitting(false);}
   }
-  function restart(){setForm({company:{...emptyCompany},administrator:{...emptyAdministrator},references:[],extra:{...emptyExtra}});setStep(0);setLookup({kind:"idle",text:""});setSubmitted(false);setProtocol("");setSubmissionBlocked(false);submissionIdRef.current=null;previousCnpj.current="";autoAttempted.current="";setError("");}
+  function restart(){setTransferConsent(null);setForm({company:{...emptyCompany},administrator:{...emptyAdministrator},references:[],extra:{...emptyExtra}});setStep(0);setLookup({kind:"idle",text:""});setSubmitted(false);setProtocol("");setSubmissionBlocked(false);submissionIdRef.current=null;previousCnpj.current="";autoAttempted.current="";setError("");}
 
-  function grantConsent(){setTransferConsent({version:transferConsentVersion,accepted:true,acceptedAt:new Date().toISOString()});setForm(f=>({...f,extra:{...f.extra,acknowledged:true}}));setError("");}
-  function withdrawConsent(){queryRef.current?.abort();restart();onLookupToken(null);onSendToken(null);setLookupReset(v=>v+1);setSendReset(v=>v+1);setTransferConsent(null);}
+  function changeConsent(accepted:boolean){setTransferConsent(accepted?{version:transferConsentVersion,accepted:true,acceptedAt:new Date().toISOString()}:null);setExtra("acknowledged",accepted);setError("");}
   const field=(key:keyof Company,label:string,options:{required?:boolean;readOnly?:boolean;type?:string;wide?:boolean;placeholder?:string;maxLength?:number}={})=><Field label={label} value={c[key]} onChange={value=>setCompany(key,value)} {...options}/>;
 
   return <main className={styles.page}>
@@ -157,20 +157,13 @@ export default function RegistrationForm({preview,canSend,siteKey,provider}:{pre
       </aside>
       <section className={styles.panel}>
         <div className={styles.mobileProgress}><span>{submitted?"Concluído":`ETAPA ${step+1} DE 4`}</span><div><i style={{width:submitted?"100%":`${(step+1)*25}%`}}/></div></div>
-        {submitted ? <div className={styles.successScreen}><span className={styles.successIcon}>✓</span><h2 ref={heading} tabIndex={-1}>{preview?"Simulação concluída!":"Solicitação encaminhada!"}</h2><p>{preview?"O fluxo de cadastro foi validado nesta prévia. Nenhum cadastro foi armazenado ou enviado.":"O serviço de e-mail aceitou o encaminhamento para análise da equipe financeira Opticom. Isso não representa confirmação da entrega final nem aprovação automática do cadastro."}</p>{protocol&&!preview&&<p><strong>Protocolo: {protocol}</strong></p>}{preview&&<button type="button" className={styles.primary} onClick={restart}>Recomeçar demonstração</button>}<a className={styles.backLink} href="/">Voltar ao site</a></div> : !preview&&!transferConsent ?
-          <div className={styles.group}>
-            <SectionTitle title="Antes de começar">Leia o aviso de privacidade e confirme se deseja realizar o cadastro online.</SectionTitle>
-            <PrivacyNotice preview={false} provider={provider}/>
-            <label className={styles.check}><input type="checkbox" checked={false} onChange={e=>{if(e.target.checked)grantConsent();}}/><span>{transferConsentText}</span></label>
-            <p className={styles.hint}>Se preferir não realizar a transferência, solicite o cadastro diretamente com o Financeiro pelo telefone <a className={styles.privacyLink} href="tel:+554333250600">(43) 3325-0600</a>, sem prejuízo da análise comercial. Não envie CPF ou outros dados pessoais pelo formulário de contato.</p>
-          </div> :
+        {submitted ? <div className={styles.successScreen}><span className={styles.successIcon}>✓</span><h2 ref={heading} tabIndex={-1}>{preview?"Simulação concluída!":"Solicitação encaminhada!"}</h2><p>{preview?"O fluxo de cadastro foi validado nesta prévia. Nenhum cadastro foi armazenado ou enviado.":"Sua solicitação foi encaminhada para o setor responsável, após análise das informações e processamento dos dados nossa equipe entrará em contato para seguir com o seu primeiro pedido. Parabéns por dar um passo importante na evolução do seu negócio."}</p>{protocol&&!preview&&<p><strong>Protocolo: {protocol}</strong></p>}{preview&&<button type="button" className={styles.primary} onClick={restart}>Recomeçar demonstração</button>}<a className={styles.backLink} href="/">Voltar ao site</a></div> :
           <form onSubmit={next} noValidate>
             <div className={styles.formHead}><div><div className={styles.kicker}>ETAPA {String(step+1).padStart(2,"0")} / 04</div><h2 ref={heading} tabIndex={-1}>{steps[step].name}</h2><p>{["Comece pelo CNPJ. Complete o que não estiver disponível na consulta.","Informe os dados do sócio administrador da empresa.","Adicione fornecedores ou parceiros comerciais, se desejar.","Ajude nossa equipe a entender o perfil da sua ótica."][step]}</p></div><span className={styles.requiredNote}>* Campos obrigatórios</span></div>
             {step===0&&<><PrivacyNotice preview={preview} provider={provider}/>
               <div className={styles.lookupBox}>
-                <div className={styles.lookupHeading}><span aria-hidden="true">⌕</span><div><h3>Consulta de CNPJ</h3><p>O preenchimento começa automaticamente após um CNPJ válido. {preview?"Na versão prevista, a consulta usa a BrasilAPI, baseada em dados públicos da Receita Federal.":"Consulta de base pública, que pode conter informações desatualizadas."}</p></div></div>
+                <div className={styles.lookupHeading}><span aria-hidden="true">⌕</span><div><h3>Consulta de CNPJ</h3><p>O preenchimento começa automaticamente após um CNPJ válido.</p></div></div>
                 <div className={styles.lookupRow}><label><span>CNPJ <b>*</b></span><input value={c.cnpj} onChange={e=>changeCnpj(e.target.value)} placeholder="00.000.000/0000-00" maxLength={18} autoCapitalize="characters" spellCheck={false} aria-required="true"/></label><button type="button" onClick={()=>{previousCnpj.current="";void consult(c.cnpj);}} disabled={lookup.kind==="loading"||(!preview&&!lookupReady)} className={styles.primary}>{lookup.kind==="loading"?"Consultando...":"Consultar CNPJ"}</button></div>
-                {!preview&&<p className={styles.hint}>O CNPJ será consultado em uma base pública e a segurança do acesso será verificada pelo Cloudflare Turnstile. <a href="#aviso-privacidade" className={styles.privacyLink}>Aviso de privacidade</a></p>}
                 {!preview&&(siteKey?<TurnstileCheck key={lookupReset} siteKey={siteKey} action="cnpj_lookup" onToken={onLookupToken}/>:<p className={styles.errorText} role="status">Verificação de segurança indisponível. Você pode preencher os dados manualmente.</p>)}
                 {preview&&<div className={styles.demoRow}><span>Para testar:</span>{demoCnpjs.map(id=><button key={id} type="button" onClick={()=>changeCnpj(id)}>{formatCnpj(id)}</button>)}</div>}
                 {lookup.text&&<p className={lookup.kind==="error"?styles.errorText:styles.lookupStatus} role="status">{lookup.text}</p>}
@@ -180,11 +173,11 @@ export default function RegistrationForm({preview,canSend,siteKey,provider}:{pre
                 {field("legalName","Razão social",{required:true,wide:true})}
                 {field("tradeName","Nome fantasia")}
                 {field("status","Situação cadastral",{readOnly:true,placeholder:"Retorno da consulta"})}
-                {field("stateRegistration","Inscrição estadual (ou isento)",{placeholder:"Preencha manualmente",wide:true})}
+                {field("stateRegistration","Inscrição estadual",{required:true,placeholder:"Número da IE ou ISENTO",wide:true})}
               </div>
-              <p className={styles.hint}>A inscrição estadual não integra a consulta básica do CNPJ; informe-a conforme o cadastro estadual, quando aplicável.</p>
+              <p className={styles.hint}>Informe a inscrição estadual. Se a empresa for MEI e estiver isenta de IE, digite ISENTO.</p>
               <SectionTitle title="Comunicação comercial"/>
-              <div className={styles.grid}>{field("email","E-mail da empresa",{type:"email",required:true,wide:true})}{field("phone","Telefone com DDD",{type:"tel",required:true,placeholder:"(00) 0000-0000"})}{field("whatsapp","WhatsApp com DDD",{type:"tel",placeholder:"(00) 00000-0000"})}</div>
+              <div className={styles.grid}>{field("email","E-mail da empresa",{type:"email",required:true,wide:true})}{field("phone","Telefone com DDD",{type:"tel",required:true,placeholder:"(00) 0000-0000"})}{field("whatsapp","WhatsApp com DDD",{type:"tel",required:true,placeholder:"(00) 00000-0000"})}</div>
               <SectionTitle title="Endereço da empresa"/>
               <div className={styles.grid}>{field("cep","CEP",{required:true,maxLength:9})}{field("number","Número",{required:true})}{field("street","Logradouro",{wide:true,required:true})}{field("district","Bairro",{required:true})}{field("complement","Complemento")}{field("city","Cidade",{required:true})}<Select label="UF" value={c.uf} options={states} onChange={value=>setCompany("uf",value)} required/></div>
             </>}
@@ -209,7 +202,6 @@ export default function RegistrationForm({preview,canSend,siteKey,provider}:{pre
               <SectionTitle title="Sobre a sua empresa"/>
               <div className={styles.grid}>
                 <Select label="Tipo de empresa" value={extra.businessType} onChange={v=>setExtra("businessType",v)} options={["Ótica independente","Rede de óticas","Laboratório óptico","Distribuidor / revendedor","Outro"]} required/>
-                <Select label="Principal foco de vendas" value={extra.focus} onChange={v=>setExtra("focus",v)} options={["Lentes sob prescrição (surfaçadas)","Lentes de pronta entrega","Ambos","Outro"]} required/>
                 <fieldset className={styles.portfolio}>
                   <legend>Interesse no portfólio</legend>
                   <p>Selecione todas as marcas de seu interesse (opcional).</p>
@@ -226,15 +218,14 @@ export default function RegistrationForm({preview,canSend,siteKey,provider}:{pre
               <SectionTitle title="Revise o cadastro"/>
               <div className={styles.review}><strong>{c.legalName}</strong><span>{c.cnpj} · {c.city}/{c.uf}</span><span>Sócio administrador: {form.administrator.name} · {form.references.length} referência(s)</span>{extra.interested.length>0&&<span>Interesse no portfólio: {extra.interested.join(", ")}</span>}</div>
               <PrivacyNotice preview={preview} provider={provider}/>
-              {preview?<label className={styles.check}><input type="checkbox" checked={extra.acknowledged} onChange={e=>setExtra("acknowledged",e.target.checked)}/><span>Revisei os dados e compreendi que esta é uma simulação. *</span></label>:<p className={styles.hint}>Aceite de transferência registrado para esta solicitação.</p>}
               {!preview&&canSend&&siteKey&&<TurnstileCheck key={sendReset} siteKey={siteKey} action="register_submit" onToken={onSendToken}/>}
               <label className={styles.check}><input type="checkbox" checked={extra.marketing} onChange={e=>setExtra("marketing",e.target.checked)}/><span>Gostaria de receber novidades, lançamentos e ofertas da Opticom. (Opcional)</span></label>
             </>}
-            {!preview&&!submitting&&!submissionBlocked&&<p className={styles.hint}><button className={styles.outline} type="button" onClick={withdrawConsent}>Cancelar aceite e cadastro online</button></p>}
             {error&&<div role="alert" className={styles.errorBox}>{error}{protocol&&!preview&&<p>Protocolo: {protocol}</p>}</div>}
-            <div className={styles.actions}>
-              {step>0?<button type="button" className={styles.outline} onClick={()=>{setStep(step-1);setError("");}}>← Voltar</button>:<span/>}
-              <button className={styles.primary} type="submit" disabled={submitting||lookup.kind==="loading"||(step===3&&!preview&&(!canSend||!sendReady||submissionBlocked))}>{step<3?"Continuar →":submitting?"Concluindo...":preview?"Concluir simulação":canSend&&!submissionBlocked?"Enviar cadastro":"Envio indisponível"}</button>
+            <div className={step===3?styles.finalActions:styles.actions}>
+              {step>0?<button type="button" className={styles.outline} disabled={submitting} onClick={()=>{if(step===3){setTransferConsent(null);setExtra("acknowledged",false);}setStep(step-1);setError("");}}>← Voltar</button>:<span/>}
+              {step===3&&<label className={styles.check}><input type="checkbox" aria-required="true" checked={extra.acknowledged} disabled={submitting||submissionBlocked} onChange={e=>preview?setExtra("acknowledged",e.target.checked):changeConsent(e.target.checked)}/><span>{preview?"Revisei os dados e compreendi que esta é uma simulação.":transferConsentText} *</span></label>}
+              <button className={styles.primary} type="submit" disabled={submitting||lookup.kind==="loading"||(step===3&&!preview&&(!canSend||!sendReady||submissionBlocked||!transferConsent))}>{step<3?"Continuar →":submitting?"Concluindo...":preview?"Concluir simulação":canSend&&!submissionBlocked?"Enviar cadastro":"Envio indisponível"}</button>
             </div>
           </form>}
       </section>

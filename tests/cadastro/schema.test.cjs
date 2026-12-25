@@ -10,7 +10,7 @@ const serpro = require(path.join(root,"serpro.js"));
 const server = require(path.join(root,"server.js"));
 const {isValidCnpj,normalizeCnpj,formatCnpj,parseRegistration,emptyAdministrator,emptyExtra,validateStep} = schema;
 function fixture() {
-  return {company:serpro.mockCompany("L9J5BYRT000101"),administrator:{...emptyAdministrator,name:"Pessoa Exemplo",cpf:"123.456.789-09",birthDate:"15/06/1980",whatsapp:"43900000000"},references:[],extra:{...emptyExtra,businessType:"Ótica independente",focus:"Ambos",channel:"Loja física",acknowledged:true}};
+  return {company:{...serpro.mockCompany("L9J5BYRT000101"),stateRegistration:"ISENTO",whatsapp:"43900000001"},administrator:{...emptyAdministrator,name:"Pessoa Exemplo",cpf:"123.456.789-09",birthDate:"15/06/1980",whatsapp:"43900000000"},references:[],extra:{...emptyExtra,businessType:"Ótica independente",channel:"Loja física",acknowledged:true}};
 }
 
 test("CNPJ: examples Serpro and official alphanumeric calculation",()=>{
@@ -26,13 +26,16 @@ test("minimum business registration; optional references; malformed payloads rej
   assert.equal(parseRegistration(null),null);
   assert.equal(parseRegistration({company:{}}),null);
   for(const edit of [
-    f=>f.company.cnpj="bad", f=>f.company.email="bad", f=>f.company.phone="123",
+    f=>f.company.stateRegistration="", f=>f.company.stateRegistration="   ", f=>f.company.whatsapp="",f=>f.company.whatsapp="123",f=>f.administrator.whatsapp="",f=>f.company.cnpj="bad", f=>f.company.email="bad", f=>f.company.phone="123",
     f=>f.company.uf="XX", f=>f.company.cep="123", f=>f.administrator=null,
     f=>f.administrator.whatsapp="bad",f=>f.administrator.name=" ",f=>f.administrator.cpf="123.456.789-00",f=>f.administrator.birthDate="31/02/1980",
     f=>f.references.push({company:"",phone:"123"}),f=>f.extra.acknowledged=false,
     f=>f.extra.interested=["Inválido"], f=>f.extra.interested=["Hoya","Hoya"], f=>f.extra.interested="Hayamax", f=>f.extra.notes="x".repeat(1501),f=>f.extra.marketing="yes",f=>f.extra.channel=""
   ]) { const f=fixture(); edit(f); assert.equal(parseRegistration(f),null); }
   assert.equal(validateStep(valid,2),null);
+  assert.equal(validateStep(valid,0),null);
+  for(const ie of ["ISENTO","isento","123456789"]){valid.company.stateRegistration=ie;assert.ok(parseRegistration(valid));}
+  assert.equal("focus" in parseRegistration(valid).extra,false);
 });
 
 test("Serpro mapped official camelCase, legacy example snake_case, no QSA or IE invented",()=>{

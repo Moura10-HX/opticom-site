@@ -16,10 +16,10 @@ const submission=require(path.join(root,"submission.js"));
 const turnstile=require(path.join(root,"turnstile.js"));
 const fakeKey="re_synthetic_only_not_real";
 const fixture=()=>Object.assign(schema.parseRegistration({
- company:{cnpj:"L9.J5B.YRT/0001-01",legalName:"ÓTICA DEMONSTRAÇÃO LTDA (FICTÍCIA)",tradeName:"Ótica Exemplo",status:"Ativa (simulada)",stateRegistration:"Isento (exemplo)",email:"contato@example.invalid",phone:"43900000000",whatsapp:"43900000001",cep:"86000000",street:"Rua Exemplo",number:"100",district:"Centro",city:"Londrina",uf:"PR",complement:"Sala fictícia"},
+ company:{cnpj:"L9.J5B.YRT/0001-01",legalName:"ÓTICA DEMONSTRAÇÃO LTDA (FICTÍCIA)",tradeName:"Ótica Exemplo",status:"Ativa (simulada)",stateRegistration:"ISENTO",email:"contato@example.invalid",phone:"43900000000",whatsapp:"43900000001",cep:"86000000",street:"Rua Exemplo",number:"100",district:"Centro",city:"Londrina",uf:"PR",complement:"Sala fictícia"},
  administrator:{name:"Pessoa de Exemplo",cpf:"123.456.789-09",birthDate:"15/06/1980",whatsapp:"43900000002"},
  references:[{company:"Fornecedor fictício",phone:"43900000003"}],
- extra:{...schema.emptyExtra,businessType:"Ótica independente",focus:"Ambos",interested:["Hayamax","Varilux","Zeiss","Hoya","Outros"],channel:"Loja física",origin:"Indicação",notes:"Somente exemplo fictício",marketing:false,acknowledged:true}
+ extra:{...schema.emptyExtra,businessType:"Ótica independente",interested:["Hayamax","Varilux","Zeiss","Hoya","Outros"],channel:"Loja física",origin:"Indicação",notes:"Somente exemplo fictício",marketing:false,acknowledged:true}
 }),{transferConsent:validConsent});
 const protocol=submission.submissionProtocol(randomUUID());
 const all={

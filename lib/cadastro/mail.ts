@@ -39,7 +39,7 @@ const labels:Record<string,string> = {
   stateRegistration:"Inscrição estadual",email:"E-mail",phone:"Telefone",whatsapp:"WhatsApp",cep:"CEP",
   street:"Logradouro",number:"Número",district:"Bairro",city:"Cidade",uf:"UF",complement:"Complemento",
   name:"Nome completo",cpf:"CPF",birthDate:"Data de nascimento",company:"Empresa",businessType:"Tipo de empresa",
-  focus:"Foco",interested:"Interesse no portfólio",channel:"Canal",origin:"Origem",notes:"Observações",
+  interested:"Interesse no portfólio",channel:"Canal",origin:"Origem",notes:"Observações",
   marketing:"Deseja receber comunicações de marketing",acknowledged:"Dados revisados e aviso lido"
 };
 function safeLine(value:unknown):string {
@@ -65,7 +65,7 @@ export function registrationMessageContent(registration:Registration,protocol:st
     registration.references.length
       ?"03 — REFERÊNCIAS COMERCIAIS\n"+registration.references.map((r,i)=>"Referência "+(i+1)+"\n"+lines(r,["company","phone"])).join("\n\n")
       :"03 — REFERÊNCIAS COMERCIAIS\nNenhuma referência informada.",
-    "04 — PERFIL COMERCIAL\n"+lines(registration.extra,["businessType","focus","interested","channel","origin","notes","marketing","acknowledged"]),
+    "04 — PERFIL COMERCIAL\n"+lines(registration.extra,["businessType","interested","channel","origin","notes","marketing","acknowledged"]),
     ...(registration.transferConsent?[
       "REGISTRO DE ACEITE — TRANSFERÊNCIA INTERNACIONAL\nVersão: "+registration.transferConsent.version+
       "\nAceite declarado (UTC): "+registration.transferConsent.acceptedAt+
