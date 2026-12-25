@@ -1,57 +1,86 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./DualFace.module.css";
+
+type Playback = "ready" | "playing" | "paused" | "ended";
 
 export function DualFaceFilm() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [playback, setPlayback] = useState<Playback>("ready");
 
   useEffect(() => {
-    // A versão móvel e quem prefere movimento reduzido podem iniciar o filme
-    // pelos controles nativos. O desktop começa apenas quando o filme é visível.
+    const video = videoRef.current;
     if (
-      !window.matchMedia("(min-width: 761px)").matches ||
+      !video ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ||
       !("IntersectionObserver" in window)
     ) return;
 
-    const video = videoRef.current;
-    if (!video) return;
+    // Reprodução silenciosa quando a entrada se torna visível.
+    // Se o navegador impedir a reprodução automática, o botão continua disponível.
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.disconnect();
       video.muted = true;
-      void video.play().catch(() => {
-        // Caso o navegador bloqueie a reprodução, os controles continuam disponíveis.
-      });
-    }, { threshold: 0.35 });
+      void video.play().catch(() => {});
+    }, { threshold: 0.2 });
     observer.observe(video);
     return () => observer.disconnect();
   }, []);
 
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!video.paused && !video.ended) {
+      video.pause();
+      return;
+    }
+    if (video.ended) video.currentTime = 0;
+    void video.play().catch(() => setPlayback("paused"));
+  }
+
+  const action = playback === "playing" ? "Pausar animação" :
+    playback === "ended" ? "Reproduzir novamente" : "Reproduzir animação";
+
   return (
     <figure className={styles.film} aria-labelledby="dualface-film-caption">
-      <div className={styles.filmFrame}>
+      <div className={styles.filmBackdrop}>
         <video
           ref={videoRef}
+          id="dualface-film"
           className={styles.filmVideo}
-          controls
           muted
           playsInline
           preload="metadata"
           poster="/products/hayamax/dualface-filme-poster.webp"
+          aria-describedby="dualface-film-caption"
           aria-label="Animação da construção das duas superfícies e do mapa ilustrativo dos campos visuais da DualFace"
           width={1440}
           height={810}
+          onPlay={() => setPlayback("playing")}
+          onPause={() => setPlayback(videoRef.current?.ended ? "ended" : "paused")}
+          onEnded={() => setPlayback("ended")}
         >
           <source src="/products/hayamax/dualface-construcao-v8.mp4" type="video/mp4" />
-          Seu navegador não consegue reproduzir este vídeo. A descrição da tecnologia está disponível nesta página.
+          A descrição da tecnologia está disponível nesta página.
         </video>
       </div>
-      <figcaption id="dualface-film-caption" className={styles.filmCaption}>
-        <span><i aria-hidden="true" /> ENGENHARIA ÓPTICA · PONTO A PONTO</span>
-        <span>Filme conceitual · 34 segundos · sem escala</span>
+      <figcaption id="dualface-film-caption" className={styles.srOnly}>
+        Filme conceitual de 34 segundos; mapeamento ilustrativo, sem escala ou valores de prescrição.
       </figcaption>
+        <div className={styles.filmOverlay}>
+          <button type="button" className={styles.filmControl} onClick={togglePlayback}
+            aria-controls="dualface-film" aria-label={action}>
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              {playback === "playing" ? <><path d="M7 4v12"/><path d="M13 4v12"/></> :
+                playback === "ended" ? <><path d="M4.6 5.4A7 7 0 1 1 3 11"/><path d="M3 3v5h5"/></> :
+                  <path d="m7 4 9 6-9 6z" fill="currentColor" stroke="none"/>}
+            </svg>
+            <span>{action}</span>
+          </button>
+        </div>
     </figure>
   );
 }
