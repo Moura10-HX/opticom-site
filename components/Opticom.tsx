@@ -1505,6 +1505,33 @@ function Footer() {
    HOME PAGE
    ========================================================= */
 
+function VisionTechDaySection() {
+  return (
+    <section
+      id="eventos"
+      className={styles.eventSection}
+      aria-labelledby="home-event-title"
+    >
+      <div className={styles.sectionContainer}>
+        <div className={styles.eventCard}>
+          <div className={styles.eventCopy}>
+            <span className={styles.eventEyebrow}>EVENTOS OPTICOM · PRÓXIMA EDIÇÃO</span>
+            <h2 id="home-event-title">Vision Tech Day <span>2027</span></h2>
+            <p>Tecnologia, conhecimento e visão de futuro para o mercado óptico.</p>
+          </div>
+          <div className={styles.eventAction}>
+            <span className={styles.eventStatus}>Data a definir</span>
+            <Link href="/visiontechday" className={styles.eventLink}>
+              Conheça o Vision Tech Day
+              <ArrowRightIcon className={styles.eventArrow} />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Opticom() {
   return (
     <div className={styles.site}>
@@ -1516,6 +1543,7 @@ export default function Opticom() {
         <TechnologySection />
         <ProcessSection />
         <PartnerSection />
+        <VisionTechDaySection />
       </main>
 
       <Footer />
