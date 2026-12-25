@@ -1,6 +1,13 @@
 export function previewMode() { return process.env.OPTICOM_CADASTRO_PREVIEW === "1"; }
-export function registrationEnabled() { /* Private pilot only; no environment flag opens public signup. */ return false; }
-export function result(body: object, status = 200) { return Response.json(body, {status, headers: {"Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow"}}); }
+export function registrationEnabled() { /* Review only; no environment flag opens public signup. */ return false; }
+const localHost = (value:string|null) => value!==null && /^(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(value);
+export function previewForHost(host:string|null,forwardedHost:string|null):boolean {
+  return previewMode() && localHost(host) && (forwardedHost===null || localHost(forwardedHost));
+}
+export function previewRequest(request:Request) {
+  return previewForHost(request.headers.get("host")||new URL(request.url).host,request.headers.get("x-forwarded-host"));
+}
+export function result(body: object, status = 200) { return Response.json(body, {status, headers: {"Cache-Control":"private, no-store, max-age=0","Pragma":"no-cache","X-Robots-Tag":"noindex, nofollow","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"}}); }
 export async function smallJson(request: Request, max = 20000): Promise<unknown> {
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get("content-type") || "")) throw new Error("Conteúdo inválido");
   const declared=request.headers.get("content-length");
@@ -25,8 +32,8 @@ export async function smallJson(request: Request, max = 20000): Promise<unknown>
 }
 export function allowedOrigin(request: Request) {
   const origin = request.headers.get("origin");
+  if (previewRequest(request)) return origin !== null && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   if (origin && ["https://www.opticom.com.br","https://opticom.com.br"].includes(origin)) return !previewMode();
-  if (previewMode()) return origin === null || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   return false;
 }
 // In-process cap is a secondary guard. Edge/API gateway limits are mandatory before going live.
@@ -41,8 +48,8 @@ export function paidQuotaAvailable() {
   return true;
 }
 
-// Bounded local per-route budget plus per-CNPJ throttling. An upstream distributed
-// limit/challenge must be active before enabling production in a multi-instance host.
+// Bounded local per-route budget with non-personal constant keys only.
+// Distributed edge protection is mandatory before opening the public form.
 const buckets = new Map<string,{expires:number;count:number}>();
 export function rateAvailable(key: string, limit:number, periodMs:number) {
   const now=Date.now();
@@ -58,4 +65,9 @@ export function rateAvailable(key: string, limit:number, periodMs:number) {
 }
 export function releaseReady() {
   return process.env.OPTICOM_CADASTRO_PRIVACY_APPROVED==="1" && process.env.OPTICOM_CADASTRO_EDGE_RATE_LIMIT_READY==="1";
+}
+
+// Additional independent release gates. These never override registrationEnabled().
+export function smtpReleaseReady() {
+  return releaseReady() && process.env.CADASTRO_TITAN_PROVIDER_APPROVED==="1" && process.env.CADASTRO_FINANCE_MAILBOX_PROTECTED==="1" && process.env.CADASTRO_INTERNATIONAL_TRANSFER_APPROVED==="1";
 }

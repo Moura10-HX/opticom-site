@@ -72,6 +72,8 @@ test("quota fail closed unless explicitly configured, origin rejects foreign req
   process.env.OPTICOM_CADASTRO_PREVIEW="1";
   assert.equal(server.allowedOrigin(new Request("http://127.0.0.1:3000/api",{headers:{origin:"http://127.0.0.1:3000"}})),true);
   assert.equal(server.allowedOrigin(new Request("http://127.0.0.1:3000/api",{headers:{origin:"https://external.example"}})),false);
+  assert.equal(server.previewForHost("www.opticom.com.br",null),false);
+  assert.equal(server.previewForHost("127.0.0.1:3000","www.opticom.com.br"),false);
   delete process.env.OPTICOM_CADASTRO_PREVIEW;
   assert.equal(server.allowedOrigin(new Request("https://www.opticom.com.br/api",{headers:{origin:"https://www.opticom.com.br"}})),true);
   assert.equal(server.allowedOrigin(new Request("https://www.opticom.com.br/api")),false);
@@ -89,25 +91,40 @@ test("BrasilAPI maps only necessary public data and handles missing email or QSA
   try{assert.equal((await brasil.lookupBrasilApi(data.cnpj)).legalName,"ÓTICA EXEMPLO");status=404;assert.equal(await brasil.lookupBrasilApi(data.cnpj),null);status=503;await assert.rejects(()=>brasil.lookupBrasilApi(data.cnpj));}finally{global.fetch=oldFetch;}
 });
 
-test("email goes ONLY to fixed finance destination; typed-only payload, idempotency, mocked provider errors",async()=>{
+test("SMTP mail includes approved fields, only fixed Financeiro recipient, no PII in headers",async()=>{
   const mail=require(path.join(root,"mail.js"));
-  const f=fixture();
-  f.company.legalName="<script>FICTÍCIA</script>";
-  f.company.to=["external@example.invalid"];
-  f.extra.marketing=false; f.extra.interested=["Hayamax","Varilux","Zeiss","Hoya","Outros"]; f.company.openingDate="2020-01-01";f.company.legalNature="Test";f.company.cnae="1234";
-  const {message,idempotencyKey}=mail.buildRegistrationMail(f,"cadastro@mailer.opticom.com.br");
+  const protocol="CAD-"+"A".repeat(32);
+  const f=fixture();f.company.legalName="ÓTICA FICTÍCIA\r\nBcc: external@example.invalid";f.company.to=["other@example.invalid"];f.extra.interested=["Hayamax","Varilux","Zeiss","Hoya","Outros"];f.company.openingDate="2020-01-01";f.company.legalNature="Test";f.company.cnae="1234";
+  const message=mail.buildRegistrationMail(parseRegistration(f),"cadastro@opticom.com.br",protocol);
   assert.deepEqual(message.to,["financeiro@opticom.com.br"]);
-  assert.equal(message.subject,"[Opticom] Novo cadastro comercial");
-  assert.ok(message.text.includes("<script>FICTÍCIA</script>"));assert.equal(message.html,undefined);assert.ok(!message.text.includes("external@example.invalid"));
-  assert.ok(message.text.includes("SÓCIO ADMINISTRADOR"));assert.ok(message.text.includes("CPF: 123.456.789-09"));assert.ok(message.text.includes("Data de nascimento: 15/06/1980"));assert.ok(message.text.includes("WhatsApp: 43900000000"));assert.ok(!message.subject.includes("123.456"));assert.ok(message.text.includes("Marketing (opcional): Não")); assert.ok(message.text.includes("Interesse no portfólio: Hayamax, Varilux, Zeiss, Hoya, Outros")); assert.ok(!/Abertura:|Natureza jurídica:|CNAE:/.test(message.text)); assert.equal(parseRegistration(f).company.openingDate,undefined);
-  assert.equal(mail.buildRegistrationMail(f,"cadastro@mailer.opticom.com.br").idempotencyKey,idempotencyKey);
-  assert.throws(()=>mail.buildRegistrationMail(f,"onboarding@resend.dev"));
-  assert.throws(()=>mail.buildRegistrationMail(f,"cadastro@other.example"));
-  assert.equal(mail.isVerifiedSenderConfigured("cadastro@opticom.com.br"),true);
-  let count=0;
-  await mail.deliverRegistration(f,"cadastro@opticom.com.br",async(msg,opts)=>{count++;assert.deepEqual(msg.to,["financeiro@opticom.com.br"]);assert.equal(opts.idempotencyKey,idempotencyKey);return {data:{id:"fake-id"}};});
-  assert.equal(count,1);
-  await assert.rejects(()=>mail.deliverRegistration(f,"cadastro@opticom.com.br",async()=>({error:"mock failure"})));
+  assert.deepEqual(message.envelope,{from:"cadastro@opticom.com.br",to:["financeiro@opticom.com.br"]});
+  assert.equal(message.subject,"Novo cadastro Opticom — protocolo "+protocol);
+  assert.equal(message.messageId,"<"+protocol.toLowerCase()+"@opticom.com.br>");
+  assert.equal(message.replyTo,undefined);assert.equal(message.cc,undefined);assert.equal(message.bcc,undefined);assert.equal(message.html,undefined);assert.equal(message.attachments,undefined);
+  assert.ok(!message.subject.includes("123.456"));assert.ok(!message.text.includes("\nBcc:"));assert.ok(!message.text.includes("other@example.invalid"));
+  assert.ok(message.text.includes("SÓCIO ADMINISTRADOR"));assert.ok(message.text.includes("CPF: 123.456.789-09"));assert.ok(message.text.includes("Data de nascimento: 15/06/1980"));assert.ok(message.text.includes("WhatsApp: 43900000000"));
+  assert.ok(message.text.includes("Interesse no portfólio: Hayamax, Varilux, Zeiss, Hoya, Outros"));assert.ok(!/Abertura:|Natureza jurídica:|CNAE:/.test(message.text));
+  assert.throws(()=>mail.buildRegistrationMail(f,"financeiro@opticom.com.br",protocol));assert.throws(()=>mail.buildRegistrationMail(f,"cadastro@other.example",protocol));assert.throws(()=>mail.buildRegistrationMail(f,"cadastro@opticom.com.br","fake"));
+  let count=0;await mail.sendRegistrationWithTransport(f,"cadastro@opticom.com.br",protocol,{sendMail:async m=>{count++;assert.deepEqual(m.to,["financeiro@opticom.com.br"]);return {accepted:["financeiro@opticom.com.br"],rejected:[]}}});assert.equal(count,1);
+  await assert.rejects(()=>mail.sendRegistrationWithTransport(f,"cadastro@opticom.com.br",protocol,{sendMail:async()=>({accepted:[],rejected:["financeiro@opticom.com.br"]})}));
+});
+
+test("Opaque submission claim, challenge, idempotency, ambiguity, capacity and no PII cache",async()=>{
+ const {SubmissionLedger,submitByEmail}=require(path.join(root,"submission.js"));const {randomUUID}=require("node:crypto");
+ let now=1000,sendCount=0,verifyCount=0;const ledger=new SubmissionLedger(()=>now,100,2),body={registration:fixture(),submissionId:randomUUID(),turnstileToken:"synthetic"};
+ const deps={ledger,takeRate:()=>true,verify:async()=>{verifyCount++;return "ok"},send:async()=>{sendCount++}};
+ const result=await submitByEmail(body,deps);assert.equal(result.status,200);assert.ok(result.body.protocol.startsWith("CAD-"));
+ const duplicate=await submitByEmail(body,deps);assert.equal(duplicate.body.protocol,result.body.protocol);assert.equal(sendCount,1);assert.equal(verifyCount,2);
+ assert.ok(!JSON.stringify([...ledger.entries]).includes("123.456.789-09"));assert.ok(!JSON.stringify([...ledger.entries]).includes("L9J5BYRT"));
+ const other={...body,submissionId:randomUUID()};const failure=await submitByEmail(other,{...deps,send:async()=>{sendCount++;throw Error("simulated ambiguous")}});assert.equal(failure.status,503);assert.ok(failure.body.protocol);assert.equal((await submitByEmail(other,deps)).status,409);assert.equal(sendCount,2);
+ assert.equal((await submitByEmail({...body,submissionId:randomUUID()},deps)).status,429);
+ now+=101;assert.equal((await submitByEmail({...body,submissionId:randomUUID()},{...deps,verify:async()=>"invalid"})).status,403);assert.equal((await submitByEmail({...body,submissionId:randomUUID()},{...deps,verify:async()=>"unavailable"})).status,503);
+ assert.equal((await submitByEmail({...body,registration:{}},deps)).status,400);
+ assert.equal((await submitByEmail({...body,submissionId:"bad"},deps)).status,400);
+ assert.equal((await submitByEmail(body,{...deps,takeRate:()=>false})).status,429);
+ const id=randomUUID(),l2=new SubmissionLedger(); let release;
+ const wait=new Promise(resolve=>release=resolve),first=submitByEmail({...body,submissionId:id},{...deps,ledger:l2,send:async()=>wait});
+ await new Promise(resolve=>setImmediate(resolve));assert.equal((await submitByEmail({...body,submissionId:id},{...deps,ledger:l2})).status,409);release();assert.equal((await first).status,200);
 });
 
 test("production release flags and bounded rate limit",()=>{
@@ -118,6 +135,9 @@ test("production release flags and bounded rate limit",()=>{
   assert.equal(server.releaseReady(),false);
   process.env.OPTICOM_CADASTRO_EDGE_RATE_LIMIT_READY="1";
   assert.equal(server.releaseReady(),true);
+  assert.equal(server.smtpReleaseReady(),false);
+  process.env.CADASTRO_TITAN_PROVIDER_APPROVED="1";process.env.CADASTRO_FINANCE_MAILBOX_PROTECTED="1";process.env.CADASTRO_INTERNATIONAL_TRANSFER_APPROVED="1";
+  assert.equal(server.smtpReleaseReady(),true);process.env.OPTICOM_CADASTRO_ENABLED="1";assert.equal(server.registrationEnabled(),false);
   assert.equal(server.rateAvailable("mock-unique",2,10000),true);
   assert.equal(server.rateAvailable("mock-unique",2,10000),true);
   assert.equal(server.rateAvailable("mock-unique",2,10000),false);

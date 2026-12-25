@@ -37,6 +37,10 @@ export default function RegistrationForm({preview,canSend,siteKey}:{preview:bool
   const [error,setError]=useState("");
   const [submitting,setSubmitting]=useState(false);
   const [submitted,setSubmitted]=useState(false);
+  const [protocol,setProtocol]=useState("");
+  const [submissionBlocked,setSubmissionBlocked]=useState(false);
+  const submissionIdRef=useRef<string|null>(null);
+  const submittingRef=useRef(false);
   const lookupTokenRef=useRef<string|null>(null);
   const sendTokenRef=useRef<string|null>(null);
   const [lookupReady,setLookupReady]=useState(false);
@@ -113,19 +117,23 @@ export default function RegistrationForm({preview,canSend,siteKey}:{preview:bool
     if(step<3){setStep(step+1);return;}
     if(!preview&&!canSend){setError("Envio ainda não habilitado.");return;}
     for(let s=0;s<3;s++){const message=validateStep(form,s);if(message){setStep(s);setError(message);return;}}
-    if(submitting)return;
+    if(submittingRef.current||submissionBlocked)return;
     const token=sendTokenRef.current;
     if(!preview&&!token){setError("Conclua a verificação de segurança antes de enviar.");return;}
-    if(!preview){onSendToken(null);setSendReset(v=>v+1);}
-    setSubmitting(true);
+    if(!preview){if(!submissionIdRef.current)submissionIdRef.current=crypto.randomUUID();onSendToken(null);setSendReset(v=>v+1);}
+    submittingRef.current=true;setSubmitting(true);
+    let serverResponded=false;
     try {
-      const res=await fetch("/api/cadastro/enviar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(preview?form:{registration:form,turnstileToken:token})});
-      const data=await res.json();
+      const res=await fetch("/api/cadastro/enviar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(preview?form:{registration:form,turnstileToken:token,submissionId:submissionIdRef.current})});
+      const data=await res.json();serverResponded=true;
+      if(data.uncertain===true&&!preview)setSubmissionBlocked(true);
+      if(typeof data.protocol==="string")setProtocol(data.protocol);
       if(!res.ok || (preview?data.simulated!==true:data.success!==true))throw new Error(data.error || "Não foi possível concluir.");
+      setForm({company:{...emptyCompany},administrator:{...emptyAdministrator},references:[],extra:{...emptyExtra}});
       setSubmitted(true);
-    } catch(e){setError(e instanceof Error?e.message:"Tente novamente.");} finally {setSubmitting(false);}
+    } catch(e){if(!preview&&!serverResponded){setSubmissionBlocked(true);setError("Não foi possível confirmar o envio. Antes de repetir, consulte a Opticom.");}else setError(e instanceof Error?e.message:"Tente novamente.");} finally {submittingRef.current=false;setSubmitting(false);}
   }
-  function restart(){setForm({company:{...emptyCompany},administrator:{...emptyAdministrator},references:[],extra:{...emptyExtra}});setStep(0);setLookup({kind:"idle",text:""});setSubmitted(false);previousCnpj.current="";autoAttempted.current="";setError("");}
+  function restart(){setForm({company:{...emptyCompany},administrator:{...emptyAdministrator},references:[],extra:{...emptyExtra}});setStep(0);setLookup({kind:"idle",text:""});setSubmitted(false);setProtocol("");setSubmissionBlocked(false);submissionIdRef.current=null;previousCnpj.current="";autoAttempted.current="";setError("");}
 
   const field=(key:keyof Company,label:string,options:{required?:boolean;readOnly?:boolean;type?:string;wide?:boolean;placeholder?:string;maxLength?:number}={})=><Field label={label} value={c[key]} onChange={value=>setCompany(key,value)} {...options}/>;
 
@@ -140,7 +148,7 @@ export default function RegistrationForm({preview,canSend,siteKey}:{preview:bool
       </aside>
       <section className={styles.panel}>
         <div className={styles.mobileProgress}><span>{submitted?"Concluído":`ETAPA ${step+1} DE 4`}</span><div><i style={{width:submitted?"100%":`${(step+1)*25}%`}}/></div></div>
-        {submitted ? <div className={styles.successScreen}><span className={styles.successIcon}>✓</span><h2 ref={heading} tabIndex={-1}>{preview?"Simulação concluída!":"Solicitação encaminhada!"}</h2><p>{preview?"O fluxo de cadastro foi validado nesta prévia. Nenhum cadastro foi armazenado ou enviado.":"Sua solicitação foi encaminhada para análise da equipe Opticom. O envio não representa aprovação automática do cadastro."}</p>{preview&&<button type="button" className={styles.primary} onClick={restart}>Recomeçar demonstração</button>}<a className={styles.backLink} href="/">Voltar ao site</a></div> :
+        {submitted ? <div className={styles.successScreen}><span className={styles.successIcon}>✓</span><h2 ref={heading} tabIndex={-1}>{preview?"Simulação concluída!":"Solicitação encaminhada!"}</h2><p>{preview?"O fluxo de cadastro foi validado nesta prévia. Nenhum cadastro foi armazenado ou enviado.":"O serviço de e-mail aceitou o encaminhamento para análise da equipe financeira Opticom. Isso não representa confirmação da entrega final nem aprovação automática do cadastro."}</p>{protocol&&!preview&&<p><strong>Protocolo: {protocol}</strong></p>}{preview&&<button type="button" className={styles.primary} onClick={restart}>Recomeçar demonstração</button>}<a className={styles.backLink} href="/">Voltar ao site</a></div> :
           <form onSubmit={next} noValidate>
             <div className={styles.formHead}><div><div className={styles.kicker}>ETAPA {String(step+1).padStart(2,"0")} / 04</div><h2 ref={heading} tabIndex={-1}>{steps[step].name}</h2><p>{["Comece pelo CNPJ. Complete o que não estiver disponível na consulta.","Informe os dados do sócio administrador da empresa.","Adicione fornecedores ou parceiros comerciais, se desejar.","Ajude nossa equipe a entender o perfil da sua ótica."][step]}</p></div><span className={styles.requiredNote}>* Campos obrigatórios</span></div>
             {step===0&&<><PrivacyNotice preview={preview}/>
@@ -207,10 +215,10 @@ export default function RegistrationForm({preview,canSend,siteKey}:{preview:bool
               {!preview&&canSend&&siteKey&&<TurnstileCheck key={sendReset} siteKey={siteKey} action="register_submit" onToken={onSendToken}/>}
               <label className={styles.check}><input type="checkbox" checked={extra.marketing} onChange={e=>setExtra("marketing",e.target.checked)}/><span>Gostaria de receber novidades, lançamentos e ofertas da Opticom. (Opcional)</span></label>
             </>}
-            {error&&<div role="alert" className={styles.errorBox}>{error}</div>}
+            {error&&<div role="alert" className={styles.errorBox}>{error}{protocol&&!preview&&<p>Protocolo: {protocol}</p>}</div>}
             <div className={styles.actions}>
               {step>0?<button type="button" className={styles.outline} onClick={()=>{setStep(step-1);setError("");}}>← Voltar</button>:<span/>}
-              <button className={styles.primary} type="submit" disabled={submitting||lookup.kind==="loading"||(step===3&&!preview&&(!canSend||!sendReady))}>{step<3?"Continuar →":submitting?"Concluindo...":preview?"Concluir simulação":canSend?"Enviar cadastro":"Envio indisponível"}</button>
+              <button className={styles.primary} type="submit" disabled={submitting||lookup.kind==="loading"||(step===3&&!preview&&(!canSend||!sendReady||submissionBlocked))}>{step<3?"Continuar →":submitting?"Concluindo...":preview?"Concluir simulação":canSend&&!submissionBlocked?"Enviar cadastro":"Envio indisponível"}</button>
             </div>
           </form>}
       </section>

@@ -12,7 +12,11 @@ def post(base,path,payload,origin=None):
     request=urllib.request.Request(base+path,data=json.dumps(payload).encode(),headers=headers,method="POST")
     try:
         with urllib.request.urlopen(request) as r:return r.status,json.load(r),r.headers
-    except urllib.error.HTTPError as e:return e.code,json.load(e),e.headers
+    except urllib.error.HTTPError as e:
+        raw=e.read()
+        try:data=json.loads(raw)
+        except json.JSONDecodeError:data={}
+        return e.code,data,e.headers
 
 def field(page,name):return page.get_by_label(name,exact=False)
 
@@ -75,6 +79,10 @@ with sync_playwright() as p:
     desktop.get_by_text("Revisei os dados e compreendi",exact=False).click()
     assert desktop.get_by_text("123.456.789-09",exact=False).count()==0
     desktop.screenshot(path=str(root/"05-perfil-comercial.png"),full_page=True)
+    desktop.locator("summary").click()
+    desktop.get_by_text("Na proposta de envio por e-mail",exact=False).wait_for()
+    desktop.screenshot(path=str(root/"05b-aviso-privacidade.png"),full_page=True)
+    desktop.locator("summary").click()
     desktop.get_by_role("button",name="Voltar",exact=False).last.click()
     desktop.get_by_role("heading",name="Referências",exact=True).wait_for()
     assert field(desktop,"Empresa / fornecedor").input_value()=="Fornecedor fictício"
@@ -90,7 +98,9 @@ with sync_playwright() as p:
     assert not errors,errors
 
     mobile=browser.new_page(locale="pt-BR",viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
-    mobile.route("**/*",lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
+    mobile_external=[];mobile_errors=[]
+    mobile.on("pageerror",lambda e:mobile_errors.append(str(e)))
+    mobile.route("**/*",lambda r:r.continue_() if r.request.url.startswith(url) else (mobile_external.append(r.request.url),r.abort()))
     mobile.goto(url+"/cadastro")
     mobile.get_by_role("heading",name="Dados da empresa").wait_for()
     assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
@@ -100,12 +110,32 @@ with sync_playwright() as p:
     assert field(mobile,"Razão social").input_value()=="ÓTICA DEMONSTRAÇÃO LTDA (FICTÍCIA)"
     assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     mobile.screenshot(path=str(root/"08-mobile-preenchido.png"),full_page=True)
+    mobile.get_by_role("button",name="Continuar").click()
+    field(mobile,"Nome completo").fill("Pessoa Exemplo")
+    field(mobile,"CPF").fill("12345678909")
+    field(mobile,"Data de nascimento").fill("15061980")
+    field(mobile,"WhatsApp com DDD").fill("43900000000")
+    mobile.get_by_role("button",name="Continuar").click()
+    mobile.get_by_role("heading",name="Referências",exact=True).wait_for()
+    mobile.get_by_role("button",name="Continuar").click()
+    mobile.get_by_role("heading",name="Perfil comercial",exact=True).wait_for()
+    field(mobile,"Tipo de empresa").select_option("Ótica independente")
+    field(mobile,"Principal foco de vendas").select_option("Ambos")
+    field(mobile,"Canal de atuação").select_option("Loja física")
+    mobile.get_by_role("checkbox",name="Hayamax",exact=True).check()
+    mobile.get_by_text("Revisei os dados e compreendi",exact=False).click()
+    mobile.get_by_role("button",name="Concluir simulação").click()
+    mobile.get_by_role("heading",name="Simulação concluída!").wait_for()
+    mobile.evaluate("window.scrollTo(0,0)")
+    mobile.screenshot(path=str(root/"09-mobile-confirmacao.png"),full_page=False)
+    assert not mobile_external,mobile_external
+    assert not mobile_errors,mobile_errors
     browser.close()
 
 for id,status in [("L9J5BYRT000101",200),("34238864000168",200),("12ABC34501DE35",404),("00000000000000",400)]:
     actual,data,headers=post(url,"/api/cadastro/consultar",{"cnpj":id},url)
     assert actual==status,(id,actual,data)
-    assert headers["Cache-Control"]=="no-store"
+    assert "no-store" in headers["Cache-Control"]
     if actual==200:
         assert data["source"]=="demo"
         assert all(k not in data["company"] for k in ["openingDate","legalNature","cnae"])
@@ -117,4 +147,16 @@ try:
     urllib.request.urlopen(closed+"/cadastro")
     raise AssertionError("Closed route accessible")
 except urllib.error.HTTPError as e: assert e.code==404,e.code
-print("PASS: 4 etapas, ambos CNPJ fictícios, erro/edição/retorno, simulação, responsividade desktop e mobile, nenhuma requisição externa, API bloqueada fora da prévia.")
+assert post(closed,"/cadastro/administracao/api",{},closed)[0]==404
+for path in ["/cadastro/administracao","/cadastro/administracao/api"]:
+    try:
+        urllib.request.urlopen(closed+path);raise AssertionError("Removed pilot route accessible")
+    except urllib.error.HTTPError as e: assert e.code==404,e.code
+# Public preview is not available when Host reports the public site, even if flag present.
+try:
+    urllib.request.urlopen(urllib.request.Request(url+"/cadastro",headers={"Host":"www.opticom.com.br"}));raise AssertionError("Preview public host accessible")
+except urllib.error.HTTPError as e:assert e.code==404,e.code
+# Public site regressions, no browser external requests needed.
+for path in ["/","/produtos","/produtos/hayamax-dualface","/visiontechday","/contato"]:
+    with urllib.request.urlopen(closed+path) as resp:assert resp.status==200,(path,resp.status)
+print("PASS: 4 etapas desktop e mobile, removed admin and public gates, public routes 200,  ambos CNPJ fictícios, erro/edição/retorno, simulação, responsividade desktop e mobile, nenhuma requisição externa, API bloqueada fora da prévia.")
