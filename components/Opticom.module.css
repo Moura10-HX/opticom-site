@@ -1692,8 +1692,8 @@
   object-position: left center;
   background: transparent;
 
-  /* Não aplicar filtro ao SVG atual */
-  filter: none;
+  /* Versão monocromática branca no rodapé escuro. */
+  filter: brightness(0) invert(1);
 }
 
 .footerBrand p {

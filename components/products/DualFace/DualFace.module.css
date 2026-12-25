@@ -8,7 +8,7 @@
 .heroText { min-width:0; }
 .eyebrow { display:inline-flex; align-items:center; gap:8px; color:#92bfe8; font-weight:700; font-size:.73rem; letter-spacing:.15em; line-height:1.6; }
 .eyebrow i { width:7px;height:7px;border-radius:50%;background:#63d4ff;box-shadow:0 0 14px #43aaff; }
-.logo { width:min(100%,570px); height:auto; display:block; mix-blend-mode:lighten; margin:20px 0 18px; }
+.logo { width:min(100%,570px); height:auto; display:block; mix-blend-mode:normal; margin:20px 0 18px; }
 .heroText h2 { font-size:clamp(2.1rem,4vw,3.8rem); line-height:1.08; letter-spacing:-.045em; margin:16px 0 21px; font-weight:700; }
 .heroText h2 span { color:#9dccf5; }
 .heroText p,.featurePanel p { color:#bdcce1; font-size:1.05rem; line-height:1.75; max-width:550px; }
@@ -101,7 +101,8 @@
 .featurePanel a.lightButton { color:#062351; }
 
 /* A animação ocupa a entrada inteira, como um fundo óptico sem moldura. */
-.page,.hero { background:#03091e; }
+.page { --dualface-night:#020719; background:var(--dualface-night); }
+.hero { background:var(--dualface-night); }
 .hero { border:0; overflow:hidden; }
 .header { padding:19px 0; }
 .film {
@@ -110,14 +111,23 @@
   width:100%;
   margin:0;
   min-width:0;
-  background:#03091e;
+  background:var(--dualface-night);
 }
 .filmBackdrop {
   position:relative;
   width:100%;
   aspect-ratio:16 / 9;
-  background:#03091e;
+  background:var(--dualface-night);
   overflow:hidden;
+}
+.filmBackdrop::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  pointer-events:none;
+  inset:0 0 auto;
+  height:clamp(10px,2.2vw,34px);
+  background:linear-gradient(to bottom,var(--dualface-night) 0%,transparent 100%);
 }
 .filmVideo {
   position:absolute;
@@ -126,7 +136,7 @@
   width:100%;
   height:100%;
   object-fit:contain;
-  background:#03091e;
+  background:var(--dualface-night);
   border:0;
   border-radius:0;
 }
