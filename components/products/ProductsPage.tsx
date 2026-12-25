@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./ProductsPage.module.css";
 import OptiVisionPage from "./OptiVisionPage";
+import { DualFaceFeature } from "./DualFace/DualFace";
 
 /* =========================================================
    TIPOS
@@ -533,6 +534,7 @@ function ProgressiveSection() {
           </p>
         </div>
 
+        <DualFaceFeature />
         <div className={styles.progressiveGrid}>
           {progressiveProducts.map((product) => (
             <article
@@ -844,6 +846,10 @@ function ProductsFooter() {
 
           <Link href="#progressivas">
             HayaMax Premium
+          </Link>
+
+          <Link href="/produtos/hayamax-dualface">
+            HayaMax DualFace
           </Link>
 
           <Link href="#linha-hayamax">
