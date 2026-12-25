@@ -54,7 +54,7 @@ export function DualFaceFilm() {
           muted
           playsInline
           preload="metadata"
-          poster="/products/hayamax/dualface-filme-poster.webp"
+          poster="/products/hayamax/dualface-filme-poster-v9.webp"
           aria-describedby="dualface-film-caption"
           aria-label="Animação da construção das duas superfícies e do mapa ilustrativo dos campos visuais da DualFace"
           width={1440}
@@ -63,7 +63,7 @@ export function DualFaceFilm() {
           onPause={() => setPlayback(videoRef.current?.ended ? "ended" : "paused")}
           onEnded={() => setPlayback("ended")}
         >
-          <source src="/products/hayamax/dualface-construcao-v8.mp4" type="video/mp4" />
+          <source src="/products/hayamax/dualface-construcao-v9.mp4" type="video/mp4" />
           A descrição da tecnologia está disponível nesta página.
         </video>
       </div>

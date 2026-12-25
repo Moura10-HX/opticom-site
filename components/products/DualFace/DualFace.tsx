@@ -12,8 +12,8 @@ const benefits = [
 ];
 
 function BrandMark() {
-  return <Image src="/products/hayamax/dualface-logo.webp" alt="DualFace — Tecnologia inovadora"
-    width={850} height={250} sizes="(max-width: 760px) 88vw, 540px" className={styles.logo} />;
+  return <Image src="/products/hayamax/dualface-logo-transparente.svg" alt="DualFace — Tecnologia inovadora"
+    width={850} height={250} unoptimized sizes="(max-width: 760px) 88vw, 540px" className={styles.logo} />;
 }
 
 function Wave() {
