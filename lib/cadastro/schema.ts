@@ -1,3 +1,4 @@
+import type {TransferConsent} from "./consent";
 export const demoCnpjs = ["L9J5BYRT000101", "34238864000168"] as const;
 
 export function normalizeCnpj(value: string): string {
@@ -58,12 +59,12 @@ export type Reference = { company: string; phone: string; };
 export const portfolioOptions = ["Hayamax","Varilux","Zeiss","Hoya","Outros"] as const;
 export type PortfolioInterest = typeof portfolioOptions[number];
 const validInterests = (value: unknown): value is PortfolioInterest[] => Array.isArray(value) && value.length <= portfolioOptions.length && new Set(value).size === value.length && value.every(item => portfolioOptions.includes(item));
-export type Extra = { businessType: string; focus: string; interested: PortfolioInterest[]; channel: string; origin: string; notes: string; marketing: boolean; acknowledged: boolean; };
-export type Registration = { company: Company; administrator: Administrator; references: Reference[]; extra: Extra; };
+export type Extra = { businessType: string; interested: PortfolioInterest[]; channel: string; origin: string; notes: string; marketing: boolean; acknowledged: boolean; };
+export type Registration = { company: Company; administrator: Administrator; references: Reference[]; extra: Extra; transferConsent?: TransferConsent; };
 export const emptyCompany: Company = { cnpj: "", legalName: "", tradeName: "", status: "", stateRegistration: "", email: "", phone: "", whatsapp: "", cep: "", street: "", number: "", district: "", city: "", uf: "", complement: "" };
 export const emptyAdministrator: Administrator = {name:"",cpf:"",birthDate:"",whatsapp:""};
 export const emptyReference: Reference = { company: "", phone: "" };
-export const emptyExtra: Extra = { businessType: "", focus: "", interested: [], channel: "", origin: "", notes: "", marketing: false, acknowledged: false };
+export const emptyExtra: Extra = { businessType: "", interested: [], channel: "", origin: "", notes: "", marketing: false, acknowledged: false };
 const emailOk = (x: string) => /^\S+@[^\s@]+\.[^\s@]+$/.test(x.trim());
 const phoneOk = (x: string) => /^\d{10,11}$/.test(x.replace(/[()\s-]/g, ""));
 const required = (x: string) => !!x.trim();
@@ -75,7 +76,9 @@ export function validateStep(form: Registration, step: number): string | null {
     if (![c.legalName,c.cep,c.street,c.number,c.district,c.city].every(required) || !states.includes(c.uf)) return "Preencha os campos obrigatórios da empresa e do endereço.";
     if (!/^\d{8}$/.test(c.cep.replace("-", ""))) return "Informe um CEP com oito dígitos.";
     if (!emailOk(c.email)) return "Informe um e-mail comercial válido.";
-    if (!phoneOk(c.phone) || (c.whatsapp && !phoneOk(c.whatsapp))) return "Informe o telefone comercial e, se preenchido, um WhatsApp válido com DDD.";
+    if (!required(c.stateRegistration)) return "Informe a inscrição estadual ou digite ISENTO, se aplicável.";
+    if (!phoneOk(c.phone)) return "Informe o telefone comercial com DDD.";
+    if (!phoneOk(c.whatsapp)) return "Informe um WhatsApp comercial válido com DDD.";
   }
   if (step === 1) {
     const a=form.administrator;
@@ -86,9 +89,9 @@ export function validateStep(form: Registration, step: number): string | null {
   }
   if (step === 2 && (form.references.length > 3 || form.references.some(r => !(required(r.company) && phoneOk(r.phone))))) return "Preencha empresa e telefone de cada referência ou remova os registros em branco.";
   if (step === 3) {
-    if (!required(form.extra.businessType) || !required(form.extra.focus) || !required(form.extra.channel)) return "Preencha o perfil comercial da sua empresa.";
+    if (!required(form.extra.businessType) || !required(form.extra.channel)) return "Preencha o perfil comercial da sua empresa.";
     if (!validInterests(form.extra.interested)) return "Selecione opções válidas no portfólio.";
-    if (!form.extra.acknowledged) return "Confirme a revisão dos dados antes de concluir.";
+    if (!form.extra.acknowledged) return "Confirme o aceite antes de concluir.";
   }
   return null;
 }
