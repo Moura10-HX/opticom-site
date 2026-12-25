@@ -21,7 +21,7 @@ const fixture=()=>schema.parseRegistration({
 });
 const protocol=submission.submissionProtocol(randomUUID());
 const all={
- CADASTRO_EMAIL_PROVIDER:"resend",CADASTRO_RESEND_API_KEY:fakeKey,CADASTRO_FROM_EMAIL:"Opticom Cadastro <cadastro@mailer.opticom.com.br>",
+ CADASTRO_GLOBAL_RATE_HOST:"opticom-cadastro-limit.synthetic-test.workers.dev",CADASTRO_GLOBAL_RATE_SECRET:"A".repeat(43),CADASTRO_EMAIL_PROVIDER:"resend",CADASTRO_RESEND_API_KEY:fakeKey,CADASTRO_FROM_EMAIL:"Opticom Cadastro <cadastro@mailer.opticom.com.br>",
  OPTICOM_CADASTRO_PRIVACY_APPROVED:"1",OPTICOM_CADASTRO_EDGE_RATE_LIMIT_READY:"1",CADASTRO_RESEND_PROVIDER_APPROVED:"1",CADASTRO_RESEND_ACCOUNT_PROTECTED:"1",CADASTRO_FINANCE_MAILBOX_PROTECTED:"1",CADASTRO_INTERNATIONAL_TRANSFER_APPROVED:"1",CADASTRO_RESEND_TRANSFER_APPROVED:"1",CADASTRO_RESEND_RETENTION_APPROVED:"1",
  CADASTRO_TITAN_PROVIDER_APPROVED:"1",CADASTRO_TITAN_DEDICATED_SENDER_APPROVED:"1",CADASTRO_TITAN_SMTP_USER:"cadastro@opticom.com.br",CADASTRO_TITAN_SMTP_APP_PASSWORD:"fake-only-not-real"
 };
@@ -93,7 +93,7 @@ test("submission with real server Turnstile verifier mocked, same ID across rest
   assert.equal(url,"https://api.resend.com/emails");calls.push({headers:opts.headers,body:opts.body});return Response.json({id:"4d1d108d-8aa4-4ec4-b52d-8103df4c6b2f"});
  };
  const id=randomUUID(),body={registration:fixture(),submissionId:id,turnstileToken:"synthetic-"+randomUUID()};
- const makeDeps=()=>({ledger:new submission.SubmissionLedger(),takeRate:()=>true,verify:token=>turnstile.verifyTurnstile(token,"register_submit","https://www.opticom.com.br"),send:(form,p)=>delivery.deliverRegistration(form,{provider:"resend",config:{apiKey:fakeKey}},p)});
+ const makeDeps=()=>({ledger:new submission.SubmissionLedger(),takeRate:()=>true,takeDistributedRate:async()=>"allowed",verify:token=>turnstile.verifyTurnstile(token,"register_submit","https://www.opticom.com.br"),send:(form,p)=>delivery.deliverRegistration(form,{provider:"resend",config:{apiKey:fakeKey}},p)});
  try{
   const deps=makeDeps(),first=await submission.submitByEmail(body,deps);assert.equal(first.status,200);
   assert.equal((await submission.submitByEmail(body,deps)).status,403);assert.equal(calls.length,1);
@@ -106,7 +106,7 @@ test("submission with real server Turnstile verifier mocked, same ID across rest
 test("ambiguous delivery blocks duplicate; validation/anti-bot/rate before provider",async()=>{
  let sent=0;
  const body={registration:fixture(),submissionId:randomUUID(),turnstileToken:"synthetic"};
- const deps={ledger:new submission.SubmissionLedger(),takeRate:()=>true,verify:async()=>"ok",send:async()=>{sent++;throw Error("provider PII never surface");}};
+ const deps={ledger:new submission.SubmissionLedger(),takeRate:()=>true,takeDistributedRate:async()=>"allowed",verify:async()=>"ok",send:async()=>{sent++;throw Error("provider PII never surface");}};
  assert.equal((await submission.submitByEmail({...body,registration:{}},deps)).status,400);
  assert.equal((await submission.submitByEmail(body,{...deps,verify:async()=>"invalid"})).status,403);
  const unavailable=await submission.submitByEmail(body,{...deps,verify:async()=>"unavailable"});assert.equal(unavailable.status,503);assert.equal(unavailable.body.retrySafe,true);

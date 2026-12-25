@@ -112,7 +112,7 @@ test("SMTP mail includes approved fields, only fixed Financeiro recipient, no PI
 test("Opaque submission claim, challenge, idempotency, ambiguity, capacity and no PII cache",async()=>{
  const {SubmissionLedger,submitByEmail}=require(path.join(root,"submission.js"));const {randomUUID}=require("node:crypto");
  let now=1000,sendCount=0,verifyCount=0;const ledger=new SubmissionLedger(()=>now,100,2),body={registration:fixture(),submissionId:randomUUID(),turnstileToken:"synthetic"};
- const deps={ledger,takeRate:()=>true,verify:async()=>{verifyCount++;return "ok"},send:async()=>{sendCount++}};
+ const deps={ledger,takeRate:()=>true,takeDistributedRate:async()=>"allowed",verify:async()=>{verifyCount++;return "ok"},send:async()=>{sendCount++}};
  const result=await submitByEmail(body,deps);assert.equal(result.status,200);assert.ok(result.body.protocol.startsWith("CAD-"));
  const duplicate=await submitByEmail(body,deps);assert.equal(duplicate.body.protocol,result.body.protocol);assert.equal(sendCount,1);assert.equal(verifyCount,2);
  assert.ok(!JSON.stringify([...ledger.entries]).includes("123.456.789-09"));assert.ok(!JSON.stringify([...ledger.entries]).includes("L9J5BYRT"));
@@ -134,6 +134,9 @@ test("production release flags and bounded rate limit",()=>{
   process.env.OPTICOM_CADASTRO_PRIVACY_APPROVED="1";
   assert.equal(server.releaseReady(),false);
   process.env.OPTICOM_CADASTRO_EDGE_RATE_LIMIT_READY="1";
+  assert.equal(server.releaseReady(),false);
+  process.env.CADASTRO_GLOBAL_RATE_HOST="opticom-cadastro-limit.synthetic-test.workers.dev";
+  process.env.CADASTRO_GLOBAL_RATE_SECRET="A".repeat(43);
   assert.equal(server.releaseReady(),true);
   assert.equal(server.smtpReleaseReady(),false);
   process.env.CADASTRO_TITAN_PROVIDER_APPROVED="1";process.env.CADASTRO_FINANCE_MAILBOX_PROTECTED="1";process.env.CADASTRO_INTERNATIONAL_TRANSFER_APPROVED="1";

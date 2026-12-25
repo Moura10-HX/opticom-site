@@ -1,4 +1,5 @@
 import {createHash} from "node:crypto";
+import type {GlobalRateResult} from "./global-rate";
 import {parseRegistration,type Registration} from "./schema";
 
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -29,6 +30,10 @@ export class SubmissionLedger {
     this.entries.set(id,{protocol,state:"pending",expires:now+this.ttlMs});
     return {status:"new",protocol};
   }
+  // No delivery was attempted if the distributed limiter rejects or fails.
+  releaseBeforeDelivery(id:string) {
+    if(this.entries.get(id)?.state==="pending")this.entries.delete(id);
+  }
   finish(id:string,state:"accepted"|"uncertain") {
     const known=this.entries.get(id);
     if(known?.state==="pending"){
@@ -41,6 +46,7 @@ export type SubmissionResult={status:number;body:{success?:boolean;protocol?:str
 type Dependencies={
   verify:(token:unknown)=>Promise<"ok"|"invalid"|"unavailable">;
   takeRate:()=>boolean;
+  takeDistributedRate:()=>Promise<GlobalRateResult>;
   send:(registration:Registration,protocol:string)=>Promise<void>;
   ledger?:SubmissionLedger;
 };
@@ -65,6 +71,14 @@ export async function submitByEmail(body:unknown,deps:Dependencies):Promise<Subm
   if(claim.status==="accepted")return accepted(claim.protocol);
   if(claim.status==="pending")return fail(409,"O envio já está em andamento. Aguarde a confirmação; consulte a Opticom pelo protocolo.",claim.protocol,true);
   if(claim.status==="uncertain")return fail(409,ambiguous,claim.protocol,true);
+  // Only a validated new operation spends an anonymous global slot. An
+  // invalid challenge or duplicate never touches Cloudflare storage.
+  let global:GlobalRateResult="unavailable";
+  try{global=await deps.takeDistributedRate();}catch{/* fail closed */}
+  if(global!=="allowed"){
+    active.releaseBeforeDelivery(value.submissionId);
+    return fail(global==="limited"?429:503,global==="limited"?"Limite temporário de envios. Tente novamente mais tarde.":"Verificação de segurança temporariamente indisponível. Tente novamente mais tarde.",undefined,false,true);
+  }
   try{
     await deps.send(registration,claim.protocol);
     active.finish(value.submissionId,"accepted");

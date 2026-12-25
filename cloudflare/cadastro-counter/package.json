@@ -1,0 +1,1 @@
+{"name":"opticom-cadastro-counter","private":true,"type":"module","scripts":{"test":"node --test counter.test.mjs","deploy":"wrangler deploy --config wrangler.jsonc"},"devDependencies":{"wrangler":"4.177.0","miniflare":"5.20261217.1"}}

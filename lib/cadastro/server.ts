@@ -1,3 +1,4 @@
+import {globalRateConfigured} from "./global-rate";
 export function previewMode() { return process.env.OPTICOM_CADASTRO_PREVIEW === "1"; }
 export function registrationEnabled() { /* Review only; no environment flag opens public signup. */ return false; }
 const localHost = (value:string|null) => value!==null && /^(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(value);
@@ -64,7 +65,7 @@ export function rateAvailable(key: string, limit:number, periodMs:number) {
   return true;
 }
 export function releaseReady() {
-  return process.env.OPTICOM_CADASTRO_PRIVACY_APPROVED==="1" && process.env.OPTICOM_CADASTRO_EDGE_RATE_LIMIT_READY==="1";
+  return process.env.OPTICOM_CADASTRO_PRIVACY_APPROVED==="1" && process.env.OPTICOM_CADASTRO_EDGE_RATE_LIMIT_READY==="1" && globalRateConfigured();
 }
 
 // Additional independent release gates. These never override registrationEnabled().

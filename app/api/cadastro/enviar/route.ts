@@ -3,6 +3,7 @@ import {allowedOrigin,previewRequest,registrationEnabled,result,smallJson,rateAv
 import {verifyTurnstile,publicTurnstileSiteKey} from "@/lib/cadastro/turnstile";
 import {configuredDelivery,deliverRegistration} from "@/lib/cadastro/delivery";
 import {submitByEmail} from "@/lib/cadastro/submission";
+import {takeGlobalRate} from "@/lib/cadastro/global-rate";
 
 export const runtime="nodejs";
 export async function POST(request: Request) {
@@ -25,6 +26,7 @@ export async function POST(request: Request) {
     const response=await submitByEmail(body,{
       verify:token=>verifyTurnstile(token,"register_submit",request.headers.get("origin")),
       takeRate:()=>rateAvailable("envio-global",30,3600000),
+      takeDistributedRate:()=>takeGlobalRate("enviar"),
       send:(registration,protocol)=>deliverRegistration(registration,config,protocol)
     });
     return result(response.body,response.status);

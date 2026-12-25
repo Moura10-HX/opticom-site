@@ -111,7 +111,7 @@ test("SMTP disconnect after DATA is ambiguous; same ID never sends a second mess
  const server=await fakeSmtp({implicit:true,dropAfterData:true}),transport=createTransport(localOptions(server,{implicit:true}));
  try {
   const request={registration:fixture(),submissionId:randomUUID(),turnstileToken:"synthetic"};
-  const deps={ledger:new SubmissionLedger(),verify:async()=>"ok",takeRate:()=>true,send:(data,id)=>mail.sendRegistrationWithTransport(data,config.user,id,transport)};
+  const deps={ledger:new SubmissionLedger(),verify:async()=>"ok",takeRate:()=>true,takeDistributedRate:async()=>"allowed",send:(data,id)=>mail.sendRegistrationWithTransport(data,config.user,id,transport)};
   const first=await submitByEmail(request,deps);assert.equal(first.status,503);assert.equal(first.body.uncertain,true);assert.equal(server.stats.messages.length,1);
   const second=await submitByEmail(request,deps);assert.equal(second.status,409);assert.equal(second.body.uncertain,true);assert.equal(first.body.protocol,second.body.protocol);assert.equal(server.stats.messages.length,1);
  }finally{transport.close();await server.close();}
