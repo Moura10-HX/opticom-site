@@ -8,6 +8,8 @@ import type {FormEvent,ReactNode} from "react";
 import {demoCnpjs,emptyCompany,emptyAdministrator,emptyExtra,emptyReference,formatBirthDate,formatCpf,formatCnpj,isValidCnpj,normalizeCnpj,portfolioOptions,states,validateStep} from "@/lib/cadastro/schema";
 import type {Company, Administrator, Extra, Reference, Registration} from "@/lib/cadastro/schema";
 import styles from "./cadastro.module.css";
+import TurnstileCheck from "./TurnstileCheck";
+import PrivacyNotice from "./PrivacyNotice";
 
 const steps = [
   {name:"Dados da empresa", subtitle:"Identificação e endereço"},
@@ -28,13 +30,22 @@ function SectionTitle({title,children}: {title:string;children?:ReactNode}) {
   return <div className={styles.sectionTitle}><h3>{title}</h3>{children && <p>{children}</p>}</div>;
 }
 
-export default function RegistrationForm({preview,canSend}:{preview:boolean;canSend:boolean}) {
+export default function RegistrationForm({preview,canSend,siteKey}:{preview:boolean;canSend:boolean;siteKey:string|null}) {
   const [form,setForm]=useState<Registration>({company:{...emptyCompany},administrator:{...emptyAdministrator},references:[],extra:{...emptyExtra}});
   const [step,setStep]=useState(0);
   const [lookup,setLookup]=useState<{kind:"idle"|"loading"|"success"|"error";text:string}>({kind:"idle",text:""});
   const [error,setError]=useState("");
   const [submitting,setSubmitting]=useState(false);
   const [submitted,setSubmitted]=useState(false);
+  const lookupTokenRef=useRef<string|null>(null);
+  const sendTokenRef=useRef<string|null>(null);
+  const [lookupReady,setLookupReady]=useState(false);
+  const [sendReady,setSendReady]=useState(false);
+  const [lookupReset,setLookupReset]=useState(0);
+  const [sendReset,setSendReset]=useState(0);
+  const autoAttempted=useRef("");
+  const onLookupToken=useCallback((token:string|null)=>{lookupTokenRef.current=token;setLookupReady(!!token);},[]);
+  const onSendToken=useCallback((token:string|null)=>{sendTokenRef.current=token;setSendReady(!!token);},[]);
   const heading=useRef<HTMLHeadingElement>(null);
   const previousCnpj=useRef("");
   const queryRef=useRef<AbortController|null>(null);
@@ -55,6 +66,7 @@ export default function RegistrationForm({preview,canSend}:{preview:boolean;canS
     setError("");
     queryRef.current?.abort();
     previousCnpj.current="";
+    autoAttempted.current="";
     const formatted=formatCnpj(value);
     setForm(f=>({...f,company:normalizeCnpj(formatted)===normalizeCnpj(f.company.cnpj)?{...f.company,cnpj:formatted}:{...emptyCompany,cnpj:formatted}}));
     setLookup({kind:"idle",text:""});
@@ -64,13 +76,17 @@ export default function RegistrationForm({preview,canSend}:{preview:boolean;canS
     if(!isValidCnpj(raw)){setLookup({kind:"error",text:"Confira o CNPJ antes de consultar."});return;}
     const cnpj=normalizeCnpj(raw);
     if(previousCnpj.current===cnpj)return;
+    const token=lookupTokenRef.current;
+    if(!preview&&!token){setLookup({kind:"error",text:"Conclua a verificação de segurança antes de consultar."});return;}
     previousCnpj.current=cnpj;
+    autoAttempted.current=cnpj;
+    if(!preview){onLookupToken(null);setLookupReset(v=>v+1);}
     queryRef.current?.abort();
     const controller=new AbortController();
     queryRef.current=controller;
     setLookup({kind:"loading",text:"Consultando os dados da empresa..."});
     try {
-      const res=await fetch("/api/cadastro/consultar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cnpj}),signal:controller.signal});
+      const res=await fetch("/api/cadastro/consultar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(preview?{cnpj}:{cnpj,turnstileToken:token}),signal:controller.signal});
       const data=await res.json();
       if(controller.signal.aborted)return;
       if(!res.ok || !data.company)throw new Error(data.error || "Consulta indisponível.");
@@ -81,13 +97,13 @@ export default function RegistrationForm({preview,canSend}:{preview:boolean;canS
       previousCnpj.current="";
       setLookup({kind:"error",text:e instanceof Error?e.message:"Não foi possível consultar. Você pode preencher os dados manualmente."});
     }
-  },[]);
+  },[preview,onLookupToken]);
 
   useEffect(()=>{
-    if(step!==0 || !isValidCnpj(c.cnpj))return;
+    if(step!==0 || !isValidCnpj(c.cnpj) || (!preview&&!lookupReady) || autoAttempted.current===normalizeCnpj(c.cnpj))return;
     const timeout=setTimeout(()=>void consult(c.cnpj),450);
     return()=>clearTimeout(timeout);
-  },[c.cnpj,consult,step]);
+  },[c.cnpj,consult,step,preview,lookupReady]);
 
   async function next(e:FormEvent) {
     e.preventDefault();
@@ -97,15 +113,19 @@ export default function RegistrationForm({preview,canSend}:{preview:boolean;canS
     if(step<3){setStep(step+1);return;}
     if(!preview&&!canSend){setError("Envio ainda não habilitado.");return;}
     for(let s=0;s<3;s++){const message=validateStep(form,s);if(message){setStep(s);setError(message);return;}}
+    if(submitting)return;
+    const token=sendTokenRef.current;
+    if(!preview&&!token){setError("Conclua a verificação de segurança antes de enviar.");return;}
+    if(!preview){onSendToken(null);setSendReset(v=>v+1);}
     setSubmitting(true);
     try {
-      const res=await fetch("/api/cadastro/enviar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});
+      const res=await fetch("/api/cadastro/enviar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(preview?form:{registration:form,turnstileToken:token})});
       const data=await res.json();
       if(!res.ok || (preview?data.simulated!==true:data.success!==true))throw new Error(data.error || "Não foi possível concluir.");
       setSubmitted(true);
     } catch(e){setError(e instanceof Error?e.message:"Tente novamente.");} finally {setSubmitting(false);}
   }
-  function restart(){setForm({company:{...emptyCompany},administrator:{...emptyAdministrator},references:[],extra:{...emptyExtra}});setStep(0);setLookup({kind:"idle",text:""});setSubmitted(false);previousCnpj.current="";setError("");}
+  function restart(){setForm({company:{...emptyCompany},administrator:{...emptyAdministrator},references:[],extra:{...emptyExtra}});setStep(0);setLookup({kind:"idle",text:""});setSubmitted(false);previousCnpj.current="";autoAttempted.current="";setError("");}
 
   const field=(key:keyof Company,label:string,options:{required?:boolean;readOnly?:boolean;type?:string;wide?:boolean;placeholder?:string;maxLength?:number}={})=><Field label={label} value={c[key]} onChange={value=>setCompany(key,value)} {...options}/>;
 
@@ -123,10 +143,12 @@ export default function RegistrationForm({preview,canSend}:{preview:boolean;canS
         {submitted ? <div className={styles.successScreen}><span className={styles.successIcon}>✓</span><h2 ref={heading} tabIndex={-1}>{preview?"Simulação concluída!":"Solicitação encaminhada!"}</h2><p>{preview?"O fluxo de cadastro foi validado nesta prévia. Nenhum cadastro foi armazenado ou enviado.":"Sua solicitação foi encaminhada para análise da equipe Opticom. O envio não representa aprovação automática do cadastro."}</p>{preview&&<button type="button" className={styles.primary} onClick={restart}>Recomeçar demonstração</button>}<a className={styles.backLink} href="/">Voltar ao site</a></div> :
           <form onSubmit={next} noValidate>
             <div className={styles.formHead}><div><div className={styles.kicker}>ETAPA {String(step+1).padStart(2,"0")} / 04</div><h2 ref={heading} tabIndex={-1}>{steps[step].name}</h2><p>{["Comece pelo CNPJ. Complete o que não estiver disponível na consulta.","Informe os dados do sócio administrador da empresa.","Adicione fornecedores ou parceiros comerciais, se desejar.","Ajude nossa equipe a entender o perfil da sua ótica."][step]}</p></div><span className={styles.requiredNote}>* Campos obrigatórios</span></div>
-            {step===0&&<>
+            {step===0&&<><PrivacyNotice preview={preview}/>
               <div className={styles.lookupBox}>
                 <div className={styles.lookupHeading}><span aria-hidden="true">⌕</span><div><h3>Consulta de CNPJ</h3><p>O preenchimento começa automaticamente após um CNPJ válido. {preview?"Na versão prevista, a consulta usa a BrasilAPI, baseada em dados públicos da Receita Federal.":"Consulta de base pública, que pode conter informações desatualizadas."}</p></div></div>
-                <div className={styles.lookupRow}><label><span>CNPJ <b>*</b></span><input value={c.cnpj} onChange={e=>changeCnpj(e.target.value)} placeholder="00.000.000/0000-00" maxLength={18} autoCapitalize="characters" spellCheck={false} aria-required="true"/></label><button type="button" onClick={()=>{previousCnpj.current="";void consult(c.cnpj);}} disabled={lookup.kind==="loading"} className={styles.primary}>{lookup.kind==="loading"?"Consultando...":"Consultar CNPJ"}</button></div>
+                <div className={styles.lookupRow}><label><span>CNPJ <b>*</b></span><input value={c.cnpj} onChange={e=>changeCnpj(e.target.value)} placeholder="00.000.000/0000-00" maxLength={18} autoCapitalize="characters" spellCheck={false} aria-required="true"/></label><button type="button" onClick={()=>{previousCnpj.current="";void consult(c.cnpj);}} disabled={lookup.kind==="loading"||(!preview&&!lookupReady)} className={styles.primary}>{lookup.kind==="loading"?"Consultando...":"Consultar CNPJ"}</button></div>
+                {!preview&&<p className={styles.hint}>O CNPJ será consultado em uma base pública e a segurança do acesso será verificada pelo Cloudflare Turnstile. <a href="#aviso-privacidade" className={styles.privacyLink}>Aviso de privacidade</a></p>}
+                {!preview&&(siteKey?<TurnstileCheck key={lookupReset} siteKey={siteKey} action="cnpj_lookup" onToken={onLookupToken}/>:<p className={styles.errorText} role="status">Verificação de segurança indisponível. Você pode preencher os dados manualmente.</p>)}
                 {preview&&<div className={styles.demoRow}><span>Para testar:</span>{demoCnpjs.map(id=><button key={id} type="button" onClick={()=>changeCnpj(id)}>{formatCnpj(id)}</button>)}</div>}
                 {lookup.text&&<p className={lookup.kind==="error"?styles.errorText:styles.lookupStatus} role="status">{lookup.text}</p>}
               </div>
@@ -180,14 +202,15 @@ export default function RegistrationForm({preview,canSend}:{preview:boolean;canS
               </div>
               <SectionTitle title="Revise o cadastro"/>
               <div className={styles.review}><strong>{c.legalName}</strong><span>{c.cnpj} · {c.city}/{c.uf}</span><span>Sócio administrador: {form.administrator.name} · {form.references.length} referência(s)</span>{extra.interested.length>0&&<span>Interesse no portfólio: {extra.interested.join(", ")}</span>}</div>
-              <div className={styles.notice}><strong>{preview?"Aviso de privacidade da prévia":"Aviso de lançamento"}</strong><p>{preview?"Esta demonstração não realiza consultas reais e não salva dados. Na versão prevista, a consulta usará a BrasilAPI e a solicitação será encaminhada à equipe financeira da Opticom por Resend. O aviso definitivo será validado antes do lançamento.":"Os dados informados serão usados para analisar e atender a solicitação de cadastro comercial. A consulta de CNPJ usa base pública; os dados do sócio administrador, incluindo CPF, nascimento e WhatsApp, são informados pelo solicitante e serão encaminhados por serviço de e-mail à equipe financeira da Opticom para análise cadastral. Não informe dados de terceiros sem autorização. Para dúvidas sobre seus dados, utilize a página de contato."}</p></div>
-              <label className={styles.check}><input type="checkbox" checked={extra.acknowledged} onChange={e=>setExtra("acknowledged",e.target.checked)}/><span>Revisei os dados e compreendi {preview?"que esta é uma simulação":"o aviso sobre o uso das informações"}. *</span></label>
+              <PrivacyNotice preview={preview}/>
+              <label className={styles.check}><input type="checkbox" checked={extra.acknowledged} onChange={e=>setExtra("acknowledged",e.target.checked)}/><span>Revisei os dados e {preview?"compreendi que esta é uma simulação":"li o aviso de privacidade do cadastro"}. *</span></label>
+              {!preview&&canSend&&siteKey&&<TurnstileCheck key={sendReset} siteKey={siteKey} action="register_submit" onToken={onSendToken}/>}
               <label className={styles.check}><input type="checkbox" checked={extra.marketing} onChange={e=>setExtra("marketing",e.target.checked)}/><span>Gostaria de receber novidades, lançamentos e ofertas da Opticom. (Opcional)</span></label>
             </>}
             {error&&<div role="alert" className={styles.errorBox}>{error}</div>}
             <div className={styles.actions}>
               {step>0?<button type="button" className={styles.outline} onClick={()=>{setStep(step-1);setError("");}}>← Voltar</button>:<span/>}
-              <button className={styles.primary} type="submit" disabled={submitting||lookup.kind==="loading"||(step===3&&!preview&&!canSend)}>{step<3?"Continuar →":submitting?"Concluindo...":preview?"Concluir simulação":canSend?"Enviar cadastro":"Envio indisponível"}</button>
+              <button className={styles.primary} type="submit" disabled={submitting||lookup.kind==="loading"||(step===3&&!preview&&(!canSend||!sendReady))}>{step<3?"Continuar →":submitting?"Concluindo...":preview?"Concluir simulação":canSend?"Enviar cadastro":"Envio indisponível"}</button>
             </div>
           </form>}
       </section>

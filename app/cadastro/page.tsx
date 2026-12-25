@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {previewMode, registrationEnabled, releaseReady} from "@/lib/cadastro/server";
-import {isVerifiedSenderConfigured} from "@/lib/cadastro/mail";
+import {publicTurnstileSiteKey} from "@/lib/cadastro/turnstile";
 import RegistrationForm from "./RegistrationForm";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 export default function CadastroPage() {
   const preview = previewMode();
   if (!preview && !registrationEnabled()) notFound();
-  const canSend=registrationEnabled() && releaseReady() && process.env.OPTICOM_CADASTRO_EMAIL_ENABLED==="1" && !!process.env.CADASTRO_RESEND_API_KEY && isVerifiedSenderConfigured(process.env.CADASTRO_FROM_EMAIL);
-  return <RegistrationForm preview={preview} canSend={canSend} />;
+  const siteKey=preview||!releaseReady()?null:publicTurnstileSiteKey();
+  // No personal-data delivery until the restricted portal has been implemented.
+  const canSend=false;
+  return <RegistrationForm preview={preview} canSend={canSend} siteKey={siteKey} />;
 }

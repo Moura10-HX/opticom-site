@@ -1,12 +1,27 @@
 export function previewMode() { return process.env.OPTICOM_CADASTRO_PREVIEW === "1"; }
-export function registrationEnabled() { return process.env.OPTICOM_CADASTRO_ENABLED === "1"; }
+export function registrationEnabled() { /* Private pilot only; no environment flag opens public signup. */ return false; }
 export function result(body: object, status = 200) { return Response.json(body, {status, headers: {"Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow"}}); }
 export async function smallJson(request: Request, max = 20000): Promise<unknown> {
-  if (!request.headers.get("content-type")?.startsWith("application/json")) throw new Error("Conteúdo inválido");
-  if (Number(request.headers.get("content-length") || 0) > max) throw new Error("Conteúdo muito grande");
-  const text = await request.text();
-  if (text.length > max) throw new Error("Conteúdo muito grande");
-  return JSON.parse(text);
+  if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get("content-type") || "")) throw new Error("Conteúdo inválido");
+  const declared=request.headers.get("content-length");
+  if (declared!==null && (!/^\d+$/.test(declared) || Number(declared)>max)) throw new Error("Conteúdo muito grande");
+  if (!request.body) throw new Error("Conteúdo inválido");
+  const reader=request.body.getReader();
+  const chunks:Uint8Array[]=[];
+  let length=0;
+  try {
+    while (true) {
+      const {done,value}=await reader.read();
+      if (done) break;
+      length+=value.byteLength;
+      if (length>max) { void reader.cancel().catch(()=>{}); throw new Error("Conteúdo muito grande"); }
+      chunks.push(value);
+    }
+  } finally { reader.releaseLock(); }
+  const bytes=new Uint8Array(length);
+  let offset=0;
+  for (const chunk of chunks) { bytes.set(chunk,offset); offset+=chunk.byteLength; }
+  return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
 }
 export function allowedOrigin(request: Request) {
   const origin = request.headers.get("origin");
