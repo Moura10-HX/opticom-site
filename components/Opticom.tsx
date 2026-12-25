@@ -1421,7 +1421,7 @@ function Footer() {
           <Link href="#">Nossa História</Link>
           <Link href="#">Missão e Valores</Link>
           <Link href="#">Trabalhe Conosco</Link>
-          <Link href="/visiontechday">Vision Tech Day 2027</Link>
+          <a href="/visiontechday">Vision Tech Day 2027</a>
         </div>
 
         <div className={styles.footerColumn}>
@@ -1520,10 +1520,10 @@ function VisionTechDaySection() {
             <p>Tecnologia, conhecimento e visão de futuro para o mercado óptico.</p>
           </div>
           <div className={styles.eventAction}>
-            <Link href="/visiontechday" className={styles.eventLink}>
+            <a href="/visiontechday" className={styles.eventLink}>
               Conheça o Vision Tech Day
               <ArrowRightIcon className={styles.eventArrow} />
-            </Link>
+            </a>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import MetaPixel from "@/components/MetaPixel";
+import CookieConsent from "@/components/cookies/CookieConsent";
 
 const siteTitle =
   "Opticom | Laboratório Óptico Especialista em Lentes FreeForm";
@@ -67,7 +67,7 @@ export default function RootLayout({
     <html lang="pt-BR">
       <body>
   {children}
-  <MetaPixel />
+  <CookieConsent />
 </body>
     </html>
   );
