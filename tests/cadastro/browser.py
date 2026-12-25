@@ -81,6 +81,13 @@ with sync_playwright() as p:
     desktop.screenshot(path=str(root/"05-perfil-comercial.png"),full_page=True)
     desktop.locator("summary").click()
     desktop.get_by_text("Na proposta de envio por e-mail",exact=False).wait_for()
+    aviso=desktop.locator("#aviso-privacidade").last
+    assert "Resend" in aviso.inner_text()
+    assert "Estados Unidos" in aviso.inner_text()
+    assert "30 dias" in aviso.inner_text()
+    assert "serviço remetente (cadastro@mailer.opticom.com.br)" in aviso.inner_text()
+    assert "caixa de destino do Financeiro da Opticom, hospedada no Titan (financeiro@opticom.com.br)" in aviso.inner_text()
+    assert desktop.evaluate("localStorage.length===0 && sessionStorage.length===0")
     desktop.screenshot(path=str(root/"05b-aviso-privacidade.png"),full_page=True)
     desktop.locator("summary").click()
     desktop.get_by_role("button",name="Voltar",exact=False).last.click()
@@ -128,8 +135,39 @@ with sync_playwright() as p:
     mobile.get_by_role("heading",name="Simulação concluída!").wait_for()
     mobile.evaluate("window.scrollTo(0,0)")
     mobile.screenshot(path=str(root/"09-mobile-confirmacao.png"),full_page=False)
+    assert mobile.evaluate("localStorage.length===0 && sessionStorage.length===0")
     assert not mobile_external,mobile_external
     assert not mobile_errors,mobile_errors
+    # A future public CTA must use a native <a href="/cadastro">, not Next Link
+    # or router.push. Inject a TEST-ONLY anchor (no public link added to source).
+    # Fulfill the home Meta script locally, proving it cannot survive navigation.
+    navigation=browser.new_page(locale="pt-BR",viewport={"width":1440,"height":900})
+    external_after_cadastro=[]
+    def navigation_route(r):
+        target=r.request.url
+        if target.startswith(url): r.continue_()
+        elif target.startswith("https://connect.facebook.net/"):
+            if "/cadastro" in navigation.url: external_after_cadastro.append(target)
+            r.fulfill(status=200,content_type="application/javascript",body="window.__marketingSentinel = true;")
+        else:
+            if "/cadastro" in navigation.url: external_after_cadastro.append(target)
+            r.abort()
+    navigation.route("**/*",navigation_route)
+    assert navigation.goto(url+"/").status==200
+    navigation.wait_for_function("window.__marketingSentinel === true && typeof window.fbq === 'function'")
+    assert navigation.locator('a[href="/cadastro"]').count()==0
+    navigation.evaluate("""() => {
+        const a=document.createElement('a');a.href='/cadastro';a.textContent='Teste local navegação';
+        a.id='test-only-cadastro';a.style.cssText='position:fixed;top:0;left:0;z-index:99999;background:white;color:black;padding:12px';
+        document.body.appendChild(a);
+    }""")
+    with navigation.expect_navigation(wait_until="domcontentloaded"):
+        navigation.locator("#test-only-cadastro").click()
+    navigation.get_by_role("heading",name="Dados da empresa").wait_for()
+    assert navigation.evaluate("typeof window.__marketingSentinel === 'undefined' && typeof window.fbq === 'undefined'")
+    assert not external_after_cadastro, external_after_cadastro
+    assert navigation.evaluate("localStorage.length===0 && sessionStorage.length===0")
+    navigation.close()
     browser.close()
 
 for id,status in [("L9J5BYRT000101",200),("34238864000168",200),("12ABC34501DE35",404),("00000000000000",400)]:
@@ -148,6 +186,7 @@ try:
     raise AssertionError("Closed route accessible")
 except urllib.error.HTTPError as e: assert e.code==404,e.code
 assert post(closed,"/cadastro/administracao/api",{},closed)[0]==404
+assert post(closed,"/api/cadastro/teste-resend",{},closed)[0]==404
 for path in ["/cadastro/administracao","/cadastro/administracao/api"]:
     try:
         urllib.request.urlopen(closed+path);raise AssertionError("Removed pilot route accessible")
@@ -159,4 +198,4 @@ except urllib.error.HTTPError as e:assert e.code==404,e.code
 # Public site regressions, no browser external requests needed.
 for path in ["/","/produtos","/produtos/hayamax-dualface","/visiontechday","/contato"]:
     with urllib.request.urlopen(closed+path) as resp:assert resp.status==200,(path,resp.status)
-print("PASS: 4 etapas desktop e mobile, removed admin and public gates, public routes 200,  ambos CNPJ fictícios, erro/edição/retorno, simulação, responsividade desktop e mobile, nenhuma requisição externa, API bloqueada fora da prévia.")
+print("PASS: 4 etapas desktop e mobile, removed admin and public gates, public routes 200,  ambos CNPJ fictícios, erro/edição/retorno, simulação, responsividade desktop e mobile, nenhuma requisição externa no cadastro, navegação documental da home descartou Meta Pixel, API bloqueada fora da prévia.")

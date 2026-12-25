@@ -53,8 +53,8 @@ const companyKeys=["cnpj","legalName","tradeName","status","stateRegistration","
 function lines(object:Record<string,unknown>,keys:readonly string[]){
   return keys.map(k=>labels[k]+": "+safeLine(object[k])).join("\n");
 }
-export function buildRegistrationMail(registration:Registration,sender:string,protocol:string):SendMailOptions{
-  if(!isDedicatedSender(sender)||!validProtocol(protocol))throw Error("Configuração de envio indisponível.");
+export function registrationMessageContent(registration:Registration,protocol:string):{subject:string;text:string}{
+  if(!validProtocol(protocol))throw Error("Configuração de envio indisponível.");
   const sections=[
     "NOVO CADASTRO OPTICOM",
     "Protocolo: "+protocol,
@@ -67,12 +67,17 @@ export function buildRegistrationMail(registration:Registration,sender:string,pr
     "04 — PERFIL COMERCIAL\n"+lines(registration.extra,["businessType","focus","interested","channel","origin","notes","marketing","acknowledged"]),
     "USO INTERNO E CONFIDENCIAL\nAcesso exclusivo da equipe autorizada. Não encaminhe nem copie dados pessoais para caixas não autorizadas. Após confirmar transferência integral ao ERP SAO, exclua a mensagem de recebimento e eventual cópia enviada, incluindo lixeira e arquivos locais segundo a política aprovada. Pendentes ou não aprovados: prazo máximo de 90 dias após a última análise, ressalvadas exceções legais documentadas."
   ];
+  return {subject:"Novo cadastro Opticom — protocolo "+protocol,text:sections.join("\n\n")};
+}
+export function buildRegistrationMail(registration:Registration,sender:string,protocol:string):SendMailOptions{
+  if(!isDedicatedSender(sender))throw Error("Configuração de envio indisponível.");
+  const content=registrationMessageContent(registration,protocol);
   return {
     from:{name:"Opticom Cadastro",address:sender},to:[registrationRecipient],
     envelope:{from:sender,to:[registrationRecipient]},
-    subject:"Novo cadastro Opticom — protocolo "+protocol,
+    subject:content.subject,
     messageId:"<"+protocol.toLowerCase()+"@opticom.com.br>",
-    text:sections.join("\n\n"),
+    text:content.text,
     disableFileAccess:true,disableUrlAccess:true
   };
 }

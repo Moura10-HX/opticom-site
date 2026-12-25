@@ -1,8 +1,14 @@
-import {randomBytes} from "node:crypto";
+import {createHash} from "node:crypto";
 import {parseRegistration,type Registration} from "./schema";
 
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 export const validSubmissionId=(value:unknown):value is string=>typeof value==="string"&&UUID.test(value);
+// Stable across application restarts: derived only from the random UUIDv4,
+// never from registration data. Protocol is not an authentication credential.
+export function submissionProtocol(id:string){
+  if(!validSubmissionId(id))throw Error("Operação inválida.");
+  return "CAD-"+createHash("sha256").update("opticom-cadastro-v1:").update(id).digest("hex").slice(0,32).toUpperCase();
+}
 type RecordState="pending"|"accepted"|"uncertain";
 type Entry={protocol:string;state:RecordState;expires:number};
 type Claim={status:"new"|"pending"|"accepted"|"uncertain";protocol:string}|{status:"limited"};
@@ -19,7 +25,7 @@ export class SubmissionLedger {
     const known=this.entries.get(id);
     if(known)return {status:known.state,protocol:known.protocol};
     if(this.entries.size>=this.maximum)return {status:"limited"};
-    const protocol="CAD-"+randomBytes(16).toString("hex").toUpperCase();
+    const protocol=submissionProtocol(id);
     this.entries.set(id,{protocol,state:"pending",expires:now+this.ttlMs});
     return {status:"new",protocol};
   }
@@ -31,15 +37,15 @@ export class SubmissionLedger {
   }
 }
 const ledger=new SubmissionLedger();
-export type SubmissionResult={status:number;body:{success?:boolean;protocol?:string;error?:string;message?:string;uncertain?:boolean}};
+export type SubmissionResult={status:number;body:{success?:boolean;protocol?:string;error?:string;message?:string;uncertain?:boolean;retrySafe?:boolean}};
 type Dependencies={
   verify:(token:unknown)=>Promise<"ok"|"invalid"|"unavailable">;
   takeRate:()=>boolean;
   send:(registration:Registration,protocol:string)=>Promise<void>;
   ledger?:SubmissionLedger;
 };
-function fail(status:number,error:string,protocol?:string,uncertain=false):SubmissionResult{
-  return {status,body:{error,...(protocol?{protocol}:{}),...(uncertain?{uncertain:true}:{})}};
+function fail(status:number,error:string,protocol?:string,uncertain=false,retrySafe=false):SubmissionResult{
+  return {status,body:{error,...(protocol?{protocol}:{}),...(uncertain?{uncertain:true}:{}),...(retrySafe?{retrySafe:true}:{})}};
 }
 const accepted=(protocol:string):SubmissionResult=>({status:200,body:{success:true,protocol,message:"Solicitação aceita para encaminhamento ao Financeiro. O envio não representa aprovação automática."}});
 const ambiguous="Não foi possível confirmar a aceitação do e-mail. Não envie novamente; consulte a Opticom pelo protocolo informado.";
@@ -53,18 +59,18 @@ export async function submitByEmail(body:unknown,deps:Dependencies):Promise<Subm
   // requirement; no PII-based rate keys or durable idempotency store.
   if(!deps.takeRate())return fail(429,"Limite temporário de envios. Tente novamente mais tarde.");
   const verification=await deps.verify(value.turnstileToken);
-  if(verification!=="ok")return fail(verification==="invalid"?403:503,verification==="invalid"?"Confirme novamente a verificação de segurança.":"Verificação de segurança indisponível.");
+  if(verification!=="ok")return fail(verification==="invalid"?403:503,verification==="invalid"?"Confirme novamente a verificação de segurança.":"Verificação de segurança indisponível.",undefined,false,true);
   const active=deps.ledger||ledger,claim=active.claim(value.submissionId);
   if(claim.status==="limited")return fail(429,"Limite temporário de envios. Tente novamente mais tarde.");
   if(claim.status==="accepted")return accepted(claim.protocol);
-  if(claim.status==="pending")return fail(409,"O envio já está em andamento. Aguarde a confirmação.",claim.protocol);
+  if(claim.status==="pending")return fail(409,"O envio já está em andamento. Aguarde a confirmação; consulte a Opticom pelo protocolo.",claim.protocol,true);
   if(claim.status==="uncertain")return fail(409,ambiguous,claim.protocol,true);
   try{
     await deps.send(registration,claim.protocol);
     active.finish(value.submissionId,"accepted");
     return accepted(claim.protocol);
   }catch{
-    // SMTP may have accepted DATA before a timeout; no automatic retry or
+    // The provider may have accepted the message before a timeout; no automatic retry or
     // fallback. Never log the provider exception, message or form payload.
     active.finish(value.submissionId,"uncertain");
     return fail(503,ambiguous,claim.protocol,true);

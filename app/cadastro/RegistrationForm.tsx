@@ -30,7 +30,7 @@ function SectionTitle({title,children}: {title:string;children?:ReactNode}) {
   return <div className={styles.sectionTitle}><h3>{title}</h3>{children && <p>{children}</p>}</div>;
 }
 
-export default function RegistrationForm({preview,canSend,siteKey}:{preview:boolean;canSend:boolean;siteKey:string|null}) {
+export default function RegistrationForm({preview,canSend,siteKey,provider}:{preview:boolean;canSend:boolean;siteKey:string|null;provider:"resend"|"titan"}) {
   const [form,setForm]=useState<Registration>({company:{...emptyCompany},administrator:{...emptyAdministrator},references:[],extra:{...emptyExtra}});
   const [step,setStep]=useState(0);
   const [lookup,setLookup]=useState<{kind:"idle"|"loading"|"success"|"error";text:string}>({kind:"idle",text:""});
@@ -124,8 +124,13 @@ export default function RegistrationForm({preview,canSend,siteKey}:{preview:bool
     submittingRef.current=true;setSubmitting(true);
     let serverResponded=false;
     try {
-      const res=await fetch("/api/cadastro/enviar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(preview?form:{registration:form,turnstileToken:token,submissionId:submissionIdRef.current})});
-      const data=await res.json();serverResponded=true;
+      const res=await fetch("/api/cadastro/enviar",{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify(preview?form:{registration:form,turnstileToken:token,submissionId:submissionIdRef.current})});
+      const data=await res.json();
+      // Unknown gateway/server responses might occur after the provider accepted.
+      // Only known pre-send validation/anti-bot failures can be retried.
+      serverResponded=preview||data.success===true||data.uncertain===true||
+        ([400,403,404,429].includes(res.status)&&typeof data.error==="string")||
+        (data.retrySafe===true&&res.status===503);
       if(data.uncertain===true&&!preview)setSubmissionBlocked(true);
       if(typeof data.protocol==="string")setProtocol(data.protocol);
       if(!res.ok || (preview?data.simulated!==true:data.success!==true))throw new Error(data.error || "Não foi possível concluir.");
@@ -151,7 +156,7 @@ export default function RegistrationForm({preview,canSend,siteKey}:{preview:bool
         {submitted ? <div className={styles.successScreen}><span className={styles.successIcon}>✓</span><h2 ref={heading} tabIndex={-1}>{preview?"Simulação concluída!":"Solicitação encaminhada!"}</h2><p>{preview?"O fluxo de cadastro foi validado nesta prévia. Nenhum cadastro foi armazenado ou enviado.":"O serviço de e-mail aceitou o encaminhamento para análise da equipe financeira Opticom. Isso não representa confirmação da entrega final nem aprovação automática do cadastro."}</p>{protocol&&!preview&&<p><strong>Protocolo: {protocol}</strong></p>}{preview&&<button type="button" className={styles.primary} onClick={restart}>Recomeçar demonstração</button>}<a className={styles.backLink} href="/">Voltar ao site</a></div> :
           <form onSubmit={next} noValidate>
             <div className={styles.formHead}><div><div className={styles.kicker}>ETAPA {String(step+1).padStart(2,"0")} / 04</div><h2 ref={heading} tabIndex={-1}>{steps[step].name}</h2><p>{["Comece pelo CNPJ. Complete o que não estiver disponível na consulta.","Informe os dados do sócio administrador da empresa.","Adicione fornecedores ou parceiros comerciais, se desejar.","Ajude nossa equipe a entender o perfil da sua ótica."][step]}</p></div><span className={styles.requiredNote}>* Campos obrigatórios</span></div>
-            {step===0&&<><PrivacyNotice preview={preview}/>
+            {step===0&&<><PrivacyNotice preview={preview} provider={provider}/>
               <div className={styles.lookupBox}>
                 <div className={styles.lookupHeading}><span aria-hidden="true">⌕</span><div><h3>Consulta de CNPJ</h3><p>O preenchimento começa automaticamente após um CNPJ válido. {preview?"Na versão prevista, a consulta usa a BrasilAPI, baseada em dados públicos da Receita Federal.":"Consulta de base pública, que pode conter informações desatualizadas."}</p></div></div>
                 <div className={styles.lookupRow}><label><span>CNPJ <b>*</b></span><input value={c.cnpj} onChange={e=>changeCnpj(e.target.value)} placeholder="00.000.000/0000-00" maxLength={18} autoCapitalize="characters" spellCheck={false} aria-required="true"/></label><button type="button" onClick={()=>{previousCnpj.current="";void consult(c.cnpj);}} disabled={lookup.kind==="loading"||(!preview&&!lookupReady)} className={styles.primary}>{lookup.kind==="loading"?"Consultando...":"Consultar CNPJ"}</button></div>
@@ -210,7 +215,7 @@ export default function RegistrationForm({preview,canSend,siteKey}:{preview:bool
               </div>
               <SectionTitle title="Revise o cadastro"/>
               <div className={styles.review}><strong>{c.legalName}</strong><span>{c.cnpj} · {c.city}/{c.uf}</span><span>Sócio administrador: {form.administrator.name} · {form.references.length} referência(s)</span>{extra.interested.length>0&&<span>Interesse no portfólio: {extra.interested.join(", ")}</span>}</div>
-              <PrivacyNotice preview={preview}/>
+              <PrivacyNotice preview={preview} provider={provider}/>
               <label className={styles.check}><input type="checkbox" checked={extra.acknowledged} onChange={e=>setExtra("acknowledged",e.target.checked)}/><span>Revisei os dados e {preview?"compreendi que esta é uma simulação":"li o aviso de privacidade do cadastro"}. *</span></label>
               {!preview&&canSend&&siteKey&&<TurnstileCheck key={sendReset} siteKey={siteKey} action="register_submit" onToken={onSendToken}/>}
               <label className={styles.check}><input type="checkbox" checked={extra.marketing} onChange={e=>setExtra("marketing",e.target.checked)}/><span>Gostaria de receber novidades, lançamentos e ofertas da Opticom. (Opcional)</span></label>

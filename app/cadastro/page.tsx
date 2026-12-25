@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import {previewForHost,registrationEnabled,smtpReleaseReady} from "@/lib/cadastro/server";
+import {previewForHost,registrationEnabled} from "@/lib/cadastro/server";
 import {publicTurnstileSiteKey} from "@/lib/cadastro/turnstile";
-import {titanConfig} from "@/lib/cadastro/mail";
+import {configuredDelivery,selectedProvider} from "@/lib/cadastro/delivery";
 import RegistrationForm from "./RegistrationForm";
 
 export const dynamic="force-dynamic";
@@ -15,9 +15,10 @@ export default async function CadastroPage(){
  const h=await headers();
  const preview=previewForHost(h.get("host"),h.get("x-forwarded-host"));
  if(!preview&&!registrationEnabled())notFound();
- const ready=smtpReleaseReady()&&!!titanConfig();
+ const delivery=configuredDelivery();
+ const ready=!!delivery;
  if(!preview&&!ready)notFound();
  const siteKey=preview||!ready?null:publicTurnstileSiteKey();
  const canSend=!preview&&registrationEnabled()&&ready&&!!siteKey;
- return <RegistrationForm preview={preview} canSend={canSend} siteKey={siteKey}/>;
+ return <RegistrationForm preview={preview} canSend={canSend} siteKey={siteKey} provider={delivery?.provider??selectedProvider()??"resend"}/>;
 }
