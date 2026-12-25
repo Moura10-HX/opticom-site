@@ -1,5 +1,6 @@
 import Header from "@/components/visiontechday/Header/Header";
 import Hero from "@/components/visiontechday/Hero/Hero";
+import Retrospective from "@/components/visiontechday/Retrospective/Retrospective";
 import UpcomingEdition from "@/components/visiontechday/UpcomingEdition/UpcomingEdition";
 import Script from "next/script";
 
@@ -40,6 +41,7 @@ export default function VisionTechDayPage() {
       <Header />
       <main>
         <Hero />
+        <Retrospective />
         <UpcomingEdition />
       </main>
     </>

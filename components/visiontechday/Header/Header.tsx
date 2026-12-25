@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import styles from "./Header.module.css";
 
 const navigationItems = [
+  { label: "Edição 2026", href: "#edicao-2026" },
   {
     label: "Palestrantes",
     href: "#palestrantes",

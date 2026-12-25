@@ -209,8 +209,8 @@ export default function Hero() {
 
           <div className={styles.imageFrame}>
             <Image
-              src="/visiontechday/hero/hero.webp"
-              alt="Ambiente tecnológico do Vision Tech Day"
+              src="/visiontechday/retrospectiva-2026/auditorio.webp"
+              alt="Registro real do público assistindo às apresentações do Vision Tech Day 2026"
               fill
               priority
               sizes="(max-width: 1100px) 92vw, 52vw"
@@ -224,7 +224,7 @@ export default function Hero() {
 
             <div className={styles.eventCard}>
               <span className={styles.eventCardLabel}>
-                Vision Tech Day
+                Registro da edição 2026
               </span>
 
               <strong>
