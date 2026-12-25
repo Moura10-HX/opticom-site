@@ -43,11 +43,12 @@ export function DualFaceDetail() {
     </header>
     <main>
       <section className={styles.hero} aria-labelledby="dualface-title">
+        <h1 className={styles.srOnly} id="dualface-title">HayaMax DualFace</h1>
+        <DualFaceFilm/>
         <div className={styles.heroInner}>
           <div className={styles.heroIntro}>
             <div className={styles.heroBrand}>
               <span className={styles.eyebrow}><i/> LANÇAMENTO · JANEIRO DE 2027</span>
-              <h1 className={styles.srOnly} id="dualface-title">HayaMax DualFace</h1>
               <BrandMark/>
             </div>
             <div className={styles.heroText}>
@@ -55,7 +56,6 @@ export function DualFaceDetail() {
               <p>A tecnologia DualFace combina uma base externa de curvatura variável, com potência dióptrica predefinida, à engenharia digital do desenho interno para otimizar e ampliar os campos visuais.</p>
             </div>
           </div>
-          <DualFaceFilm/>
           <div className={styles.heroBottom}>
             <div className={styles.heroStat}><strong>+30<small>%</small></strong><div><b>de ganho, em média*</b><br/>Campos intermediário e de perto</div></div>
             <div className={styles.heroAction}>
@@ -64,7 +64,6 @@ export function DualFaceDetail() {
             </div>
           </div>
         </div>
-        <div className={styles.heroFooter}><span>DUALFACE, TECNOLOGIA E ENGENHARIA ÓPTICA</span><span>01 / CÁLCULO PONTO A PONTO</span></div>
       </section>
       <section id="tecnologia-dualface" className={styles.tech}>
         <div className={styles.wrap}>
