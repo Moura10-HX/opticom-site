@@ -63,7 +63,7 @@ export async function submitByEmail(body:unknown,deps:Dependencies):Promise<Subm
   const registration=parseRegistration(value.registration);
   if(!registration||!validSubmissionId(value.submissionId))return fail(400,"Revise o preenchimento dos campos obrigatórios.");
   const consent=parseTransferConsent(value.transferConsent);
-  if(!consent)return fail(400,"Confirme o aceite específico da transferência internacional antes de enviar.");
+  if(!consent)return fail(400,"Confirme o aceite do tratamento de dados antes de enviar.");
   // The server reconstructs the receipt from validated fields. No client-supplied
   // consent text, no PII in the ledger. Preserve the same body across retries.
   registration.transferConsent=consent;

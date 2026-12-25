@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     return result({company:mockCompany(cnpj), source:"demo"});
   }
   // The lookup is limited to the CNPJ and protected by Turnstile and rate limits.
-  // The specific consent for transfer of the registration is collected before submission.
+  // The registration acceptance is collected before submission.
   if (!configuredDelivery()) return result({error:"O cadastro ainda não está habilitado."},503);
   if (!rateAvailable("consulta-global",120,3600000)) return result({error:"Limite temporário de consultas. Tente novamente mais tarde."},429);
   const verification=await verifyTurnstile("turnstileToken" in body?body.turnstileToken:null,"cnpj_lookup",request.headers.get("origin"));

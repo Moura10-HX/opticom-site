@@ -1,5 +1,5 @@
 import type { Registration } from "./schema";
-import {transferConsentText,transferConsentDisclosure} from "./consent";
+import {transferConsentText} from "./consent";
 import { createTransport, type SendMailOptions } from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 
@@ -40,7 +40,7 @@ const labels:Record<string,string> = {
   street:"Logradouro",number:"Número",district:"Bairro",city:"Cidade",uf:"UF",complement:"Complemento",
   name:"Nome completo",cpf:"CPF",birthDate:"Data de nascimento",company:"Empresa",businessType:"Tipo de empresa",
   interested:"Interesse no portfólio",channel:"Canal",origin:"Origem",notes:"Observações",
-  marketing:"Deseja receber comunicações de marketing",acknowledged:"Dados revisados e aviso lido"
+  marketing:"Deseja receber comunicações de marketing",acknowledged:"Aceite do tratamento de dados"
 };
 function safeLine(value:unknown):string {
   // Plain text only. Remove control/line break characters so a submitted value
@@ -67,9 +67,9 @@ export function registrationMessageContent(registration:Registration,protocol:st
       :"03 — REFERÊNCIAS COMERCIAIS\nNenhuma referência informada.",
     "04 — PERFIL COMERCIAL\n"+lines(registration.extra,["businessType","interested","channel","origin","notes","marketing","acknowledged"]),
     ...(registration.transferConsent?[
-      "REGISTRO DE ACEITE — TRANSFERÊNCIA INTERNACIONAL\nVersão: "+registration.transferConsent.version+
+      "REGISTRO DE ACEITE — CADASTRO\nVersão: "+registration.transferConsent.version+
       "\nAceite declarado (UTC): "+registration.transferConsent.acceptedAt+
-      "\nDeclaração: "+transferConsentText+"\nAutorização específica em destaque: "+transferConsentDisclosure+
+      "\nDeclaração: "+transferConsentText+
       "\nVincule este aceite, sua versão, data e protocolo ao cadastro no ERP SAO antes de excluir o e-mail; confira a identidade do titular na análise."
     ]:[]),
     "USO INTERNO E CONFIDENCIAL\nAcesso exclusivo da equipe autorizada. Não encaminhe nem copie dados pessoais para caixas não autorizadas. Após confirmar transferência integral ao ERP SAO, exclua a mensagem de recebimento e eventual cópia enviada, incluindo lixeira e arquivos locais segundo a política aprovada. Pendentes ou não aprovados: prazo máximo de 90 dias após a última análise, ressalvadas exceções legais documentadas."

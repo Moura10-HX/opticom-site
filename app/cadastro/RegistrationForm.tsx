@@ -10,7 +10,7 @@ import type {Company, Administrator, Extra, Reference, Registration} from "@/lib
 import styles from "./cadastro.module.css";
 import TurnstileCheck from "./TurnstileCheck";
 import PrivacyNotice from "./PrivacyNotice";
-import {transferConsentText,transferConsentDisclosure,transferConsentVersion,type TransferConsent} from "@/lib/cadastro/consent";
+import {transferConsentText,transferConsentVersion,type TransferConsent} from "@/lib/cadastro/consent";
 
 const steps = [
   {name:"Dados da empresa", subtitle:"Identificação e endereço"},
@@ -222,10 +222,9 @@ export default function RegistrationForm({preview,canSend,siteKey,provider}:{pre
               <label className={styles.check}><input type="checkbox" checked={extra.marketing} onChange={e=>setExtra("marketing",e.target.checked)}/><span>Gostaria de receber novidades, lançamentos e ofertas da Opticom. (Opcional)</span></label>
             </>}
             {error&&<div role="alert" className={styles.errorBox}>{error}{protocol&&!preview&&<p>Protocolo: {protocol}</p>}</div>}
-            {step===3&&!preview&&<p id="transferencia-internacional" className={styles.hint}><strong>Transferência internacional:</strong> {transferConsentDisclosure}</p>}
             <div className={step===3?styles.finalActions:styles.actions}>
               {step>0?<button type="button" className={styles.outline} disabled={submitting} onClick={()=>{if(step===3){setTransferConsent(null);setExtra("acknowledged",false);}setStep(step-1);setError("");}}>← Voltar</button>:<span/>}
-              {step===3&&<label className={styles.check}><input type="checkbox" aria-required="true" aria-describedby={preview?undefined:"transferencia-internacional"} checked={extra.acknowledged} disabled={submitting||submissionBlocked} onChange={e=>preview?setExtra("acknowledged",e.target.checked):changeConsent(e.target.checked)}/><span>{preview?"Revisei os dados e compreendi que esta é uma simulação.":transferConsentText} *</span></label>}
+              {step===3&&<label className={styles.check}><input type="checkbox" aria-required="true" checked={extra.acknowledged} disabled={submitting||submissionBlocked} onChange={e=>preview?setExtra("acknowledged",e.target.checked):changeConsent(e.target.checked)}/><span>{preview?"Revisei os dados e compreendi que esta é uma simulação.":transferConsentText} *</span></label>}
               <button className={styles.primary} type="submit" disabled={submitting||lookup.kind==="loading"||(step===3&&!preview&&(!canSend||!sendReady||submissionBlocked||!transferConsent))}>{step<3?"Continuar →":submitting?"Concluindo...":preview?"Concluir simulação":canSend&&!submissionBlocked?"Enviar cadastro":"Envio indisponível"}</button>
             </div>
           </form>}

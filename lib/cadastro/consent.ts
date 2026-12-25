@@ -1,8 +1,8 @@
-// The disclosure and version are the same on browser and server. Never accept
-// a client-supplied version or free-form declaration in the receipt.
-export const transferConsentVersion = "opticom-cadastro-2026-12-25-v3";
+// The declaration and version are identical on browser and server. V4 records
+// the general registration acceptance only, not a separate specific authorization.
+// Existing API key names are retained for compatibility; do not infer a legal basis.
+export const transferConsentVersion = "opticom-cadastro-2026-12-25-v4";
 export const transferConsentText = "Concordo com o tratamento das informações fornecidas para realização do cadastro solicitado, estando de acordo com a LGPD 13709/2018 que será tratado os dados fornecidos pela empresa Opticom laboratório óptico Ltda.";
-export const transferConsentDisclosure = "Ao marcar o aceite, autorizo especificamente, como sócio administrador, o envio e tratamento dos meus dados, incluindo CPF e data de nascimento, nos Estados Unidos pelo Resend e prestadores necessários à análise do cadastro pela Opticom.";
 export type TransferConsent = { version: typeof transferConsentVersion; accepted: true; acceptedAt: string };
 export function parseTransferConsent(value:unknown,now=Date.now()):TransferConsent|null{
   if(!value||typeof value!=="object"||Array.isArray(value))return null;
