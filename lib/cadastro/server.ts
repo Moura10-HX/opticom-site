@@ -1,6 +1,12 @@
 import {globalRateConfigured} from "./global-rate";
 export function previewMode() { return process.env.OPTICOM_CADASTRO_PREVIEW === "1"; }
-export function registrationEnabled() { /* Review only; no environment flag opens public signup. */ return false; }
+// Explicit master switch and independent, confirmed safeguards. No preview or
+// alternative provider can open the real registration.
+export function registrationEnabled() {
+  return !previewMode() && process.env.OPTICOM_CADASTRO_ENABLED==="1" &&
+    process.env.CADASTRO_EMAIL_PROVIDER==="resend" &&
+    process.env.CADASTRO_TRANSFER_CONSENT_APPROVED==="1" && releaseReady();
+}
 const localHost = (value:string|null) => value!==null && /^(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(value);
 export function previewForHost(host:string|null,forwardedHost:string|null):boolean {
   return previewMode() && localHost(host) && (forwardedHost===null || localHost(forwardedHost));

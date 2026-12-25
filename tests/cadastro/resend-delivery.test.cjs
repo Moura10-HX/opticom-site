@@ -5,6 +5,8 @@ const {randomUUID}=require("node:crypto");
 const path=require("node:path");
 const root=process.env.CADASTRO_TEST_COMPILED;
 if(!root)throw Error("Compiled test path required.");
+const consentModule=require(path.join(root,"consent.js"));
+const validConsent={version:consentModule.transferConsentVersion,accepted:true,acceptedAt:new Date().toISOString()};
 const schema=require(path.join(root,"schema.js"));
 const server=require(path.join(root,"server.js"));
 const mail=require(path.join(root,"mail.js"));
@@ -13,12 +15,12 @@ const delivery=require(path.join(root,"delivery.js"));
 const submission=require(path.join(root,"submission.js"));
 const turnstile=require(path.join(root,"turnstile.js"));
 const fakeKey="re_synthetic_only_not_real";
-const fixture=()=>schema.parseRegistration({
+const fixture=()=>Object.assign(schema.parseRegistration({
  company:{cnpj:"L9.J5B.YRT/0001-01",legalName:"ÓTICA DEMONSTRAÇÃO LTDA (FICTÍCIA)",tradeName:"Ótica Exemplo",status:"Ativa (simulada)",stateRegistration:"Isento (exemplo)",email:"contato@example.invalid",phone:"43900000000",whatsapp:"43900000001",cep:"86000000",street:"Rua Exemplo",number:"100",district:"Centro",city:"Londrina",uf:"PR",complement:"Sala fictícia"},
  administrator:{name:"Pessoa de Exemplo",cpf:"123.456.789-09",birthDate:"15/06/1980",whatsapp:"43900000002"},
  references:[{company:"Fornecedor fictício",phone:"43900000003"}],
  extra:{...schema.emptyExtra,businessType:"Ótica independente",focus:"Ambos",interested:["Hayamax","Varilux","Zeiss","Hoya","Outros"],channel:"Loja física",origin:"Indicação",notes:"Somente exemplo fictício",marketing:false,acknowledged:true}
-});
+}),{transferConsent:validConsent});
 const protocol=submission.submissionProtocol(randomUUID());
 const all={
  CADASTRO_GLOBAL_RATE_HOST:"opticom-cadastro-limit.synthetic-test.workers.dev",CADASTRO_GLOBAL_RATE_SECRET:"A".repeat(43),CADASTRO_EMAIL_PROVIDER:"resend",CADASTRO_RESEND_API_KEY:fakeKey,CADASTRO_FROM_EMAIL:"Opticom Cadastro <cadastro@mailer.opticom.com.br>",
@@ -92,7 +94,7 @@ test("submission with real server Turnstile verifier mocked, same ID across rest
   if(url==="https://challenges.cloudflare.com/turnstile/v0/siteverify")return Response.json({success:true,action:"register_submit",hostname:"www.opticom.com.br",challenge_ts:new Date().toISOString()});
   assert.equal(url,"https://api.resend.com/emails");calls.push({headers:opts.headers,body:opts.body});return Response.json({id:"4d1d108d-8aa4-4ec4-b52d-8103df4c6b2f"});
  };
- const id=randomUUID(),body={registration:fixture(),submissionId:id,turnstileToken:"synthetic-"+randomUUID()};
+ const id=randomUUID(),body={registration:fixture(),transferConsent:validConsent,submissionId:id,turnstileToken:"synthetic-"+randomUUID()};
  const makeDeps=()=>({ledger:new submission.SubmissionLedger(),takeRate:()=>true,takeDistributedRate:async()=>"allowed",verify:token=>turnstile.verifyTurnstile(token,"register_submit","https://www.opticom.com.br"),send:(form,p)=>delivery.deliverRegistration(form,{provider:"resend",config:{apiKey:fakeKey}},p)});
  try{
   const deps=makeDeps(),first=await submission.submitByEmail(body,deps);assert.equal(first.status,200);
@@ -105,7 +107,7 @@ test("submission with real server Turnstile verifier mocked, same ID across rest
 });
 test("ambiguous delivery blocks duplicate; validation/anti-bot/rate before provider",async()=>{
  let sent=0;
- const body={registration:fixture(),submissionId:randomUUID(),turnstileToken:"synthetic"};
+ const body={registration:fixture(),transferConsent:validConsent,submissionId:randomUUID(),turnstileToken:"synthetic"};
  const deps={ledger:new submission.SubmissionLedger(),takeRate:()=>true,takeDistributedRate:async()=>"allowed",verify:async()=>"ok",send:async()=>{sent++;throw Error("provider PII never surface");}};
  assert.equal((await submission.submitByEmail({...body,registration:{}},deps)).status,400);
  assert.equal((await submission.submitByEmail(body,{...deps,verify:async()=>"invalid"})).status,403);
@@ -113,4 +115,23 @@ test("ambiguous delivery blocks duplicate; validation/anti-bot/rate before provi
  assert.equal((await submission.submitByEmail(body,{...deps,takeRate:()=>false})).status,429);assert.equal(sent,0);
  const fail=await submission.submitByEmail(body,deps);assert.equal(fail.status,503);assert.equal(fail.body.uncertain,true);assert.ok(!JSON.stringify(fail).includes("provider PII"));
  const repeat=await submission.submitByEmail(body,deps);assert.equal(repeat.status,409);assert.equal(repeat.body.uncertain,true);assert.equal(sent,1);
+});
+
+test("consent: reject missing, false, wrong version and expired before challenge, counter or send; receipt reconstructs evidence", async()=>{
+ const id=randomUUID(); let verified=0,sent=0,globalCount=0;
+ const deps={ledger:new submission.SubmissionLedger(),takeRate:()=>true,verify:async()=>{verified++;return "ok"},takeDistributedRate:async()=>{globalCount++;return "allowed"},send:async(form,protocol)=>{sent++;assert.deepEqual(form.transferConsent,validConsent);const message=resend.buildResendRegistrationMail(form,protocol);assert.ok(message.text.includes(consentModule.transferConsentText));assert.ok(message.text.includes(validConsent.acceptedAt));assert.ok(message.text.includes(validConsent.version));assert.ok(message.text.includes("ERP SAO"))}};
+ const body={registration:fixture(),submissionId:id,turnstileToken:"fake"};
+ for(const invalid of [undefined,{...validConsent,accepted:false},{...validConsent,version:"old"}, {...validConsent,acceptedAt:"2020-01-01T00:00:00.000Z"}]){
+  assert.equal((await submission.submitByEmail({...body,transferConsent:invalid},deps)).status,400);
+ }
+ assert.deepEqual([verified,globalCount,sent],[0,0,0]);
+ assert.equal((await submission.submitByEmail({...body,transferConsent:{...validConsent,text:"forged"}},deps)).status,200);
+ assert.deepEqual([verified,globalCount,sent],[1,1,1]);
+});
+test("go-live switch requires consent approval, privacy and rate config, Resend only",()=>{
+ const names=["OPTICOM_CADASTRO_ENABLED","CADASTRO_TRANSFER_CONSENT_APPROVED","OPTICOM_CADASTRO_PREVIEW"];
+ const previous=Object.fromEntries(names.map(k=>[k,process.env[k]]));
+ try{
+  setEnv({},()=>{process.env.OPTICOM_CADASTRO_ENABLED="1";delete process.env.CADASTRO_TRANSFER_CONSENT_APPROVED;delete process.env.OPTICOM_CADASTRO_PREVIEW;assert.equal(server.registrationEnabled(),false);process.env.CADASTRO_TRANSFER_CONSENT_APPROVED="1";assert.equal(server.registrationEnabled(),true);process.env.OPTICOM_CADASTRO_PREVIEW="1";assert.equal(server.registrationEnabled(),false);delete process.env.OPTICOM_CADASTRO_PREVIEW;delete process.env.OPTICOM_CADASTRO_PRIVACY_APPROVED;assert.equal(server.registrationEnabled(),false);process.env.OPTICOM_CADASTRO_PRIVACY_APPROVED="1";process.env.CADASTRO_EMAIL_PROVIDER="titan";assert.equal(server.registrationEnabled(),false);});
+ }finally{for(const [key,val] of Object.entries(previous)){if(val===undefined)delete process.env[key];else process.env[key]=val;}}
 });

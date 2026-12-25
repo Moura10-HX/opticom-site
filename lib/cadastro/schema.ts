@@ -1,3 +1,4 @@
+import type {TransferConsent} from "./consent";
 export const demoCnpjs = ["L9J5BYRT000101", "34238864000168"] as const;
 
 export function normalizeCnpj(value: string): string {
@@ -59,7 +60,7 @@ export const portfolioOptions = ["Hayamax","Varilux","Zeiss","Hoya","Outros"] as
 export type PortfolioInterest = typeof portfolioOptions[number];
 const validInterests = (value: unknown): value is PortfolioInterest[] => Array.isArray(value) && value.length <= portfolioOptions.length && new Set(value).size === value.length && value.every(item => portfolioOptions.includes(item));
 export type Extra = { businessType: string; focus: string; interested: PortfolioInterest[]; channel: string; origin: string; notes: string; marketing: boolean; acknowledged: boolean; };
-export type Registration = { company: Company; administrator: Administrator; references: Reference[]; extra: Extra; };
+export type Registration = { company: Company; administrator: Administrator; references: Reference[]; extra: Extra; transferConsent?: TransferConsent; };
 export const emptyCompany: Company = { cnpj: "", legalName: "", tradeName: "", status: "", stateRegistration: "", email: "", phone: "", whatsapp: "", cep: "", street: "", number: "", district: "", city: "", uf: "", complement: "" };
 export const emptyAdministrator: Administrator = {name:"",cpf:"",birthDate:"",whatsapp:""};
 export const emptyReference: Reference = { company: "", phone: "" };

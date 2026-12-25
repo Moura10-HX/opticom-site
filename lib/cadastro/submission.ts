@@ -1,6 +1,7 @@
 import {createHash} from "node:crypto";
 import type {GlobalRateResult} from "./global-rate";
 import {parseRegistration,type Registration} from "./schema";
+import {parseTransferConsent} from "./consent";
 
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 export const validSubmissionId=(value:unknown):value is string=>typeof value==="string"&&UUID.test(value);
@@ -61,6 +62,11 @@ export async function submitByEmail(body:unknown,deps:Dependencies):Promise<Subm
   const value=body as Record<string,unknown>;
   const registration=parseRegistration(value.registration);
   if(!registration||!validSubmissionId(value.submissionId))return fail(400,"Revise o preenchimento dos campos obrigatórios.");
+  const consent=parseTransferConsent(value.transferConsent);
+  if(!consent)return fail(400,"Confirme o aceite específico da transferência internacional antes de enviar.");
+  // The server reconstructs the receipt from validated fields. No client-supplied
+  // consent text, no PII in the ledger. Preserve the same body across retries.
+  registration.transferConsent=consent;
   // Global in-process cap. Distributed no-body rate protection is a release
   // requirement; no PII-based rate keys or durable idempotency store.
   if(!deps.takeRate())return fail(429,"Limite temporário de envios. Tente novamente mais tarde.");

@@ -3,6 +3,7 @@ import {mockCompany} from "@/lib/cadastro/serpro";
 import {lookupBrasilApi} from "@/lib/cadastro/brasilapi";
 import {allowedOrigin, previewRequest, registrationEnabled, result, smallJson, rateAvailable} from "@/lib/cadastro/server";
 
+import {parseTransferConsent} from "@/lib/cadastro/consent";
 import {verifyTurnstile} from "@/lib/cadastro/turnstile";
 import {configuredDelivery} from "@/lib/cadastro/delivery";
 import {takeGlobalRate} from "@/lib/cadastro/global-rate";
@@ -21,6 +22,7 @@ export async function POST(request: Request) {
     if (!demoCnpjs.some(id => id === cnpj)) return result({error:"A prévia aceita somente os CNPJs fictícios indicados na tela."},404);
     return result({company:mockCompany(cnpj), source:"demo"});
   }
+  if (!parseTransferConsent("transferConsent" in body?body.transferConsent:null)) return result({error:"Confirme o aceite de transferência antes de consultar."},400);
   if (!configuredDelivery()) return result({error:"O cadastro ainda não está habilitado."},503);
   if (!rateAvailable("consulta-global",120,3600000)) return result({error:"Limite temporário de consultas. Tente novamente mais tarde."},429);
   const verification=await verifyTurnstile("turnstileToken" in body?body.turnstileToken:null,"cnpj_lookup",request.headers.get("origin"));

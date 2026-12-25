@@ -4,6 +4,8 @@ const assert=require("node:assert/strict");
 const path=require("node:path");
 const {randomUUID}=require("node:crypto");
 const root=process.env.CADASTRO_TEST_COMPILED;if(!root)throw Error("Compiled test path required.");
+const consentModule=require(path.join(root,"consent.js"));
+const validConsent={version:consentModule.transferConsentVersion,accepted:true,acceptedAt:new Date().toISOString()};
 const rate=require(path.join(root,"global-rate.js")),server=require(path.join(root,"server.js"));
 const schema=require(path.join(root,"schema.js")),submission=require(path.join(root,"submission.js"));
 const serpro=require(path.join(root,"serpro.js"));
@@ -41,7 +43,7 @@ test("network/timeout errors fail closed without retry or exposing provider exce
 }));
 test("new submission only after valid Turnstile then distributed authorization; rate denial/unavailability no send and safe release",async()=>{
  let calls=0,send=0,events=[];
- const body={registration:fixture(),submissionId:randomUUID(),turnstileToken:"synthetic"};
+ const body={registration:fixture(),transferConsent:validConsent,submissionId:randomUUID(),turnstileToken:"synthetic"};
  const deps={ledger:new submission.SubmissionLedger(),takeRate:()=>true,verify:async()=>{events.push("verify");return "ok";},takeDistributedRate:async()=>{events.push("global");calls++;return "allowed";},send:async()=>{events.push("send");send++;}};
  assert.equal((await submission.submitByEmail(body,{...deps,verify:async()=>"invalid"})).status,403);assert.equal(calls,0);
  for(const [result,status] of [["limited",429],["unavailable",503]]){

@@ -8,6 +8,8 @@ const tls=require("node:tls");
 const {createTransport}=require("nodemailer");
 const root=process.env.CADASTRO_TEST_COMPILED;
 if(!root||!process.env.CADASTRO_TEST_SMTP_CERT_DIR)throw Error("Run with the generated local test CA.");
+const consentModule=require(path.join(root,"consent.js"));
+const validConsent={version:consentModule.transferConsentVersion,accepted:true,acceptedAt:new Date().toISOString()};
 const mail=require(path.join(root,"mail.js"));
 const schema=require(path.join(root,"schema.js"));
 const {mockCompany}=require(path.join(root,"serpro.js"));
@@ -110,7 +112,7 @@ test("SMTP disconnect after DATA is ambiguous; same ID never sends a second mess
  const {submitByEmail,SubmissionLedger}=require(path.join(root,"submission.js"));const {randomUUID}=require("node:crypto");
  const server=await fakeSmtp({implicit:true,dropAfterData:true}),transport=createTransport(localOptions(server,{implicit:true}));
  try {
-  const request={registration:fixture(),submissionId:randomUUID(),turnstileToken:"synthetic"};
+  const request={registration:fixture(),transferConsent:validConsent,submissionId:randomUUID(),turnstileToken:"synthetic"};
   const deps={ledger:new SubmissionLedger(),verify:async()=>"ok",takeRate:()=>true,takeDistributedRate:async()=>"allowed",send:(data,id)=>mail.sendRegistrationWithTransport(data,config.user,id,transport)};
   const first=await submitByEmail(request,deps);assert.equal(first.status,503);assert.equal(first.body.uncertain,true);assert.equal(server.stats.messages.length,1);
   const second=await submitByEmail(request,deps);assert.equal(second.status,409);assert.equal(second.body.uncertain,true);assert.equal(first.body.protocol,second.body.protocol);assert.equal(server.stats.messages.length,1);

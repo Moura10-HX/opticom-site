@@ -1,4 +1,5 @@
 import type { Registration } from "./schema";
+import {transferConsentText} from "./consent";
 import { createTransport, type SendMailOptions } from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 
@@ -65,6 +66,12 @@ export function registrationMessageContent(registration:Registration,protocol:st
       ?"03 — REFERÊNCIAS COMERCIAIS\n"+registration.references.map((r,i)=>"Referência "+(i+1)+"\n"+lines(r,["company","phone"])).join("\n\n")
       :"03 — REFERÊNCIAS COMERCIAIS\nNenhuma referência informada.",
     "04 — PERFIL COMERCIAL\n"+lines(registration.extra,["businessType","focus","interested","channel","origin","notes","marketing","acknowledged"]),
+    ...(registration.transferConsent?[
+      "REGISTRO DE ACEITE — TRANSFERÊNCIA INTERNACIONAL\nVersão: "+registration.transferConsent.version+
+      "\nAceite declarado (UTC): "+registration.transferConsent.acceptedAt+
+      "\nDeclaração: "+transferConsentText+
+      "\nVincule este aceite, sua versão, data e protocolo ao cadastro no ERP SAO antes de excluir o e-mail; confira a identidade do titular na análise."
+    ]:[]),
     "USO INTERNO E CONFIDENCIAL\nAcesso exclusivo da equipe autorizada. Não encaminhe nem copie dados pessoais para caixas não autorizadas. Após confirmar transferência integral ao ERP SAO, exclua a mensagem de recebimento e eventual cópia enviada, incluindo lixeira e arquivos locais segundo a política aprovada. Pendentes ou não aprovados: prazo máximo de 90 dias após a última análise, ressalvadas exceções legais documentadas."
   ];
   return {subject:"Novo cadastro Opticom — protocolo "+protocol,text:sections.join("\n\n")};

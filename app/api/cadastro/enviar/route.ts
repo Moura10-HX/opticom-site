@@ -8,8 +8,7 @@ import {takeGlobalRate} from "@/lib/cadastro/global-rate";
 export const runtime="nodejs";
 export async function POST(request: Request) {
   const preview=previewRequest(request);
-  // Structural gate remains false. No credential or environment flag opens
-  // the public path until explicit approved release of this implementation.
+  // Explicit release gate and provider controls; consent enforced by submitByEmail.
   if(!preview&&!registrationEnabled())return result({error:"Envio de cadastro ainda indisponível."},404);
   if(!allowedOrigin(request))return result({error:"Origem não permitida."},403);
   const config=preview?null:configuredDelivery();

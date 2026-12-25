@@ -3,6 +3,8 @@ const test = require("node:test");
 const path = require("node:path");
 const root = process.env.CADASTRO_TEST_COMPILED;
 if (!root) throw new Error("Set CADASTRO_TEST_COMPILED to the temporary TypeScript compilation path.");
+const consentModule=require(path.join(root,"consent.js"));
+const validConsent={version:consentModule.transferConsentVersion,accepted:true,acceptedAt:new Date().toISOString()};
 const schema = require(path.join(root,"schema.js"));
 const serpro = require(path.join(root,"serpro.js"));
 const server = require(path.join(root,"server.js"));
@@ -111,7 +113,7 @@ test("SMTP mail includes approved fields, only fixed Financeiro recipient, no PI
 
 test("Opaque submission claim, challenge, idempotency, ambiguity, capacity and no PII cache",async()=>{
  const {SubmissionLedger,submitByEmail}=require(path.join(root,"submission.js"));const {randomUUID}=require("node:crypto");
- let now=1000,sendCount=0,verifyCount=0;const ledger=new SubmissionLedger(()=>now,100,2),body={registration:fixture(),submissionId:randomUUID(),turnstileToken:"synthetic"};
+ let now=1000,sendCount=0,verifyCount=0;const ledger=new SubmissionLedger(()=>now,100,2),body={registration:fixture(),transferConsent:validConsent,submissionId:randomUUID(),turnstileToken:"synthetic"};
  const deps={ledger,takeRate:()=>true,takeDistributedRate:async()=>"allowed",verify:async()=>{verifyCount++;return "ok"},send:async()=>{sendCount++}};
  const result=await submitByEmail(body,deps);assert.equal(result.status,200);assert.ok(result.body.protocol.startsWith("CAD-"));
  const duplicate=await submitByEmail(body,deps);assert.equal(duplicate.body.protocol,result.body.protocol);assert.equal(sendCount,1);assert.equal(verifyCount,2);

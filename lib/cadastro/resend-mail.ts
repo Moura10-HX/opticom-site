@@ -1,5 +1,6 @@
 import {registrationMessageContent,registrationRecipient,validProtocol} from "./mail";
 import type {Registration} from "./schema";
+import {parseTransferConsent} from "./consent";
 
 const API="https://api.resend.com/emails";
 export const resendSender="cadastro@mailer.opticom.com.br";
@@ -17,7 +18,7 @@ export function buildResendRegistrationMail(registration:Registration,protocol:s
     subject:content.subject,text:content.text};
 }
 export async function sendRegistrationResend(registration:Registration,config:ResendConfig,protocol:string):Promise<void>{
-  if(!validProtocol(protocol)||!config.apiKey||!/^re_[A-Za-z0-9_-]+$/.test(config.apiKey))throw Error("Envio indisponível.");
+  if(!parseTransferConsent(registration.transferConsent)||!validProtocol(protocol)||!config.apiKey||!/^re_[A-Za-z0-9_-]+$/.test(config.apiKey))throw Error("Envio indisponível.");
   // SDK-independent single HTTPS POST, hard timeout, no retries/redirects.
   // Provider deduplication lasts for its documented window, not forever.
   // No PII in header, URL, idempotency key or application log.
