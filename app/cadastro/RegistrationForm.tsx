@@ -160,7 +160,7 @@ export default function RegistrationForm({preview,canSend,siteKey,provider}:{pre
         {submitted ? <div className={styles.successScreen}><span className={styles.successIcon}>✓</span><h2 ref={heading} tabIndex={-1}>{preview?"Simulação concluída!":"Solicitação encaminhada!"}</h2><p>{preview?"O fluxo de cadastro foi validado nesta prévia. Nenhum cadastro foi armazenado ou enviado.":"Sua solicitação foi encaminhada para o setor responsável, após análise das informações e processamento dos dados nossa equipe entrará em contato para seguir com o seu primeiro pedido. Parabéns por dar um passo importante na evolução do seu negócio."}</p>{protocol&&!preview&&<p><strong>Protocolo: {protocol}</strong></p>}{preview&&<button type="button" className={styles.primary} onClick={restart}>Recomeçar demonstração</button>}<a className={styles.backLink} href="/">Voltar ao site</a></div> :
           <form onSubmit={next} noValidate>
             <div className={styles.formHead}><div><div className={styles.kicker}>ETAPA {String(step+1).padStart(2,"0")} / 04</div><h2 ref={heading} tabIndex={-1}>{steps[step].name}</h2><p>{["Comece pelo CNPJ. Complete o que não estiver disponível na consulta.","Informe os dados do sócio administrador da empresa.","Adicione fornecedores ou parceiros comerciais, se desejar.","Ajude nossa equipe a entender o perfil da sua ótica."][step]}</p></div><span className={styles.requiredNote}>* Campos obrigatórios</span></div>
-            {step===0&&<><PrivacyNotice preview={preview} provider={provider}/>
+            {step===0&&<>
               <div className={styles.lookupBox}>
                 <div className={styles.lookupHeading}><span aria-hidden="true">⌕</span><div><h3>Consulta de CNPJ</h3><p>O preenchimento começa automaticamente após um CNPJ válido.</p></div></div>
                 <div className={styles.lookupRow}><label><span>CNPJ <b>*</b></span><input value={c.cnpj} onChange={e=>changeCnpj(e.target.value)} placeholder="00.000.000/0000-00" maxLength={18} autoCapitalize="characters" spellCheck={false} aria-required="true"/></label><button type="button" onClick={()=>{previousCnpj.current="";void consult(c.cnpj);}} disabled={lookup.kind==="loading"||(!preview&&!lookupReady)} className={styles.primary}>{lookup.kind==="loading"?"Consultando...":"Consultar CNPJ"}</button></div>
@@ -191,7 +191,7 @@ export default function RegistrationForm({preview,canSend,siteKey,provider}:{pre
                   <Field label="WhatsApp com DDD" type="tel" value={form.administrator.whatsapp} onChange={v=>setAdministrator("whatsapp",v)} placeholder="(00) 00000-0000" maxLength={16} required wide autoComplete="off"/>
                 </div>
               </div>
-              <p className={styles.hint}>{preview?"Nesta prévia, informe somente dados fictícios.":"Informe somente os dados do sócio administrador que você está autorizado a compartilhar."}</p>
+              {preview&&<p className={styles.hint}>Nesta prévia, informe somente dados fictícios.</p>}
             </>}
             {step===2&&<>
               <div className={styles.notice}><strong>Referências são opcionais.</strong><p>Indique contatos comerciais que possam confirmar a atuação de sua empresa. Informe somente referências que você está autorizado a compartilhar.</p></div>

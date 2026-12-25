@@ -28,6 +28,7 @@ with sync_playwright() as p:
   page.route("**/*",mock)
   assert page.goto(URL+"/cadastro").status==200
   page.get_by_role("heading",name="Dados da empresa").wait_for()
+  assert page.get_by_text("Aviso de privacidade do cadastro",exact=True).count()==0
   assert page.get_by_role("checkbox").count()==0
   assert page.get_by_text("Cancelar aceite e cadastro online",exact=True).count()==0
   page.get_by_label("CNPJ",exact=False).fill("L9J5BYRT000101")
@@ -37,12 +38,14 @@ with sync_playwright() as p:
   page.get_by_label("Inscrição estadual",exact=False).fill("isento")
   page.get_by_label("WhatsApp com DDD",exact=False).fill("43900000001")
   page.get_by_role("button",name="Continuar").click()
+  assert page.get_by_text("Informe somente os dados do sócio administrador",exact=False).count()==0
   page.get_by_label("Nome completo",exact=False).fill("Pessoa Exemplo")
   page.get_by_label("CPF",exact=False).fill("12345678909")
   page.get_by_label("Data de nascimento",exact=False).fill("15061980")
   page.get_by_label("WhatsApp com DDD",exact=False).fill("43900000002")
   page.get_by_role("button",name="Continuar").click()
   page.get_by_role("button",name="Continuar").click()
+  assert page.get_by_text("Aviso de privacidade do cadastro",exact=True).count()==1
   page.get_by_label("Tipo de empresa").select_option("Ótica independente")
   page.get_by_label("Canal de atuação").select_option("Loja física")
   assert not page.get_by_label("Principal foco de vendas").count()
