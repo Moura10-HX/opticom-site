@@ -64,6 +64,8 @@ with sync_playwright() as p:
   page.screenshot(path=f"/tmp/opticom-ux-review/final-{width}.png",full_page=True)
   button.click()
   page.get_by_text(MESSAGE,exact=True).wait_for()
+  highlight=page.get_by_text("Parabéns por dar um passo importante na evolução do seu negócio.",exact=True)
+  assert highlight.evaluate("(el) => getComputedStyle(el).color") == "rgb(18, 61, 130)"
   assert len(send)==1 and send[0]["transferConsent"]["accepted"] is True
   assert send[0]["transferConsent"]["version"].endswith("-v4")
   assert "focus" not in send[0]["registration"]["extra"]
