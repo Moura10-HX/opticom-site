@@ -5,33 +5,45 @@ import styles from "./cadastro.module.css";
 import type { TurnstileAction } from "@/lib/cadastro/turnstile";
 
 type Widget = {
-  ready(callback:()=>void):void;
   render(container:HTMLElement, options:Record<string,unknown>):string;
   remove(id:string):void;
 };
-declare global { interface Window { turnstile?:Widget } }
+declare global {
+  interface Window {
+    turnstile?:Widget;
+    opticomTurnstileLoaded?:()=>void;
+  }
+}
 
 let scriptPromise:Promise<Widget>|undefined;
 function loadWidget():Promise<Widget> {
   if (scriptPromise) return scriptPromise;
   scriptPromise=new Promise<Widget>((resolve,reject)=>{
-    const existing=document.querySelector<HTMLScriptElement>('script[data-opticom-turnstile]');
-    const script=existing || document.createElement("script");
-    const timer=window.setTimeout(()=>fail(),12000);
-    const fail=()=>{window.clearTimeout(timer);script.remove();reject(new Error("Widget indisponível"));};
-    const ready=()=>{
-      if (!window.turnstile) {fail();return;}
-      const api=window.turnstile;
-      api.ready(()=>{window.clearTimeout(timer);resolve(api);});
+    // Async/defer scripts must use Turnstile's documented onload callback,
+    // not turnstile.ready(), which can throw while its bootstrap is active.
+    const script=document.createElement("script");
+    let settled=false;
+    const cleanup=()=>{
+      window.clearTimeout(timer);
+      delete window.opticomTurnstileLoaded;
+      script.removeEventListener("error",fail);
     };
-    if (window.turnstile) {ready();return;}
-    script.addEventListener("load",ready,{once:true});
+    const fail=()=>{
+      if(settled)return;
+      settled=true;cleanup();script.remove();
+      reject(new Error("Widget indisponível"));
+    };
+    const timer=window.setTimeout(fail,12000);
+    window.opticomTurnstileLoaded=()=>{
+      if(settled)return;
+      const api=window.turnstile;
+      if(!api||typeof api.render!=="function"||typeof api.remove!=="function"){fail();return;}
+      settled=true;cleanup();resolve(api);
+    };
     script.addEventListener("error",fail,{once:true});
-    if(!existing){
-      script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      script.async=true; script.defer=true;script.dataset.opticomTurnstile="1";
-      document.head.appendChild(script);
-    }
+    script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=opticomTurnstileLoaded";
+    script.async=true;script.defer=true;script.dataset.opticomTurnstile="1";
+    document.head.appendChild(script);
   }).catch(error=>{scriptPromise=undefined;throw error;});
   return scriptPromise;
 }
