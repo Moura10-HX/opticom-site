@@ -10,7 +10,7 @@ export async function POST(request: Request) {
   if (!preview && !registrationEnabled()) return result({error:"Envio de cadastro ainda indisponível."},404);
   if (!allowedOrigin(request)) return result({error:"Origem não permitida."},403);
   const sender=process.env.CADASTRO_FROM_EMAIL;
-  const key=process.env.RESEND_API_KEY;
+  const key=process.env.CADASTRO_RESEND_API_KEY;
   if (!preview && (process.env.OPTICOM_CADASTRO_EMAIL_ENABLED!=="1" || !releaseReady() || !key || !isVerifiedSenderConfigured(sender))) return result({error:"Envio de cadastro ainda indisponível."},503);
   let body: unknown;
   try { body = await smallJson(request); } catch { return result({error:"Dados inválidos."},400); }

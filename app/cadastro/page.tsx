@@ -15,6 +15,6 @@ export const metadata: Metadata = {
 export default function CadastroPage() {
   const preview = previewMode();
   if (!preview && !registrationEnabled()) notFound();
-  const canSend=registrationEnabled() && releaseReady() && process.env.OPTICOM_CADASTRO_EMAIL_ENABLED==="1" && !!process.env.RESEND_API_KEY && isVerifiedSenderConfigured(process.env.CADASTRO_FROM_EMAIL);
+  const canSend=registrationEnabled() && releaseReady() && process.env.OPTICOM_CADASTRO_EMAIL_ENABLED==="1" && !!process.env.CADASTRO_RESEND_API_KEY && isVerifiedSenderConfigured(process.env.CADASTRO_FROM_EMAIL);
   return <RegistrationForm preview={preview} canSend={canSend} />;
 }
