@@ -15,7 +15,7 @@ const copy = {
     description: "Hayamax DualFace, conheça e se surpreenda com os resultados.",
     action: "Conheça a DualFace",
     note: "Representação ilustrativa.",
-    videoLabel: "Animação DualFace: construção e representação dos campos visuais",
+    videoLabel: "Animação DualFace: base externa com potência dióptrica predefinida, desenho interno com engenharia digital, mapa ilustrativo dos campos visuais e lente transparente com marcações indeléveis.",
     play: "Reproduzir animação",
     pause: "Pausar animação",
     replay: "Reproduzir novamente",
@@ -28,7 +28,7 @@ const copy = {
     description: "Conozca Hayamax DualFace y sorpréndase con los resultados.",
     action: "Conozca DualFace",
     note: "Representación ilustrativa.",
-    videoLabel: "Animación DualFace: construcción y representación de los campos visuales",
+    videoLabel: "Animación DualFace: base externa con potencia dióptrica predefinida, diseño interno con ingeniería digital, mapa ilustrativo de los campos visuales y lente transparente con marcas indelebles.",
     play: "Reproducir animación",
     pause: "Pausar animación",
     replay: "Volver a reproducir",
@@ -44,7 +44,8 @@ export default function DualFaceLaunch({ language }: { language?: string }) {
     : pathname === "/es" || pathname?.startsWith("/es/");
   const t = isSpanish ? copy.es : copy.pt;
   const href = (isSpanish ? "/es" : "") + "/produtos/hayamax-dualface";
-  const media = "/products/hayamax/dualface-home-v4" + (isSpanish ? "-es" : "");
+  const media = "/products/hayamax/dualface-home-v7" + (isSpanish ? "-es" : "");
+  const poster = "/products/hayamax/dualface-home-v4" + (isSpanish ? "-es" : "") + ".webp";
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playback, setPlayback] = useState<Playback>("ready");
 
@@ -106,7 +107,7 @@ export default function DualFaceLaunch({ language }: { language?: string }) {
             id="home-dualface-video"
             ref={videoRef}
             className={styles.video}
-            poster={media + ".webp"}
+            poster={poster}
             src={media + ".mp4"}
             muted playsInline preload="metadata"
             width={800} height={746}
