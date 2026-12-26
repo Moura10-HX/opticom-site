@@ -24,7 +24,7 @@
 .bodyCopy { color: #394c65; font-size: 17px; line-height: 1.8; }
 .timelineHeading { margin-top: 88px; scroll-margin-top: 35px; }
 .timelineHeading h2 { max-width: 900px; }
-.timeline { margin-top: 38px; display: grid; grid-template-columns: .85fr .95fr 1.25fr; gap: 0; }
+.timeline { margin-top: 38px; display: grid; grid-template-columns: .9fr .95fr .95fr 1.35fr; gap: 0; }
 .timeline li { display: flex; flex-direction: column; min-width: 0; }
 .date { display: flex; flex-direction: column; gap: 5px; color: #164c92; }
 .date span { font-size: 11px; letter-spacing: .14em; font-weight: 700; }
@@ -34,7 +34,7 @@
 .featured .date strong { color: #1056ad; font-weight: 700; }
 .featured .track { background: linear-gradient(90deg,#2a74c9,transparent); }
 .featured .track span { background:#1172d2; box-shadow: 0 0 0 1px #287dcb,0 0 15px #7cbbf1; }
-.milestoneCopy { padding-right: clamp(20px,3.3vw,49px); }
+.milestoneCopy { padding-right: clamp(16px,2.2vw,32px); }
 .timeline li:last-child .milestoneCopy { padding-right: 0; }
 .milestoneCopy h3 { font-family: "DualFace Space",Arial,sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -.025em; color: #102f61; margin-bottom: 12px; }
 .milestoneCopy p { font-size: 15px; line-height: 1.72; color: #41536b; }
@@ -49,6 +49,17 @@
  .heroGrid { gap: 14px; }
  .hero h1 { font-size: clamp(36px,5vw,47px); }
  .rootsGrid { gap: 36px; }
+}
+@media(max-width: 1000px) {
+ .timeline { display: flex; flex-direction: column; gap: 0; margin-top: 28px; }
+ .timeline li { position: relative; padding: 0 0 30px 25px; border-left: 1px solid #c2d7eb; margin-left: 6px; }
+ .timeline li:last-child { padding-bottom: 0; border-color: transparent; }
+ .date { gap: 3px; }
+ .date strong { font-size: 52px; }
+ .track { position: absolute; top: 8px; left: -1px; margin: 0; height: 0; background: none !important; }
+ .track span { top: 0; left: -6px; }
+ .milestoneCopy { padding: 12px 0 0; }
+ .milestoneCopy h3 { font-size: 21px; }
 }
 @media(max-width: 700px) {
  .wrap { width: calc(100% - 36px); }
@@ -66,15 +77,6 @@
  .roots h2, .future h2 { font-size: clamp(30px,7vw,39px); }
  .rule { margin-top: 19px; }
  .timelineHeading { margin-top: 52px; }
- .timeline { display: flex; flex-direction: column; gap: 0; margin-top: 28px; }
- .timeline li { position: relative; padding: 0 0 30px 25px; border-left: 1px solid #c2d7eb; margin-left: 6px; }
- .timeline li:last-child { padding-bottom: 0; border-color: transparent; }
- .date { gap: 3px; }
- .date strong { font-size: 52px; }
- .track { position: absolute; top: 8px; left: -1px; margin: 0; height: 0; background: none !important; }
- .track span { top: 0; left: -6px; }
- .milestoneCopy { padding: 12px 0 0; }
- .milestoneCopy h3 { font-size: 21px; }
  .future { padding: 49px 0 70px; }
 }
 @media(max-width: 350px) {
