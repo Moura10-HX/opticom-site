@@ -33,14 +33,15 @@
   z-index: 2;
   min-width: 0;
   position: relative;
-  padding: 35px 0 42px clamp(32px, 6.25vw, 90px);
+  align-self: start;
+  padding: 14px 0 40px clamp(32px, 6.25vw, 90px);
 }
 .copy::before {
   content: "";
   display: block;
-  width: 98px;
+  width: 154px;
   height: 1px;
-  margin-bottom: 24px;
+  margin-bottom: 17px;
   background: linear-gradient(90deg, #74caed, transparent);
   opacity: .8;
 }
@@ -161,9 +162,9 @@
 .section .control:hover { border-color: #a6e8ff; color: #fff; }
 @media (max-width: 900px) {
   .inner { grid-template-columns: minmax(0,1fr); min-height: 0; }
-  .copy { padding: 40px clamp(24px, 5vw, 48px) 0; }
-  .copy::before { margin-bottom: 24px; width: 62px; }
-  .eyebrow { margin-bottom: 18px; }
+  .copy { padding: 12px clamp(24px, 5vw, 48px) 0; }
+  .copy::before { margin-bottom: 12px; width: 102px; }
+  .eyebrow { margin-bottom: 18px; letter-spacing: .10em; gap: 8px; }
   .mark { width: min(100%, 350px); margin-bottom: 24px; }
   .copy h1 { font-size: clamp(31px, 7vw, 47px); max-width: 620px; margin-bottom: 16px; }
   .description { font-size: clamp(16px, 3.7vw, 20px); }
