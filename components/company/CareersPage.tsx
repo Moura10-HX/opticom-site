@@ -7,7 +7,7 @@ import CareersForm from "./CareersForm";
 
 const copy = {
   pt: {
-    home: "Página inicial", page: "Trabalhe Conosco", label: "CARREIRAS · OPTICOM",
+    home: "Página inicial", page: "Trabalhe Conosco", label: "TRABALHE CONOSCO",
     headline: "O futuro da visão", accent: "começa com pessoas.",
     intro: "Na Opticom, tecnologia e talento caminham juntos. Faça parte de uma fabricante brasileira que transforma conhecimento, precisão e dedicação em novas possibilidades para o mercado óptico.",
     action: "Envie seu currículo", about: "Conheça a Opticom", location: "Londrina · Paraná",
@@ -24,7 +24,7 @@ const copy = {
     applicationText: "Preencha o formulário e envie seu currículo. Nossa equipe avaliará seu perfil para oportunidades profissionais na Opticom.",
   },
   es: {
-    home: "Inicio", page: "Trabaje con nosotros", label: "CARRERAS · OPTICOM",
+    home: "Inicio", page: "Trabaje con nosotros", label: "TRABAJE CON NOSOTROS",
     headline: "El futuro de la visión", accent: "comienza con las personas.",
     intro: "En Opticom, la tecnología y el talento van de la mano. Forme parte de un fabricante brasileño que transforma el conocimiento, la precisión y la dedicación en nuevas posibilidades para el mercado óptico.",
     action: "Envíe su currículum", about: "Conozca Opticom", location: "Londrina · Paraná",
