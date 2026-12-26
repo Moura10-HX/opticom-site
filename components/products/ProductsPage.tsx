@@ -5,8 +5,6 @@ import { useLocale, t, localizeHref, LocalizedLink } from "@/lib/i18n";
 import Image from "next/image";
 const Link = LocalizedLink;
 import styles from "./ProductsPage.module.css";
-import OptiVisionPage from "./OptiVisionPage";
-import { DualFaceFeature } from "./DualFace/DualFace";
 
 /* =========================================================
    TIPOS
@@ -329,15 +327,6 @@ const progressiveProducts: ProgressiveProduct[] = [
     slug: "hayamax-premium",
     image: "/products/hayamax/hayamax-premium.webp",
   },
-  {
-    name: "HayaMax OptiVision IA",
-    description:
-      "O lançamento da linha HayaMax que une tecnologia, personalização e inteligência aplicada à experiência visual.",
-    variant: "optivision",
-    slug: "hayamax-optivision-ia",
-    image: "/products/hayamax/optivision-IA.webp",
-    featured: true,
-  },
 ];
 
 const solutionProducts: SolutionProduct[] = [
@@ -411,12 +400,16 @@ function ProductsHero() {
           <p>{t(locale,"Tecnologia, precisão e inovação em cada lente para oferecer experiências visuais de alto desempenho.")}</p>
 
           <Link
-            href="#linha-hayamax"
+            href="#progressivas"
             className={styles.heroLink}
           >
             <span>{t(locale,"CONHEÇA NOSSAS SOLUÇÕES")}</span>
             <ArrowRightIcon />
           </Link>
+          <nav className={styles.catalogIndex} aria-label={locale === "es" ? "Categorías de lentes" : "Categorias de lentes"}>
+            <Link href="#progressivas">{locale === "es" ? "Progresivas" : "Progressivas"}</Link>
+            <Link href="#ocupacionais">{locale === "es" ? "Otras soluciones" : "Outras soluções"}</Link>
+          </nav>
         </div>
       </div>
     </section>
@@ -429,65 +422,83 @@ function ProductsHero() {
 
 function ProgressiveSection() {
   const locale = useLocale();
+  const es = locale === "es";
 
   return (
-    <section
-      id="progressivas"
-      className={styles.progressiveSection}
-    >
-      <div className={styles.sectionContainer}>
-        <div className={styles.sectionHeading}>
-          <span className={styles.sectionEyebrow}>{t(locale,"LINHA HAYAMAX")}</span>
+    <section id="progressivas" className={styles.progressiveSection} aria-labelledby="progressive-title">
+      <div id="linha-hayamax" className={styles.legacyAnchor} aria-hidden="true" />
+      <div className={styles.progressiveShowcase}>
+        <div className={styles.sectionContainer}>
+          <div className={styles.progressiveIntro}>
+            <div>
+              <span className={styles.showcaseEyebrow}><i aria-hidden="true" />{es ? "PORTAFOLIO · HAYAMAX" : "PORTFÓLIO · HAYAMAX"}</span>
+              <h2 id="progressive-title">Lentes <strong>{es ? "progresivas" : "progressivas"}</strong></h2>
+              <p>{t(locale,"Conheça a família de lentes progressivas HayaMax e encontre a solução mais adequada para cada perfil e necessidade visual.")}</p>
+            </div>
+            <nav className={styles.progressiveQuickNav} aria-label={es ? "Explorar lentes progresivas" : "Explorar lentes progressivas"}>
+              <Link href="#dualface-destaque" className={styles.collectionJump}>DualFace <span aria-hidden="true">↓</span></Link>
+              <Link href="#optivision-destaque" className={styles.collectionJump}>OptiVision IA <span aria-hidden="true">↓</span></Link>
+              <Link href="#colecao-progressiva" className={styles.collectionJump}>{es ? "Línea completa" : "Linha completa"} <span aria-hidden="true">↓</span></Link>
+            </nav>
+          </div>
 
-          <h2>
-            Lentes
-            <br />
-            <strong>{t(locale,"Progressivas")}</strong>
-          </h2>
-
-          <p>{t(locale,"Conheça a família de lentes progressivas HayaMax e encontre a solução mais adequada para cada perfil e necessidade visual.")}</p>
-        </div>
-
-        <DualFaceFeature />
-        <div className={styles.progressiveGrid}>
-          {progressiveProducts.map((product) => (
-            <article
-              key={product.name}
-              className={`${styles.productCard} ${
-                product.featured ? styles.productCardFeatured : ""
-              }`}
-            >
-              <div className={styles.productVisual}>
-  {product.featured && (
-    <span className={styles.cardLaunchBadge}>{t(locale,"LANÇAMENTO")}</span>
-  )}
-
-  <Image
-  src={product.image}
-  alt={product.name}
-  fill
-  sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
-  className={styles.solutionImage}
-/>
-</div>
-
-              <div className={styles.productCardContent}>
-                <span className={styles.productCategory}>{t(locale,"LENTE PROGRESSIVA")}</span>
-
-                <h3>{product.name}</h3>
-
-                <p>{t(locale,product.description)}</p>
-
-                <Link
-                  href={`/produtos/${product.slug}`}
-                  className={styles.productLink}
-                >
-                  <span>{t(locale,"SAIBA MAIS")}</span>
-                  <ArrowRightIcon />
-                </Link>
+          <div className={styles.featuredGrid}>
+            <article id="dualface-destaque" className={`${styles.innovationCard} ${styles.innovationDual}`}>
+              <div className={styles.innovationArt} aria-hidden="true">
+                <Image src="/products/hayamax/dualface-malha-optica.webp" alt="" fill sizes="(max-width: 720px) 90vw, 30vw" className={styles.dualArt} />
+              </div>
+              <div className={styles.innovationCopy}>
+                <span className={styles.innovationBadge}><i aria-hidden="true" />{es ? "LANZAMIENTO · ENERO 2027" : "LANÇAMENTO · JANEIRO 2027"}</span>
+                <h3 className={styles.dualBrand}>
+                  <Image src="/products/hayamax/dualface-logo-transparente.svg" alt="HayaMax DualFace" width={850} height={250} unoptimized />
+                </h3>
+                <p className={styles.innovationHeadline}>{es ? "Dos superficies. Una nueva perspectiva." : "Duas superfícies. Uma nova perspectiva."}</p>
+                <p className={styles.innovationDescription}>{es ? "Ingeniería de las dos superficies para ampliar los campos intermedio y de cerca." : "Engenharia das duas superfícies para ampliar os campos intermediário e de perto."}</p>
+                <Link href="/produtos/hayamax-dualface" className={styles.innovationLink}>{es ? "Conozca DualFace" : "Conheça a DualFace"} <ArrowRightIcon /></Link>
               </div>
             </article>
-          ))}
+            <article id="optivision-destaque" className={`${styles.innovationCard} ${styles.innovationAI}`}>
+              <div className={styles.innovationArt} aria-hidden="true">
+                <Image src="/products/hayamax/optivision-IA.webp" alt="" fill sizes="(max-width: 720px) 90vw, 30vw" className={styles.aiArt} />
+              </div>
+              <div className={styles.innovationCopy}>
+                <span className={styles.innovationBadge}><i aria-hidden="true" />{es ? "INTELIGENCIA ARTIFICIAL" : "INTELIGÊNCIA ARTIFICIAL"}</span>
+                <h3 className={styles.aiBrand}>OptiVision <span>IA</span></h3>
+                <p className={styles.innovationHeadline}>{es ? "Inteligencia artificial aplicada a la visión." : "Inteligência artificial aplicada à visão."}</p>
+                <p className={styles.innovationDescription}>{es ? "Hiperpersonalización basada en hábitos y estilo de vida, con decisiones técnicas orientadas por IA." : "Hiperpersonalização baseada nos hábitos e no estilo de vida, com decisões técnicas orientadas por IA."}</p>
+                <Link href="/produtos/hayamax-optivision-ia" className={styles.innovationLink}>{es ? "Conozca OptiVision IA" : "Conheça a OptiVision IA"} <ArrowRightIcon /></Link>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div id="colecao-progressiva" className={styles.progressiveCollection}>
+        <div className={styles.sectionContainer}>
+          <div className={styles.collectionHeading}>
+            <div>
+              <span className={styles.sectionEyebrow}>{es ? "COLECCIÓN HAYAMAX" : "COLEÇÃO HAYAMAX"}</span>
+              <h2>{es ? "Una solución para cada perfil." : "Uma solução para cada perfil."}</h2>
+            </div>
+            <p>{es ? "Explore las demás lentes progresivas y conozca sus características." : "Explore as demais lentes progressivas e conheça suas características."}</p>
+          </div>
+          <div className={styles.progressiveGrid}>
+            {progressiveProducts.map((product) => (
+              <article key={product.name} className={styles.productCard}>
+                <div className={styles.productVisual}>
+                  <Image src={product.image} alt={product.name} fill sizes="(max-width: 560px) 90vw, (max-width: 800px) 50vw, (max-width: 1199px) 33vw, 20vw" className={styles.solutionImage} />
+                </div>
+                <div className={styles.productCardContent}>
+                  <span className={styles.productCategory}>{t(locale,"LENTE PROGRESSIVA")}</span>
+                  <h3>{product.name}</h3>
+                  <p>{t(locale,product.description)}</p>
+                  <Link href={`/produtos/${product.slug}`} className={styles.productLink}>
+                    <span>{t(locale,"SAIBA MAIS")}</span>
+                    <ArrowRightIcon />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -731,7 +742,7 @@ function ProductsFooter() {
             HayaMax DualFace
           </Link>
 
-          <Link href="#linha-hayamax">
+          <Link href="/produtos/hayamax-optivision-ia">
             OptiVision IA
           </Link>
         </div>
@@ -806,12 +817,13 @@ export default function ProductsPage() {
 
   return (
     <div className={styles.page}>
-      <Header productsPage />
+      <Header productsPage launchHeader />
 
       <main>
-        <ProductsHero />
-        <OptiVisionPage />
-        <ProgressiveSection />
+        <div className={styles.portfolioCanvas}>
+          <ProductsHero />
+          <ProgressiveSection />
+        </div>
         <SolutionsSection />
         <DifferentialsSection />
         <ProductsCta />
