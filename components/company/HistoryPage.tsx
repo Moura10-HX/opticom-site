@@ -15,7 +15,8 @@ const content = {
     milestones: [
       { date: "DEZEMBRO", year: "2023", title: "O primeiro passo", text: "Em dezembro de 2023, a Opticom iniciou suas atividades informalmente, em um pequeno espaço, atuando exclusivamente como laboratório de montagem." },
       { date: "FEVEREIRO", year: "2024", title: "O nascimento da empresa", text: "Em fevereiro de 2024, foi formalmente constituída como empresa, dando início a uma trajetória de crescimento e rápida expansão no mercado." },
-      { date: "EVOLUÇÃO", year: "2026", title: "Fabricação 100% Freeform", text: "Ao longo dessa jornada, a Opticom evoluiu da montagem para a fabricação de lentes oftálmicas por meio de processos convencionais de surfaçagem, até alcançar, em 2026, um importante marco em sua história: a consolidação como um laboratório óptico com fabricação de lentes 100% Freeform, utilizando equipamentos de alta precisão e tecnologia avançada." },
+      { date: "MAIO", year: "2025", title: "Surfaçagem convencional", text: "Em maio de 2025, a Opticom iniciou o processo de surfaçagem convencional de lentes oftálmicas." },
+      { date: "ABRIL", year: "2026", title: "Fabricação 100% Freeform", text: "Em abril de 2026, a Opticom iniciou a fabricação independente das lentes HayaMax Freeform, consolidando-se como um laboratório óptico com fabricação de lentes 100% Freeform, utilizando equipamentos de alta precisão e tecnologia avançada." },
     ],
     futureLabel: "NOSSO PROPÓSITO", futureTitle: "Fortalecer a independência das ópticas brasileiras.",
     futureText: "Preservando suas raízes e sua essência, a Opticom segue fiel ao propósito que motivou sua criação: fortalecer a independência das ópticas brasileiras, oferecendo qualidade, inovação e tecnologia nacional para transformar o mercado óptico.",
@@ -31,7 +32,8 @@ const content = {
     milestones: [
       { date: "DICIEMBRE", year: "2023", title: "El primer paso", text: "En diciembre de 2023, Opticom inició sus actividades de manera informal, en un pequeño espacio, dedicándose exclusivamente al montaje de lentes." },
       { date: "FEBRERO", year: "2024", title: "El nacimiento de la empresa", text: "En febrero de 2024, se constituyó formalmente como empresa, dando inicio a una trayectoria de crecimiento y rápida expansión en el mercado." },
-      { date: "EVOLUCIÓN", year: "2026", title: "Fabricación 100% Freeform", text: "A lo largo de este recorrido, Opticom evolucionó del montaje a la fabricación de lentes oftálmicas mediante procesos convencionales de tallado, hasta alcanzar, en 2026, un importante hito en su historia: la consolidación como laboratorio óptico con fabricación de lentes 100% Freeform, utilizando equipos de alta precisión y tecnología avanzada." },
+      { date: "MAYO", year: "2025", title: "Tallado convencional", text: "En mayo de 2025, Opticom inició el proceso de tallado convencional de lentes oftálmicas." },
+      { date: "ABRIL", year: "2026", title: "Fabricación 100% Freeform", text: "En abril de 2026, Opticom inició la fabricación independiente de las lentes HayaMax Freeform, consolidándose como laboratorio óptico con fabricación de lentes 100% Freeform, utilizando equipos de alta precisión y tecnología avanzada." },
     ],
     futureLabel: "NUESTRO PROPÓSITO", futureTitle: "Fortalecer la independencia de las ópticas brasileñas.",
     futureText: "Preservando sus raíces y su esencia, Opticom sigue fiel al propósito que motivó su creación: fortalecer la independencia de las ópticas brasileñas, ofreciendo calidad, innovación y tecnología nacional para transformar el mercado óptico.",
@@ -113,7 +115,7 @@ export default function HistoryPage() {
             <h2>{c.timelineTitle}</h2>
           </div>
           <ol className={styles.timeline} aria-label={c.timelineLabel}>
-            {c.milestones.map((m,i) => <li key={m.year} className={i === 2 ? styles.featured : undefined}>
+            {c.milestones.map((m) => <li key={m.year} className={m.year === "2026" ? styles.featured : undefined}>
               <div className={styles.date}><span>{m.date}</span><strong>{m.year}</strong></div>
               <div className={styles.track} aria-hidden="true"><span/></div>
               <div className={styles.milestoneCopy}><h3>{m.title}</h3><p>{m.text}</p></div>
