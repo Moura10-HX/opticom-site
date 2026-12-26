@@ -1364,7 +1364,7 @@ export function Footer() {
         >
           <h3>EMPRESA</h3>
 
-          <Link href="#">{t(locale,"Quem Somos")}</Link>
+          <Link href="/quem-somos">{t(locale,"Quem Somos")}</Link>
           <Link href="/nossa-historia">{t(locale,"Nossa História")}</Link>
           <Link href="#">{t(locale,"Missão e Valores")}</Link>
           <Link href="#">{t(locale,"Trabalhe Conosco")}</Link>
