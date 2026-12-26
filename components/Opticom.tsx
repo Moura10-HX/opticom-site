@@ -798,7 +798,7 @@ function TrustBar() {
 
           <div className={styles.trustText}>
             <strong>LOGÍSTICA ÁGIL</strong>
-            <span>{t(locale,"para todo o Brasil")}</span>
+            <span>{t(locale,"Entregamos em todo o Brasil")}</span>
           </div>
         </div>
       </div>

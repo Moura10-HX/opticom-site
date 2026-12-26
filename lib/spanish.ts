@@ -37,6 +37,7 @@ export const spanish: Record<string,string> = {
   "1 ano de garantia": "1 año de garantía",
   "LOGÍSTICA ÁGIL": "LOGÍSTICA ÁGIL",
   "para todo o Brasil": "para todo Brasil",
+  "Entregamos em todo o Brasil": "Entregamos en todo Brasil",
   "NOSSAS LINHAS DE LENTES": "NUESTRAS LÍNEAS DE LENTES",
   "Soluções para": "Soluciones para",
   "cada necessidade": "cada necesidad",

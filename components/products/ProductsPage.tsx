@@ -718,23 +718,23 @@ function ProductsFooter() {
 
           <Link href="#progressivas">{t(locale,"Lentes Progressivas")}</Link>
       
-          <Link href="#progressivas">
+          <Link href="/produtos/hayamax-light">
             HayaMax Light
           </Link>
           
-          <Link href="#progressivas">
+          <Link href="/produtos/hayamax-hd">
              HayaMax HD
           </Link>
 
-          <Link href="#progressivas">
+          <Link href="/produtos/hayamax-hd-plus">
             HayaMax HD Plus
           </Link>
 
-          <Link href="#progressivas">
+          <Link href="/produtos/hayamax-identity">
             HayaMax Identity
           </Link>
 
-          <Link href="#progressivas">
+          <Link href="/produtos/hayamax-premium">
             HayaMax Premium
           </Link>
 
@@ -750,19 +750,19 @@ function ProductsFooter() {
         <div className={styles.footerColumn}>
           <h3>{t(locale,"SOLUÇÕES")}</h3>
 
-          <Link href="#">
+          <Link href="/produtos/hayamax-work">
             HayaMax Work
           </Link>
 
-          <Link href="#">
+          <Link href="/produtos/hayamax-easy-read">
             HayaMax Easy Read
           </Link>
 
-          <Link href="#">
+          <Link href="/produtos/hayamax-single">
             HayaMax Single
           </Link>
 
-          <Link href="#">
+          <Link href="/produtos/hayamax-myo-safe">
             HayaMax Myo Safe
           </Link>
         </div>
@@ -782,8 +782,8 @@ function ProductsFooter() {
         <div className={styles.footerColumn}>
           <h3>{t(locale,"CONTATO")}</h3>
 
-          <a href="tel:+554333360000">
-            43 3336-XXXX
+          <a href="tel:+554333250600">
+            43 3325-0600
           </a>
 
           <a href="mailto:contato@opticom.com.br">
