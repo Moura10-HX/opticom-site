@@ -44,7 +44,7 @@ export default function DualFaceLaunch({ language }: { language?: string }) {
     : pathname === "/es" || pathname?.startsWith("/es/");
   const t = isSpanish ? copy.es : copy.pt;
   const href = (isSpanish ? "/es" : "") + "/produtos/hayamax-dualface";
-  const media = "/products/hayamax/dualface-home-v7" + (isSpanish ? "-es" : "");
+  const media = "/products/hayamax/dualface-home-v8" + (isSpanish ? "-es" : "");
   const poster = "/products/hayamax/dualface-home-v4" + (isSpanish ? "-es" : "") + ".webp";
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playback, setPlayback] = useState<Playback>("ready");
@@ -102,6 +102,7 @@ export default function DualFaceLaunch({ language }: { language?: string }) {
           </Link>
         </div>
         <figure className={styles.art}>
+          <div className={styles.videoStage}>
           <video
             key={media}
             id="home-dualface-video"
@@ -116,6 +117,7 @@ export default function DualFaceLaunch({ language }: { language?: string }) {
             onPause={() => setPlayback(videoRef.current?.ended ? "ended" : "paused")}
             onEnded={() => setPlayback("ended")}
           />
+          </div>
           <figcaption className={styles.controls}>
             <span className={styles.note}>{t.note}</span>
             <button type="button" onClick={togglePlayback} className={styles.control}

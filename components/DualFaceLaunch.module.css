@@ -108,13 +108,27 @@
   position: absolute;
   inset: 0 0 0 44%;
   margin: 0;
-  display: flex;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 0 20px;
 }
-.video {
+.videoStage {
+  container-type: size;
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.video {
+  width: min(100cqw, 107.2386cqh);
+  height: auto;
+  aspect-ratio: 800/746;
   object-fit: contain;
   display: block;
   mask-image: linear-gradient(to right, transparent 0%, transparent 4%, #000 14%, #000 88%, transparent 96%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 7%, #000 91%, transparent 100%);
@@ -122,9 +136,9 @@
 }
 .controls {
   z-index: 3;
-  position: absolute;
-  right: clamp(155px, 12vw, 190px);
-  bottom: 24px;
+  position: relative;
+  justify-self: end;
+  margin-right: clamp(155px, 12vw, 190px);
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -153,9 +167,13 @@
   .copy h1 { font-size: clamp(31px, 7vw, 47px); max-width: 620px; margin-bottom: 16px; }
   .description { font-size: clamp(16px, 3.7vw, 20px); }
   .section .cta { margin-top: 24px; }
-  .art { position: relative; inset: auto; width: min(100%, 650px); justify-self: center; flex-direction: column; padding: 0 0 16px; }
+  .art { position: relative; inset: auto; width: min(100%, 650px); justify-self: center; display: flex; flex-direction: column; gap: 0; padding: 0 0 16px; }
+  .videoStage { container-type: normal; height: auto; }
   .video { width: 100%; height: auto; aspect-ratio: 800/746; margin-top: -7px; mask-image: linear-gradient(to right, transparent, #000 9%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 93%, transparent); }
-  .controls { position: relative; right: auto; bottom: auto; justify-content: center; padding: 0 12px; }
+  .controls { position: relative; margin-right: 0; justify-content: center; padding: 0 12px; }
+}
+@media (max-width: 520px) {
+  .controls { align-self: stretch; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .section .cta { transition: none; }
