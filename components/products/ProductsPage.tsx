@@ -770,7 +770,7 @@ function ProductsFooter() {
         <div className={styles.footerColumn}>
           <h3>EMPRESA</h3>
 
-          <Link href="/#empresa">{t(locale,"Quem Somos")}</Link>
+          <Link href="/quem-somos">{t(locale,"Quem Somos")}</Link>
           <Link href="/nossa-historia">{t(locale,"Nossa História")}</Link>
 
           <Link href="/#tecnologia">{t(locale,"Tecnologia")}</Link>
