@@ -93,10 +93,9 @@ export default function CookieConsent() {
       {visible && <section className={styles.banner} aria-labelledby="cookie-consent-heading"
         onKeyDown={event => { if (event.key === "Escape" && customizing) closePreferences(); }}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>PRIVACIDADE E COOKIES</p>
           <h2 id="cookie-consent-heading" ref={title} tabIndex={-1}>{customizing ? "Suas preferências" : "Sua privacidade importa"}</h2>
-          <p>Utilizamos recursos essenciais para o funcionamento do site e, com sua autorização, cookies de medição e publicidade. Você pode escolher suas preferências e alterá-las a qualquer momento.</p>
-          <a href="/politica-de-cookies" className={styles.policy}>Saiba mais na Política de cookies</a>
+          <p>Utilizamos cookies essenciais e, com sua autorização, cookies de medição e publicidade. Altere suas preferências a qualquer momento no rodapé.</p>
+          <a href="/politica-de-cookies" className={styles.policy}>Política de cookies</a>
         </div>
         {customizing && <div className={styles.options}>
           <div className={styles.option}><div><strong>Essenciais</strong><p>Funcionamento, segurança e registro das preferências.</p></div><span className={styles.always}>Sempre ativos</span></div>
