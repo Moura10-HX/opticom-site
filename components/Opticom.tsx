@@ -551,9 +551,12 @@ export function Header({ productsPage = false }: { productsPage?: boolean }) {
 
         <div className={styles.headerActions}>
           <div
-  className={`${styles.partnerAccess} ${partnerOpen ? styles.partnerAccessOpen : ""}`}
-  onKeyDown={event => { if (event.key === "Escape") setPartnerOpen(false); }}
->
+            className={`${styles.partnerAccess} ${partnerOpen ? styles.partnerAccessOpen : ""}`}
+            onPointerLeave={event => {
+              if (event.pointerType === "mouse") setPartnerOpen(false);
+            }}
+            onKeyDown={event => { if (event.key === "Escape") setPartnerOpen(false); }}
+          >
             <button
               type="button"
               className={styles.partnerButton}
@@ -592,7 +595,6 @@ export function Header({ productsPage = false }: { productsPage?: boolean }) {
 
                     <a href="http://24.152.17.68:8080/saoweb/index.html" rel="noopener noreferrer" target="_blank">{t(locale,"ACESSAR WEBPEDIDOS")}<ArrowRightIcon />
                     </a>
-                    <small className={styles.portalWarning}>{locale === "es" ? "Portal externo sin conexión HTTPS." : "Portal externo sem conexão HTTPS."}</small>
                   </div>
                 </div>
 

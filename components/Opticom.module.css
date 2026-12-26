@@ -3053,7 +3053,6 @@
 .navLink[aria-current="page"] { position:relative; }
 .navLink[aria-current="page"]::after { content:""; position:absolute; left:0; right:0; bottom:-12px; height:2px; background:var(--blue); }
 .partnerClose { position:absolute; top:9px; right:11px; width:30px; height:30px; border-radius:50%; color:#123d82; background:#eef3fa; font-size:20px; cursor:pointer; }
-.portalWarning { display:block; color:#79551b; font-size:11px; line-height:1.4; margin-top:4px; }
 .portalPending { display:inline-block; color:#667085; font-size:11px; font-weight:700; }
 @media (max-width:1024px) {
   .partnerAccess.partnerAccessOpen { display:block; position:absolute; top:78px; right:20px; }
