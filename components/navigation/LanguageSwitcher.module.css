@@ -1,0 +1,9 @@
+.switcher { position: fixed; bottom: 12px; right: 12px; z-index: 9999; display: flex; align-items: center; gap: 3px; color: #123d82; font: 600 12px/1.1 Arial, sans-serif; padding: 4px 7px; border: 1px solid #dce5f4; border-radius: 24px; background: #fff; box-shadow: 0 3px 15px #061b4b22; }
+.switcher a { color: inherit; display: grid; place-items: center; min-width: 30px; min-height: 30px; border-radius: 20px; text-decoration: none; }
+.switcher a[aria-current] { background:#123d82; color:#fff; }
+.switcher a:focus-visible { outline:2px solid #2275e2; outline-offset:2px; }
+.switcher span { color:#8295b5; }
+@media(max-width:520px) { .switcher { right: 8px; bottom:max(8px,env(safe-area-inset-bottom)); } }
+
+@media(max-width:520px) { body:has([aria-labelledby="cookie-consent-heading"]) .switcher {bottom: 205px;} }
+@media(max-width:350px) { body:has([aria-labelledby="cookie-consent-heading"]) .switcher {bottom: 265px;} }

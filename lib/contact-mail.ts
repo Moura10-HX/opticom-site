@@ -16,7 +16,7 @@ export function parseContact(value: unknown): Contact | null {
     if (raw != null && (typeof raw !== "string" || raw.length > max)) return null;
     contact[field] = typeof raw === "string" ? raw.trim() : "";
   }
-  if (!contact.name || !contact.company || !contact.whatsapp || !contact.email || !contact.message ||
+  if (!contact.name || !contact.company || !contact.whatsapp || !contact.email || !contact.message || /[\x00-\x1f\x7f]/.test(contact.email) ||
       !/^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(contact.email)) return null;
   return contact;
 }

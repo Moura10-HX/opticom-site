@@ -35,7 +35,13 @@ export function clearOptionalCookies() {
   }
 }
 
+export function stripLocalePrefix(path: string) {
+  return path === "/es" ? "/" : path.startsWith("/es/") ? path.slice(3) : path;
+}
+
 export function isPrivatePath(path: string) {
+  path = stripLocalePrefix(path);
   return path === "/cadastro" || path.startsWith("/cadastro/") ||
+    path === "/contato" || path.startsWith("/contato/") ||
     path === "/politica-de-cookies";
 }

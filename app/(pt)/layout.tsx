@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "../globals.css";
+import LanguageSwitcher from "@/components/navigation/LanguageSwitcher";
 import CookieConsent from "@/components/cookies/CookieConsent";
 
 const siteTitle =
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   applicationName: "Opticom Laboratório Óptico",
 
   alternates: {
-    canonical: "/",
+    canonical: "/", languages: {"pt-BR":"/", es:"/es", "x-default":"/"},
   },
 
   openGraph: {
@@ -68,6 +69,7 @@ export default function RootLayout({
       <body>
   {children}
   <CookieConsent />
+  <LanguageSwitcher />
 </body>
     </html>
   );

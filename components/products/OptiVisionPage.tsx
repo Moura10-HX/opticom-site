@@ -1,5 +1,8 @@
+"use client";
+import { useLocale, t, localizeHref, LocalizedLink } from "@/lib/i18n";
+
 import Image from "next/image";
-import Link from "next/link";
+const Link = LocalizedLink;
 
 import styles from "./OptiVisionPage.module.css";
 
@@ -31,6 +34,8 @@ function ArrowRightIcon() {
 }
 
 export default function OptiVisionPage() {
+  const locale = useLocale();
+
   return (
     <section className={styles.section}>
       <div
@@ -48,32 +53,22 @@ export default function OptiVisionPage() {
             <span className={styles.eyebrowLine} />
 
             <div className={styles.launchText}>
-              <span className={styles.eyebrow}>
-                LANÇAMENTO OPTIVISION IA
-              </span>
+              <span className={styles.eyebrow}>{t(locale,"LANÇAMENTO OPTIVISION IA")}</span>
 
-              <span className={styles.launchDate}>
-                DISPONÍVEL A PARTIR DE 03/08
-              </span>
+              <span className={styles.launchDate}>{t(locale,"DISPONÍVEL A PARTIR DE 03/08")}</span>
             </div>
           </div>
 
-          <h2 className={styles.title}>
-            A inteligência artificial
-            <span> aplicada à visão.</span>
+          <h2 className={styles.title}>{t(locale,"A inteligência artificial")}<span>{t(locale," aplicada à visão.")}</span>
           </h2>
 
-          <p className={styles.description}>
-            HayaMax OptiVision IA representa uma nova geração de lentes
-            progressivas, desenvolvida para unir personalização, tecnologia
-            avançada e uma experiência visual ainda mais natural.
-          </p>
+          <p className={styles.description}>{t(locale,"HayaMax OptiVision IA representa uma nova geração de lentes progressivas, desenvolvida para unir personalização, tecnologia avançada e uma experiência visual ainda mais natural.")}</p>
 
           <Link
             href="/produtos/hayamax-optivision-ia"
             className={styles.button}
           >
-            <span>CONHEÇA O OPTIVISION IA</span>
+            <span>{t(locale,"CONHEÇA O OPTIVISION IA")}</span>
             <ArrowRightIcon />
           </Link>
         </div>
@@ -95,14 +90,9 @@ export default function OptiVisionPage() {
           </div>
 
           <div className={styles.highlight}>
-            <span className={styles.highlightLabel}>
-              NOVA GERAÇÃO DE LENTES
-            </span>
+            <span className={styles.highlightLabel}>{t(locale,"NOVA GERAÇÃO DE LENTES")}</span>
 
-            <p>
-              Hiperpersonalização baseada nos hábitos e no estilo de vida de
-              cada usuário, com decisões técnicas orientadas por IA.
-            </p>
+            <p>{t(locale,"Hiperpersonalização baseada nos hábitos e no estilo de vida de cada usuário, com decisões técnicas orientadas por IA.")}</p>
           </div>
         </div>
       </div>

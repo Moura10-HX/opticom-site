@@ -1,22 +1,24 @@
 "use client";
 
+import { useLocale, tr, localizeHref } from "@/lib/i18n";
+
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import styles from "./Header.module.css";
 
 const navigationItems = [
-  { label: "Edição 2026", href: "#edicao-2026" },
+  { label: ["Edição 2026", "Edición 2026"], href: "#edicao-2026" },
   {
-    label: "Palestrantes",
+    label: ["Palestrantes", "Ponentes"],
     href: "#palestrantes",
   },
   {
-    label: "Programação",
+    label: ["Programação", "Programa"],
     href: "#programacao",
   },
   {
-    label: "Informações",
+    label: ["Informações", "Información"],
     href: "#informacoes",
   },
 ];
@@ -37,6 +39,8 @@ function MenuIcon({ open }: { open: boolean }) {
 }
 
 export default function Header() {
+  const locale = useLocale();
+  const t = (pt: string, es: string) => tr(locale, pt, es);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -106,7 +110,7 @@ export default function Header() {
           type="button"
           className={styles.logoButton}
           onClick={scrollToTop}
-          aria-label="Voltar ao início do Vision Tech Day"
+          aria-label={t("Voltar ao início do Vision Tech Day", "Volver al inicio de Vision Tech Day")}
         >
           <Image
             src="/visiontechday/logos/opticom-lab.svg"
@@ -123,7 +127,7 @@ export default function Header() {
           className={`${styles.navigation} ${
             isMenuOpen ? styles.navigationOpen : ""
           }`}
-          aria-label="Navegação do Vision Tech Day"
+          aria-label={t("Navegação do Vision Tech Day", "Navegación de Vision Tech Day")}
         >
           {navigationItems.map((item) => (
             <a
@@ -132,26 +136,26 @@ export default function Header() {
               className={styles.navigationLink}
               onClick={closeMenu}
             >
-              {item.label}
+              {t(item.label[0], item.label[1])}
             </a>
           ))}
 
           <a
-            href="/"
+            href={localizeHref(locale, "/")}
             className={styles.mobileCta}
             onClick={closeMenu}
           >
-            Site da Opticom
+            {t("Site da Opticom", "Sitio de Opticom")}
           </a>
         </nav>
 
         <div className={styles.actions}>
           <a
-            href="/"
+            href={localizeHref(locale, "/")}
             className={styles.cta}
             onClick={closeMenu}
           >
-            Site da Opticom
+            {t("Site da Opticom", "Sitio de Opticom")}
           </a>
 
           <button
@@ -162,8 +166,8 @@ export default function Header() {
             }
             aria-label={
               isMenuOpen
-                ? "Fechar menu de navegação"
-                : "Abrir menu de navegação"
+                ? t("Fechar menu de navegação", "Cerrar menú de navegación")
+                : t("Abrir menu de navegação", "Abrir menú de navegación")
             }
             aria-expanded={isMenuOpen}
             aria-controls="vision-tech-day-navigation"
