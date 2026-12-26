@@ -1473,8 +1473,41 @@
 .contactIntro {
   position: sticky;
   top: 40px;
+  min-width: 0;
   max-width: 500px;
   padding-top: 12px;
+}
+
+.contactHomeRow {
+  margin-bottom: 18px;
+}
+
+.contactHomeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #c6d6ef;
+  border-radius: 6px;
+  background: #fff;
+  color: #0759d6;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 700;
+  transition: background-color .2s, border-color .2s;
+}
+
+.contactHomeLink:hover {
+  background: #eaf2ff;
+  border-color: #0759d6;
+}
+
+.contactHomeLink svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  transform: rotate(180deg);
 }
 
 .contactEyebrow {
@@ -2829,7 +2862,7 @@
 
   .contactContainer {
     width: calc(100% - 48px);
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
 
@@ -2877,16 +2910,12 @@
     width: 100%;
     max-width: none;
 
-    font-size: clamp(36px, 11vw, 46px);
-    line-height: 1.02;
+    font-size: clamp(30px, 9.5vw, 46px);
+    line-height: 1.06;
     letter-spacing: -0.04em;
 
-    overflow-wrap: normal;
+    overflow-wrap: anywhere;
     word-break: normal;
-  }
-
-  .contactIntro h2 br {
-    display: none;
   }
 
   .contactIntro h2 strong {
