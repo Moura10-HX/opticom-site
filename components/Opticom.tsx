@@ -551,9 +551,12 @@ export function Header({ productsPage = false }: { productsPage?: boolean }) {
 
         <div className={styles.headerActions}>
           <div
-  className={`${styles.partnerAccess} ${partnerOpen ? styles.partnerAccessOpen : ""}`}
-  onKeyDown={event => { if (event.key === "Escape") setPartnerOpen(false); }}
->
+            className={`${styles.partnerAccess} ${partnerOpen ? styles.partnerAccessOpen : ""}`}
+            onPointerLeave={event => {
+              if (event.pointerType === "mouse") setPartnerOpen(false);
+            }}
+            onKeyDown={event => { if (event.key === "Escape") setPartnerOpen(false); }}
+          >
             <button
               type="button"
               className={styles.partnerButton}
