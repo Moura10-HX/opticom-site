@@ -12,12 +12,12 @@ const copy={
   visionLabel:"NOSSA VISÃO",vision:"Ser reconhecida como referência nacional na fabricação independente de lentes oftálmicas, pela inovação, pela qualidade e pela contribuição para o crescimento das ópticas brasileiras.",
   valuesLabel:"NOSSOS VALORES",valuesTitle:"Princípios que orientam cada decisão.",
   values:[
-   {title:"Qualidade e precisão",text:"Buscar excelência em cada lente, com rigor técnico, atenção aos detalhes e compromisso com a qualidade."},
-   {title:"Inovação contínua",text:"Investir em conhecimento, tecnologia e melhoria dos processos para ampliar as possibilidades do mercado óptico."},
-   {title:"Compromisso com os parceiros",text:"Construir relações de confiança e oferecer soluções que fortaleçam a competitividade das ópticas independentes."},
-   {title:"Ética e transparência",text:"Conduzir nossas relações com integridade, respeito e clareza, honrando os compromissos assumidos."},
-   {title:"Responsabilidade em cada etapa",text:"Agir com disciplina e cuidado em cada processo, assumindo a responsabilidade pelo resultado do nosso trabalho."},
-   {title:"Valorização das pessoas",text:"Respeitar as pessoas, incentivar o aprendizado e reconhecer a importância de cada profissional na construção do futuro."},
+   {title:"Excelência em produtos e serviços",text:"Entregar excelência nos produtos e serviços oferecidos ao mercado óptico."},
+   {title:"Inovação e conhecimento",text:"Investir continuamente em conhecimento, tecnologia e aprimoramento dos processos empregados em nossos produtos e serviços."},
+   {title:"Confiança e parceria",text:"Construir relações de confiança, valorizando a parceria e o diálogo contínuo."},
+   {title:"Ética, respeito e integridade",text:"Conduzir nossas relações com transparência, respeito e integridade, prezando sempre pela ética e pela responsabilidade."},
+   {title:"Responsabilidade ambiental",text:"Atuar com responsabilidade em relação ao meio ambiente e aos recursos naturais."},
+   {title:"Valorização das pessoas",text:"Valorizar cada pessoa que faz parte do nosso meio, incentivando o conhecimento e a capacitação de cada profissional na construção do futuro."},
   ],
   closing:"Crescer junto é enxergar mais longe.",history:"Conheça nossa história",partner:"Seja um parceiro Opticom",
  },
@@ -29,12 +29,12 @@ const copy={
   visionLabel:"NUESTRA VISIÓN",vision:"Ser reconocida como referente nacional en la fabricación independiente de lentes oftálmicas, por la innovación, la calidad y la contribución al crecimiento de las ópticas brasileñas.",
   valuesLabel:"NUESTROS VALORES",valuesTitle:"Principios que orientan cada decisión.",
   values:[
-   {title:"Calidad y precisión",text:"Buscar la excelencia en cada lente, con rigor técnico, atención a los detalles y compromiso con la calidad."},
-   {title:"Innovación continua",text:"Invertir en conocimiento, tecnología y mejora de los procesos para ampliar las posibilidades del mercado óptico."},
-   {title:"Compromiso con los socios",text:"Construir relaciones de confianza y ofrecer soluciones que fortalezcan la competitividad de las ópticas independientes."},
-   {title:"Ética y transparencia",text:"Conducir nuestras relaciones con integridad, respeto y claridad, honrando los compromisos asumidos."},
-   {title:"Responsabilidad en cada etapa",text:"Actuar con disciplina y cuidado en cada proceso, asumiendo la responsabilidad por el resultado de nuestro trabajo."},
-   {title:"Valoración de las personas",text:"Respetar a las personas, fomentar el aprendizaje y reconocer la importancia de cada profesional en la construcción del futuro."},
+   {title:"Excelencia en productos y servicios",text:"Brindar excelencia en los productos y servicios ofrecidos al mercado óptico."},
+   {title:"Innovación y conocimiento",text:"Invertir continuamente en conocimiento, tecnología y mejora de los procesos empleados en nuestros productos y servicios."},
+   {title:"Confianza y colaboración",text:"Construir relaciones de confianza, valorando las alianzas y el diálogo continuo."},
+   {title:"Ética, respeto e integridad",text:"Conducir nuestras relaciones con transparencia, respeto e integridad, velando siempre por la ética y la responsabilidad."},
+   {title:"Responsabilidad ambiental",text:"Actuar con responsabilidad respecto al medio ambiente y los recursos naturales."},
+   {title:"Valoración de las personas",text:"Valorar a cada persona que forma parte de nuestro entorno, fomentando el conocimiento y la capacitación de cada profesional en la construcción del futuro."},
   ],
   closing:"Crecer juntos es mirar más lejos.",history:"Conozca nuestra historia",partner:"Sea un socio Opticom",
  },
@@ -43,7 +43,7 @@ const copy={
 function Arrow(){return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>;}
 function ValueIcon({index}:{index:number}){
  return <svg viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-  {index===0?<><circle cx="22" cy="22" r="14"/><circle cx="22" cy="22" r="6"/><path d="M22 3v9m0 20v9M3 22h9m20 0h9"/></>:index===1?<><path d="M22 4 25 15 36 18 25 21 22 32 19 21 8 18 19 15 22 4ZM34 29l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/><path d="M9 32v7m-3-3h6"/></>:index===2?<><path d="m4 19 9-9 8 4m19 5-10-9-10 4-6 6c-2 2 1 6 4 4l5-4 11 10-5 5-15-9m-9-7 10 10"/><path d="m24 30 5 4"/></>:index===3?<><path d="M22 4 36 10v10c0 8-5.5 14-14 18-8.5-4-14-10-14-18V10l14-6Z"/><path d="m15 21 5 5 10-11"/></>:index===4?<><rect x="9" y="8" width="26" height="30" rx="4"/><path d="M16 8V5h12v3m-12 12 3 3 6-6m-9 13h12"/></>:<><circle cx="22" cy="12" r="6"/><circle cx="9" cy="19" r="4"/><circle cx="35" cy="19" r="4"/><path d="M12 36v-5a10 10 0 0 1 20 0v5M2 32a7 7 0 0 1 12-4m28 4a7 7 0 0 0-12-4"/></>}
+  {index===0?<><circle cx="22" cy="22" r="14"/><circle cx="22" cy="22" r="6"/><path d="M22 3v9m0 20v9M3 22h9m20 0h9"/></>:index===1?<><path d="M22 4 25 15 36 18 25 21 22 32 19 21 8 18 19 15 22 4ZM34 29l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/><path d="M9 32v7m-3-3h6"/></>:index===2?<><path d="m4 19 9-9 8 4m19 5-10-9-10 4-6 6c-2 2 1 6 4 4l5-4 11 10-5 5-15-9m-9-7 10 10"/><path d="m24 30 5 4"/></>:index===3?<><path d="M22 4 36 10v10c0 8-5.5 14-14 18-8.5-4-14-10-14-18V10l14-6Z"/><path d="m15 21 5 5 10-11"/></>:index===4?<><path d="M36 7c-1 17-8 28-21 27-7-.5-10-6-9-12 1-10 11-14 30-15Z"/><path d="M7 38c5-10 12-17 23-25M15 26l-1-8m7 2 8 1"/></>:<><circle cx="22" cy="12" r="6"/><circle cx="9" cy="19" r="4"/><circle cx="35" cy="19" r="4"/><path d="M12 36v-5a10 10 0 0 1 20 0v5M2 32a7 7 0 0 1 12-4m28 4a7 7 0 0 0-12-4"/></>}
  </svg>;
 }
 
