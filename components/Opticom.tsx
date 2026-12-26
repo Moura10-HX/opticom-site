@@ -701,8 +701,8 @@ function HeroSection() {
     <section className={styles.hero}>
       <div className={styles.heroInner}>
         <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>{t(locale,"TECNOLOGIA PARA")}<br />{t(locale,"ENXERGAR O ")}<span>FUTURO.</span>
-          </h1>
+          <h2 className={styles.heroTitle}>{t(locale,"TECNOLOGIA PARA")}<br />{t(locale,"ENXERGAR O ")}<span>FUTURO.</span>
+          </h2>
 
           <p className={styles.heroDescription}>{t(locale,"Precisão, inovação e qualidade em cada lente")}<br className={styles.desktopBreak} />{t(locale,"produzida para impulsionar o sucesso da sua ótica.")}</p>
 
@@ -730,7 +730,6 @@ function HeroSection() {
             src="/hero/hero-hayamax.webp"
             alt={t(locale,"Lente oftálmica de alta tecnologia em ambiente de laboratório")}
             fill
-            priority
             sizes="(max-width: 900px) 100vw, 58vw"
             className={styles.heroImage}
           />
@@ -1453,9 +1452,9 @@ export default function Opticom() {
     <div className={styles.site}>
       <Header />
       <main>
-        <HeroSection />
-        <TrustBar />
         <DualFaceLaunch />
+        <TrustBar />
+        <HeroSection />
         <ProductsSection />
         <TechnologySection />
         <ProcessSection />
