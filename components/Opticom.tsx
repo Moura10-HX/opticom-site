@@ -493,7 +493,7 @@ const products: Product[] = [
    HEADER
    ========================================================= */
 
-export function Header({ productsPage = false }: { productsPage?: boolean }) {
+export function Header({ productsPage = false, launchHeader = false }: { productsPage?: boolean; launchHeader?: boolean }) {
   const locale = useLocale();
   const homeSection = (hash: string) => productsPage ? "/" + hash : hash;
 
@@ -506,7 +506,7 @@ export function Header({ productsPage = false }: { productsPage?: boolean }) {
   }
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header}${launchHeader ? " " + styles.launchHeader : ""}`}>
       <div className={styles.headerInner}>
         <Link
           href="/"
@@ -1450,7 +1450,7 @@ export default function Opticom() {
 
   return (
     <div className={styles.site}>
-      <Header />
+      <Header launchHeader />
       <main>
         <DualFaceLaunch />
         <TrustBar />
