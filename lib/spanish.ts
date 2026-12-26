@@ -101,6 +101,7 @@ export const spanish: Record<string,string> = {
   "QUEM SOMOS": "QUIÉNES SOMOS",
   "Nossa História": "Nuestra historia",
   "Missão e Valores": "Misión y valores",
+  "Missão, Visão e Valores": "Misión, Visión y Valores",
   "Trabalhe Conosco": "Trabaje con nosotros",
   "Ver localização no Google Maps": "Ver ubicación en Google Maps",
   "Atendemos todo o Brasil": "Atendemos todo Brasil",

@@ -772,6 +772,7 @@ function ProductsFooter() {
 
           <Link href="/quem-somos">{t(locale,"Quem Somos")}</Link>
           <Link href="/nossa-historia">{t(locale,"Nossa História")}</Link>
+          <Link href="/missao-visao-valores">{t(locale,"Missão, Visão e Valores")}</Link>
           <Link href="/trabalhe-conosco">{t(locale,"Trabalhe Conosco")}</Link>
 
           <Link href="/#tecnologia">{t(locale,"Tecnologia")}</Link>
