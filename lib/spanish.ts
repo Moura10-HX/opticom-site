@@ -98,6 +98,7 @@ export const spanish: Record<string,string> = {
   "Ver Todos": "Ver todos",
   "Antirreflexo": "Antirreflejante",
   "Quem Somos": "Quiénes somos",
+  "QUEM SOMOS": "QUIÉNES SOMOS",
   "Nossa História": "Nuestra historia",
   "Missão e Valores": "Misión y valores",
   "Trabalhe Conosco": "Trabaje con nosotros",

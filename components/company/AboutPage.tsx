@@ -7,7 +7,7 @@ import styles from "./AboutPage.module.css";
 
 const copy = {
   pt: {
-    home: "Página inicial", page: "Quem Somos", label: "EMPRESA · OPTICOM · QUEM SOMOS",
+    home: "Página inicial", page: "Quem Somos", label: "QUEM SOMOS",
     title: "Tecnologia de ponta", accent: "ao alcance de todos.",
     intro: "Somos uma fabricante brasileira independente de lentes oftálmicas, com sede em Londrina, Paraná. Unimos tecnologia de ponta, conhecimento óptico e excelência em serviços para oferecer às ópticas de todo o Brasil soluções de alta qualidade e competitividade.",
     imageLabel: "Tecnologia aplicada à fabricação de lentes. Imagem ilustrativa.",
@@ -24,7 +24,7 @@ const copy = {
     history: "Conheça nossa história", partner: "Seja um parceiro Opticom",
   },
   es: {
-    home: "Inicio", page: "Quiénes somos", label: "EMPRESA · OPTICOM · QUIÉNES SOMOS",
+    home: "Inicio", page: "Quiénes somos", label: "QUIÉNES SOMOS",
     title: "Tecnología de vanguardia", accent: "al alcance de todos.",
     intro: "Somos un fabricante brasileño independiente de lentes oftálmicas, con sede en Londrina, Paraná. Combinamos tecnología avanzada, conocimiento óptico y excelencia en el servicio para ofrecer a las ópticas de todo Brasil soluciones de alta calidad y competitividad.",
     imageLabel: "Tecnología aplicada a la fabricación de lentes. Imagen ilustrativa.",

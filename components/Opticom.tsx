@@ -537,10 +537,7 @@ export function Header({ productsPage = false, treatmentsPage = false, companyPa
 
           <Link href={homeSection("#tecnologia")} className={styles.navLink}>{t(locale,"TECNOLOGIA")}</Link>
 
-          <Link href={homeSection("#empresa")} className={styles.navLink}>
-            <span>EMPRESA</span>
-            <ChevronDownIcon className={styles.navChevron} />
-          </Link>
+          <Link href="/quem-somos" className={styles.navLink}>{t(locale,"QUEM SOMOS")}</Link>
 
           <Link href={homeSection("#blog")} className={styles.navLink}>
             BLOG
@@ -667,9 +664,7 @@ export function Header({ productsPage = false, treatmentsPage = false, companyPa
 
           <Link href={homeSection("#tecnologia")} onClick={closeMenus}>{t(locale,"TECNOLOGIA")}</Link>
 
-          <Link href={homeSection("#empresa")} onClick={closeMenus}>
-            EMPRESA
-          </Link>
+          <Link href="/quem-somos" onClick={closeMenus}>{t(locale,"QUEM SOMOS")}</Link>
 
           <Link href={homeSection("#blog")} onClick={closeMenus}>
             BLOG
@@ -1144,7 +1139,7 @@ export function ContactSection({siteKey}: {siteKey:string|null}) {
               {locale === "es" ? "Volver al inicio" : "Voltar à página inicial"}
             </Link>
           </div>
-          <span className={styles.contactEyebrow}>{t(locale,"FALE COM A OPTICOM")}</span>
+          <span className={styles.contactEyebrow}>{t(locale,"CONTATO")}</span>
 
           <h2>{t(locale,"Vamos construir novas")}{" "}<br />
             <strong>{t(locale,"possibilidades juntos.")}</strong>

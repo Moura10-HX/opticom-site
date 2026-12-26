@@ -6,7 +6,7 @@ import styles from "./HistoryPage.module.css";
 
 const content = {
   pt: {
-    home: "Página inicial", page: "Nossa História", company: "EMPRESA · OPTICOM",
+    home: "Página inicial", page: "Nossa História",
     headline: "Um sonho brasileiro.", accent: "Uma nova visão.",
     intro: "A Opticom nasceu de um sonho: ser uma fabricante brasileira capaz de oferecer ao mercado óptico produtos de alta qualidade e serviços de excelência, proporcionando às ópticas independentes uma alternativa competitiva às grandes fabricantes internacionais que, historicamente, dominam o setor.",
     journey: "CONHEÇA NOSSA TRAJETÓRIA", roots: "AS ORIGENS", rootsTitle: "A paixão pela óptica passa de geração em geração.",
@@ -23,7 +23,7 @@ const content = {
     cta: "Conheça nossas soluções",
   },
   es: {
-    home: "Inicio", page: "Nuestra historia", company: "EMPRESA · OPTICOM",
+    home: "Inicio", page: "Nuestra historia",
     headline: "Un sueño brasileño.", accent: "Una nueva visión.",
     intro: "Opticom nació de un sueño: ser un fabricante brasileño capaz de ofrecer al mercado óptico productos de alta calidad y servicios de excelencia, proporcionando a las ópticas independientes una alternativa competitiva a los grandes fabricantes internacionales que históricamente dominan el sector.",
     journey: "CONOZCA NUESTRA TRAYECTORIA", roots: "LOS ORÍGENES", rootsTitle: "La pasión por la óptica pasa de generación en generación.",
@@ -91,7 +91,7 @@ export default function HistoryPage() {
           <nav className={styles.breadcrumb} aria-label={c.home}><Link href="/">{c.home}</Link><span aria-hidden="true">/</span><span aria-current="page">{c.page}</span></nav>
           <div className={styles.heroGrid}>
             <div className={styles.heroText}>
-              <p className={styles.eyebrow}>{c.company} · {c.page.toUpperCase()}</p>
+              <p className={styles.eyebrow}>{c.page.toUpperCase()}</p>
               <h1 id="history-title">{c.headline}<br/><strong>{c.accent}</strong></h1>
               <p className={styles.intro}>{c.intro}</p>
               <a className={styles.journeyLink} href="#origens">{c.journey}<Arrow down/></a>

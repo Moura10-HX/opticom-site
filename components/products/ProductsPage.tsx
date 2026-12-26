@@ -391,7 +391,7 @@ function ProductsHero() {
         </div>
 
         <div className={styles.heroContent}>
-          <span className={styles.heroEyebrow}>{t(locale,"SOLUÇÕES OPTICOM")}</span>
+          <span className={styles.heroEyebrow}>{t(locale,"PRODUTOS")}</span>
 
           <h1>{t(locale,"NOSSAS SOLUÇÕES")}<br />
             <strong>ÓPTICAS</strong>
