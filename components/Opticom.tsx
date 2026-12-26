@@ -5,7 +5,7 @@ import { useLocale, t, localizeHref, LocalizedLink } from "@/lib/i18n";
 
 import Image from "next/image";
 const Link = LocalizedLink;
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import ContactSecurity from "@/components/contact/ContactSecurity";
 import styles from "./Opticom.module.css";
 
@@ -1447,6 +1447,46 @@ function VisionTechDaySection() {
 
 export default function Opticom() {
   const locale = useLocale();
+
+  // The fragment is a navigation target, not a permanent indication of the
+  // current section. Keep deep links intact until the target has been reached,
+  // then remove the stale fragment when scrolling fully outside that target.
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    let observer: IntersectionObserver | undefined;
+
+    function observeCurrentAnchor() {
+      observer?.disconnect();
+      observer = undefined;
+      const hash = window.location.hash;
+      if (!hash) return;
+      let id: string;
+      try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+      const target = document.getElementById(id);
+      if (!target || !target.closest("main, footer")) return;
+
+      let reached = false;
+      const currentObserver = new IntersectionObserver(([entry]) => {
+        if (!entry || window.location.hash !== hash) return;
+        if (entry.isIntersecting) {
+          reached = true;
+        } else if (reached) {
+          // Preserve the current history entry, locale, query and Next.js state.
+          window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+          currentObserver.disconnect();
+        }
+      });
+      observer = currentObserver;
+      observer.observe(target);
+    }
+
+    observeCurrentAnchor();
+    window.addEventListener("hashchange", observeCurrentAnchor);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("hashchange", observeCurrentAnchor);
+    };
+  }, [locale]);
 
   return (
     <div className={styles.site}>
