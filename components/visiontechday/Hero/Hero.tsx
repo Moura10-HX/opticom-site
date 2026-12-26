@@ -105,62 +105,64 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className={styles.visual}>
-          <div
-            className={styles.visualGlow}
-            aria-hidden="true"
-          />
-
-          <div
-            className={styles.visualLines}
-            aria-hidden="true"
-          />
-
-          <div className={styles.imageFrame}>
-            <Image
-              src="/visiontechday/retrospectiva-2026/auditorio.webp"
-              alt="Registro real do público assistindo às apresentações do Vision Tech Day 2026"
-              fill
-              priority
-              sizes="(max-width: 1100px) 92vw, 52vw"
-              className={styles.heroImage}
-            />
-
+        <div className={styles.visualStack}>
+          <div className={styles.visual}>
             <div
-              className={styles.imageOverlay}
+              className={styles.visualGlow}
               aria-hidden="true"
             />
 
-            <div className={styles.eventCard}>
-              <span className={styles.eventCardLabel}>
-                Registro da edição 2026
-              </span>
+            <div
+              className={styles.visualLines}
+              aria-hidden="true"
+            />
 
-              <strong>
-                O futuro da óptica começa aqui.
-              </strong>
-            </div>
-          </div>
-        </div>
+            <div className={styles.imageFrame}>
+              <Image
+                src="/visiontechday/retrospectiva-2026/auditorio.webp"
+                alt="Registro real do público assistindo às apresentações do Vision Tech Day 2026"
+                fill
+                priority
+                sizes="(max-width: 1100px) 92vw, 52vw"
+                className={styles.heroImage}
+              />
 
-        <div className={styles.organizersWrapper}>
-          <div className={styles.organizers}>
-            <div className={styles.organizer}>
-              <span className={styles.organizerLabel}>
-                Realização
-              </span>
+              <div
+                className={styles.imageOverlay}
+                aria-hidden="true"
+              />
 
-              <div className={styles.logoWrapper}>
-                <Image
-                  src="/visiontechday/logos/opticom-lab.svg"
-                  alt="Opticom Lab Óptico"
-                  width={270}
-                  height={85}
-                  className={styles.opticomLogo}
-                />
+              <div className={styles.eventCard}>
+                <span className={styles.eventCardLabel}>
+                  Registro da edição 2026
+                </span>
+
+                <strong>
+                  O futuro da óptica começa aqui.
+                </strong>
               </div>
             </div>
+          </div>
 
+          <div className={styles.organizersWrapper}>
+            <div className={styles.organizers}>
+              <div className={styles.organizer}>
+                <span className={styles.organizerLabel}>
+                  Realização
+                </span>
+
+                <div className={styles.logoWrapper}>
+                  <Image
+                    src="/visiontechday/logos/opticom-lab.svg"
+                    alt="Opticom Lab Óptico"
+                    width={270}
+                    height={85}
+                    className={styles.opticomLogo}
+                  />
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
       </div>

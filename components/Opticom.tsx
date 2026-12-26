@@ -855,7 +855,7 @@ function ProductsSection() {
             </h2>
           </div>
 
-          <Link href="#" className={styles.viewAllLink}>
+          <Link href="/produtos" className={styles.viewAllLink}>
             <span>VER TODOS OS PRODUTOS</span>
             <ArrowRightIcon />
           </Link>
