@@ -592,7 +592,6 @@ export function Header({ productsPage = false }: { productsPage?: boolean }) {
 
                     <a href="http://24.152.17.68:8080/saoweb/index.html" rel="noopener noreferrer" target="_blank">{t(locale,"ACESSAR WEBPEDIDOS")}<ArrowRightIcon />
                     </a>
-                    <small className={styles.portalWarning}>{locale === "es" ? "Portal externo sin conexión HTTPS." : "Portal externo sem conexão HTTPS."}</small>
                   </div>
                 </div>
 
