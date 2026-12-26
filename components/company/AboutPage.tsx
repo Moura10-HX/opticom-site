@@ -8,15 +8,15 @@ import styles from "./AboutPage.module.css";
 const copy = {
   pt: {
     home: "Página inicial", page: "Quem Somos", label: "EMPRESA · OPTICOM · QUEM SOMOS",
-    title: "Tecnologia brasileira.", accent: "Visão independente.",
+    title: "Tecnologia de ponta", accent: "ao alcance de todos.",
     intro: "Somos uma fabricante brasileira independente de lentes oftálmicas, com sede em Londrina, Paraná. Unimos tecnologia de ponta, conhecimento óptico e excelência em serviços para oferecer às ópticas de todo o Brasil soluções de alta qualidade e competitividade.",
     imageLabel: "Tecnologia aplicada à fabricação de lentes. Imagem ilustrativa.",
     stats: ["Fabricação própria HayaMax Freeform", "Precisão e personalização", "Atuação em todo o Brasil"],
     sectionLabel: "NOSSO DIFERENCIAL", sectionTitle: "Tecnologia em cada etapa. Qualidade em cada lente.",
-    sectionIntro: "Investimos continuamente em equipamentos de alta precisão, processos digitais e profissionais qualificados. Do cálculo óptico ao acabamento e à montagem, cada etapa é conduzida com atenção aos detalhes e às necessidades visuais de quem utilizará as lentes.",
+    sectionIntro: "Investimos continuamente em equipamentos de alta precisão, processos digitais e profissionais qualificados. Do cálculo óptico ao acabamento e à montagem, cada etapa é conduzida segundo padrões rigorosos de inspeção para garantir a qualidade de cada lente.",
     pillars: [
       { title: "Engenharia óptica", text: "A fabricação independente das lentes HayaMax Freeform integra cálculo digital e tecnologia de precisão para atender diferentes necessidades visuais." },
-      { title: "Personalização e qualidade", text: "Processos de produção e montagem que valorizam as características de cada lente, com atenção ao acabamento e ao desempenho óptico." },
+      { title: "Personalização e qualidade", text: "Processos de produção e montagem que otimizam e personalizam cada lente conforme a necessidade visual, atendendo aos padrões mais exigentes de qualidade." },
       { title: "Parceria com as ópticas", text: "Soluções, atendimento especializado e ferramentas comerciais para que nossos parceiros agreguem valor às suas vendas e ofereçam uma experiência diferenciada a seus clientes." },
     ],
     purposeLabel: "A NOSSA ESSÊNCIA", purposeTitle: "Mais do que um fornecedor, um parceiro para evoluir.",
@@ -25,15 +25,15 @@ const copy = {
   },
   es: {
     home: "Inicio", page: "Quiénes somos", label: "EMPRESA · OPTICOM · QUIÉNES SOMOS",
-    title: "Tecnología brasileña.", accent: "Visión independiente.",
+    title: "Tecnología de vanguardia", accent: "al alcance de todos.",
     intro: "Somos un fabricante brasileño independiente de lentes oftálmicas, con sede en Londrina, Paraná. Combinamos tecnología avanzada, conocimiento óptico y excelencia en el servicio para ofrecer a las ópticas de todo Brasil soluciones de alta calidad y competitividad.",
     imageLabel: "Tecnología aplicada a la fabricación de lentes. Imagen ilustrativa.",
     stats: ["Fabricación propia HayaMax Freeform", "Precisión y personalización", "Presencia en todo Brasil"],
     sectionLabel: "NUESTRO DIFERENCIAL", sectionTitle: "Tecnología en cada etapa. Calidad en cada lente.",
-    sectionIntro: "Invertimos continuamente en equipos de alta precisión, procesos digitales y profesionales cualificados. Desde el cálculo óptico hasta el acabado y el montaje, cada etapa se lleva a cabo con atención a los detalles y a las necesidades visuales de quienes utilizarán las lentes.",
+    sectionIntro: "Invertimos continuamente en equipos de alta precisión, procesos digitales y profesionales cualificados. Desde el cálculo óptico hasta el acabado y el montaje, cada etapa se realiza siguiendo rigurosos estándares de inspección para garantizar la calidad de cada lente.",
     pillars: [
       { title: "Ingeniería óptica", text: "La fabricación independiente de lentes HayaMax Freeform integra el cálculo digital y la tecnología de precisión para atender distintas necesidades visuales." },
-      { title: "Personalización y calidad", text: "Procesos de producción y montaje que valoran las características de cada lente, con atención al acabado y al rendimiento óptico." },
+      { title: "Personalización y calidad", text: "Procesos de producción y montaje que optimizan y personalizan cada lente según la necesidad visual, cumpliendo los estándares de calidad más exigentes." },
       { title: "Alianza con las ópticas", text: "Soluciones, atención especializada y herramientas comerciales para que nuestros socios aporten valor a sus ventas y ofrezcan una experiencia diferenciada a sus clientes." },
     ],
     purposeLabel: "NUESTRA ESENCIA", purposeTitle: "Más que un proveedor, un aliado para evolucionar.",
