@@ -1137,9 +1137,15 @@ export function ContactSection({siteKey}: {siteKey:string|null}) {
     >
       <div className={styles.contactContainer}>
         <div className={styles.contactIntro}>
+          <div className={styles.contactHomeRow}>
+            <Link href="/" className={styles.contactHomeLink}>
+              <ArrowRightIcon />
+              {locale === "es" ? "Volver al inicio" : "Voltar à página inicial"}
+            </Link>
+          </div>
           <span className={styles.contactEyebrow}>{t(locale,"FALE COM A OPTICOM")}</span>
 
-          <h2>{t(locale,"Vamos construir novas")}<br />
+          <h2>{t(locale,"Vamos construir novas")}{" "}<br />
             <strong>{t(locale,"possibilidades juntos.")}</strong>
           </h2>
 
