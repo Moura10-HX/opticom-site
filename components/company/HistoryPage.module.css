@@ -1,0 +1,84 @@
+.page { --ink: #101e36; --blue: #1655af; --navy: #071020; --pale: #a9dfff; background: #f5f8fc; color: var(--ink); }
+.wrap { width: min(1220px, calc(100% - 112px)); margin-inline: auto; min-width: 0; }
+.hero { background: radial-gradient(ellipse at 82% 49%, #18375b 0, #0e2039 38%, #071020 76%); color: #f4f9ff; padding: 25px 0 68px; overflow: hidden; }
+.breadcrumb { display: flex; gap: 12px; align-items: center; color: #c2d2e5; font-size: 13px; margin-bottom: 25px; }
+.breadcrumb a:hover { color: white; text-decoration: underline; }
+.breadcrumb span[aria-current] { color: #f6faff; font-weight: 600; }
+.heroGrid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.94fr); align-items: center; gap: 40px; }
+.heroText { position: relative; z-index: 1; padding: 21px 0; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-family: "DualFace Space", Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 1.5; letter-spacing: .14em; color: var(--blue); text-transform: uppercase; }
+.eyebrow:before { content: ""; flex: 0 0 8px; height: 8px; border-radius: 100%; background: currentColor; }
+.hero .eyebrow, .future .eyebrow { color: #9edcff; }
+.hero .eyebrow:before, .future .eyebrow:before { box-shadow: 0 0 12px #83ccff70; }
+.hero h1 { font-family: "DualFace Space", Arial, sans-serif; font-size: clamp(40px,4.15vw,69px); font-weight: 400; letter-spacing: -.065em; line-height: 1.05; margin-top: 22px; text-wrap: balance; }
+.hero h1 strong { color: var(--pale); font-weight: 700; }
+.intro { margin-top: 26px; max-width: 610px; color: #d0ddeb; font-size: 17px; line-height: 1.75; }
+.journeyLink { display: inline-flex; gap: 19px; align-items: center; margin-top: 32px; color: #e7f5ff; font-size: 12px; letter-spacing: .075em; font-weight: 700; border-bottom: 1px solid #6d9dc8; padding-bottom: 10px; }
+.journeyLink:hover { color: #9edcff; }
+.down { transform: rotate(90deg); }
+.optical { width: 100%; height: auto; max-height: 500px; }
+.roots { background: radial-gradient(ellipse at 88% 12%, #e2edf8 0, transparent 42%), linear-gradient(180deg,#f5f8fc,#fff); padding: 80px 0 92px; scroll-margin-top: 35px; }
+.rootsGrid { display: grid; grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr); gap: clamp(42px,6vw,95px); align-items: start; }
+.roots h2, .future h2 { font-family: "DualFace Space",Arial,sans-serif; font-weight: 700; font-size: clamp(32px,3.35vw,49px); line-height: 1.09; letter-spacing: -.045em; margin-top: 16px; text-wrap: balance; }
+.rule { margin-top: 28px; width: 124px; height: 3px; border-radius: 10px; background: linear-gradient(90deg,#155bbb,#8acbff,transparent); }
+.bodyCopy { color: #394c65; font-size: 17px; line-height: 1.8; }
+.timelineHeading { margin-top: 88px; scroll-margin-top: 35px; }
+.timelineHeading h2 { max-width: 900px; }
+.timeline { margin-top: 38px; display: grid; grid-template-columns: .85fr .95fr 1.25fr; gap: 0; }
+.timeline li { display: flex; flex-direction: column; min-width: 0; }
+.date { display: flex; flex-direction: column; gap: 5px; color: #164c92; }
+.date span { font-size: 11px; letter-spacing: .14em; font-weight: 700; }
+.date strong { font-family: "DualFace Space",Arial,sans-serif; font-size: clamp(50px,5vw,78px); font-weight: 400; letter-spacing: -.07em; line-height: 1; }
+.track { position: relative; margin-block: 21px 22px; height: 1px; background: linear-gradient(90deg,#7ca8d7,#b8d1e9); }
+.track span { position: absolute; width: 13px; height: 13px; border: 3px solid #fff; box-shadow: 0 0 0 1px #548dcb; background: #2c77cc; border-radius: 50%; top: -6px; left: 1px; }
+.featured .date strong { color: #1056ad; font-weight: 700; }
+.featured .track { background: linear-gradient(90deg,#2a74c9,transparent); }
+.featured .track span { background:#1172d2; box-shadow: 0 0 0 1px #287dcb,0 0 15px #7cbbf1; }
+.milestoneCopy { padding-right: clamp(20px,3.3vw,49px); }
+.timeline li:last-child .milestoneCopy { padding-right: 0; }
+.milestoneCopy h3 { font-family: "DualFace Space",Arial,sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -.025em; color: #102f61; margin-bottom: 12px; }
+.milestoneCopy p { font-size: 15px; line-height: 1.72; color: #41536b; }
+.future { position: relative; padding: 72px 0 84px; color: #f4f8ff; background: radial-gradient(ellipse at 8% 95%,#204b88,transparent 70%),linear-gradient(115deg,#102d54,#071020 84%); }
+.futureGrid { display: grid; grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr); gap: clamp(36px,6vw,88px); align-items: start; margin-top: 16px; }
+.future h2 { color: #c5eaff; margin-top: 0; }
+.future p:not(.eyebrow) { color: #d8e7f5; line-height: 1.75; font-size: 17px; }
+.cta { margin-top: 24px; min-height: 48px; display: inline-flex; gap: 14px; align-items: center; padding: 10px 18px; border-radius: 6px; font-weight: 700; font-size: 15px; color: #0c2b53; background: #f5faff; }
+.cta:hover { background: #c0e5ff; }
+@media(max-width: 960px) {
+ .wrap { width: calc(100% - 64px); }
+ .heroGrid { gap: 14px; }
+ .hero h1 { font-size: clamp(36px,5vw,47px); }
+ .rootsGrid { gap: 36px; }
+}
+@media(max-width: 700px) {
+ .wrap { width: calc(100% - 36px); }
+ .hero { padding: 17px 0 40px; }
+ .breadcrumb { margin-bottom: 13px; font-size: 12px; }
+ .heroGrid, .rootsGrid, .futureGrid { grid-template-columns: minmax(0,1fr); gap: 22px; }
+ .heroText { padding: 12px 0 0; }
+ .hero h1 { font-size: clamp(36px,8.4vw,49px); margin-top: 20px; text-wrap: initial; }
+ .intro, .bodyCopy, .future p:not(.eyebrow) { font-size: 16px; line-height: 1.7; }
+ .intro { margin-top: 19px; }
+ .journeyLink { margin-top: 23px; }
+ .optical { max-width: 360px; max-height: 290px; justify-self: center; margin-top: -10px; }
+ .eyebrow { font-size: 10px; letter-spacing: .105em; }
+ .roots { padding: 48px 0 52px; }
+ .roots h2, .future h2 { font-size: clamp(30px,7vw,39px); }
+ .rule { margin-top: 19px; }
+ .timelineHeading { margin-top: 52px; }
+ .timeline { display: flex; flex-direction: column; gap: 0; margin-top: 28px; }
+ .timeline li { position: relative; padding: 0 0 30px 25px; border-left: 1px solid #c2d7eb; margin-left: 6px; }
+ .timeline li:last-child { padding-bottom: 0; border-color: transparent; }
+ .date { gap: 3px; }
+ .date strong { font-size: 52px; }
+ .track { position: absolute; top: 8px; left: -1px; margin: 0; height: 0; background: none !important; }
+ .track span { top: 0; left: -6px; }
+ .milestoneCopy { padding: 12px 0 0; }
+ .milestoneCopy h3 { font-size: 21px; }
+ .future { padding: 49px 0 70px; }
+}
+@media(max-width: 350px) {
+ .wrap { width: calc(100% - 30px); }
+ .hero h1 { font-size: 33px; }
+ .roots h2, .future h2 { font-size: 29px; }
+}
