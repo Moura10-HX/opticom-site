@@ -16,12 +16,13 @@
   isolation: isolate;
   color: #f3f8ff;
   background:
+    linear-gradient(180deg, #071020 0%, rgba(7,16,32,0) 27%),
     radial-gradient(ellipse at 74% 44%, #0b1730 0%, #070f23 44%, #050b1b 80%);
   font-family: "DualFace Space", Arial, sans-serif;
 }
 .inner {
   width: min(100%, 1600px);
-  min-height: clamp(580px, calc(100svh - 90px), 810px);
+  min-height: clamp(580px, calc(100svh - 108px), 810px);
   position: relative;
   margin: 0 auto;
   display: grid;
