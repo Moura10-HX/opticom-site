@@ -1367,7 +1367,7 @@ export function Footer() {
           <Link href="/quem-somos">{t(locale,"Quem Somos")}</Link>
           <Link href="/nossa-historia">{t(locale,"Nossa História")}</Link>
           <Link href="#">{t(locale,"Missão e Valores")}</Link>
-          <Link href="#">{t(locale,"Trabalhe Conosco")}</Link>
+          <Link href="/trabalhe-conosco">{t(locale,"Trabalhe Conosco")}</Link>
           <a href={localizeHref(locale,"/visiontechday")}>Vision Tech Day 2027</a>
         </div>
 
