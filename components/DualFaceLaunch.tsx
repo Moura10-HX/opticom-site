@@ -8,7 +8,7 @@ import styles from "./DualFaceLaunch.module.css";
 
 const copy = {
   pt: {
-    eyebrow: "HAYAMAX · LANÇAMENTO JANEIRO 2027",
+    eyebrow: "HAYAMAX DUALFACE · LANÇAMENTO JANEIRO 2027",
     logoAlt: "DualFace — Tecnologia inovadora",
     title: "Uma tecnologia inovadora",
     accent: "para superar qualquer desafio.",
@@ -21,7 +21,7 @@ const copy = {
     replay: "Reproduzir novamente",
   },
   es: {
-    eyebrow: "HAYAMAX · LANZAMIENTO ENERO 2027",
+    eyebrow: "HAYAMAX DUALFACE · LANZAMIENTO ENERO 2027",
     logoAlt: "DualFace — Tecnología innovadora",
     title: "Una tecnología innovadora",
     accent: "para superar cualquier desafío.",
