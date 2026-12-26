@@ -19,7 +19,7 @@ export function mapBrasilApi(payload:unknown,expectedCnpj:string):Company {
 export async function lookupBrasilApi(cnpj:string):Promise<Company|null> {
   const response=await fetch("https://brasilapi.com.br/api/cnpj/v1/"+encodeURIComponent(cnpj), {
     headers:{Accept:"application/json","User-Agent":"Opticom-Cadastro/1.0 (+https://www.opticom.com.br/cadastro)"},
-    cache:"no-store",signal:AbortSignal.timeout(8000)
+    cache:"no-store",redirect:"error",signal:AbortSignal.timeout(8000)
   });
   if (response.status===404) return null;
   if (!response.ok) throw new Error("BrasilAPI indisponível");

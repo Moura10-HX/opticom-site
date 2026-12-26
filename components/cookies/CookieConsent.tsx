@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale, tr, localizeHref } from "@/lib/i18n";
+
 import { useEffect, useState, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { clearOptionalCookies, isPrivatePath, readPreference, savePreference, STORAGE_KEY } from "./preferences";
@@ -8,6 +10,8 @@ import styles from "./CookieConsent.module.css";
 
 export default function CookieConsent() {
   const pathname = usePathname();
+  const locale = useLocale();
+  const t = (pt: string, es: string) => tr(locale, pt, es);
   const [ready, setReady] = useState(false);
   const [allowed, setAllowed] = useState(false);
   const [decided, setDecided] = useState(false);
@@ -84,31 +88,31 @@ export default function CookieConsent() {
   return (
     <>
       <OptionalTracking allowed={ready && allowed} pathname={pathname}/>
-      <div className={styles.footer} aria-label="Privacidade e cookies">
-        <a href="/politica-de-cookies">Política de cookies</a>
+      <div className={styles.footer} aria-label={t("Privacidade e cookies", "Privacidad y cookies")}>
+        <a href={localizeHref(locale, "/politica-de-cookies")}>{t("Política de cookies", "Política de cookies")}</a>
         <span aria-hidden="true">·</span>
-        <button type="button" ref={button} onClick={openPreferences}>Preferências de cookies</button>
-        {storageNotice && <span role="status">As preferências não puderam ser salvas. Cookies opcionais permanecem desativados.</span>}
+        <button type="button" ref={button} onClick={openPreferences}>{t("Preferências de cookies", "Preferencias de cookies")}</button>
+        {storageNotice && <span role="status">{t("As preferências não puderam ser salvas. Cookies opcionais permanecem desativados.", "No se pudieron guardar las preferencias. Las cookies opcionales permanecen desactivadas.")}</span>}
       </div>
       {visible && <section className={styles.banner} aria-labelledby="cookie-consent-heading"
         onKeyDown={event => { if (event.key === "Escape" && customizing) closePreferences(); }}>
         <div className={styles.copy}>
-          <h2 id="cookie-consent-heading" ref={title} tabIndex={-1}>{customizing ? "Suas preferências" : "Sua privacidade importa"}</h2>
-          <p>Utilizamos cookies essenciais e, com sua autorização, cookies de medição e publicidade. Altere suas preferências a qualquer momento no rodapé.</p>
-          <a href="/politica-de-cookies" className={styles.policy}>Política de cookies</a>
+          <h2 id="cookie-consent-heading" ref={title} tabIndex={-1}>{customizing ? t("Suas preferências", "Sus preferencias") : t("Sua privacidade importa", "Su privacidad importa")}</h2>
+          <p>{t("Utilizamos cookies essenciais e, com sua autorização, cookies de medição e publicidade. Altere suas preferências a qualquer momento no rodapé.", "Utilizamos cookies esenciales y, con su autorización, cookies de medición y publicidad. Cambie sus preferencias en cualquier momento desde el pie de página.")}</p>
+          <a href={localizeHref(locale, "/politica-de-cookies")} className={styles.policy}>{t("Política de cookies", "Política de cookies")}</a>
         </div>
         {customizing && <div className={styles.options}>
-          <div className={styles.option}><div><strong>Essenciais</strong><p>Funcionamento, segurança e registro das preferências.</p></div><span className={styles.always}>Sempre ativos</span></div>
-          <label className={styles.option}><div><strong>Medição e publicidade</strong><p>Meta Pixel e ferramentas configuradas no Google Tag Manager do Vision Tech Day. Ajudam a medir acessos e campanhas, podendo personalizar anúncios.</p></div>
+          <div className={styles.option}><div><strong>{t("Essenciais", "Esenciales")}</strong><p>{t("Funcionamento, segurança e registro das preferências.", "Funcionamiento, seguridad y registro de preferencias.")}</p></div><span className={styles.always}>{t("Sempre ativos", "Siempre activas")}</span></div>
+          <label className={styles.option}><div><strong>{t("Medição e publicidade", "Medición y publicidad")}</strong><p>{t("Meta Pixel e ferramentas configuradas no Google Tag Manager do Vision Tech Day. Ajudam a medir acessos e campanhas, podendo personalizar anúncios.", "Meta Pixel y herramientas configuradas en Google Tag Manager de Vision Tech Day. Ayudan a medir visitas y campañas, y pueden personalizar anuncios.")}</p></div>
             <input type="checkbox" checked={selection} onChange={event => setSelection(event.target.checked)}/>
           </label>
         </div>}
         <div className={styles.actions}>
-          <button className={styles.choice} type="button" onClick={() => choose(false)}>Rejeitar opcionais</button>
-          <button className={styles.choice} type="button" onClick={() => choose(true)}>Aceitar todos</button>
-          {customizing ? <button className={styles.secondary} type="button" onClick={() => choose(selection)}>Salvar preferências</button> :
-            <button className={styles.secondary} type="button" onClick={openPreferences}>Personalizar</button>}
-          {customizing && decided && <button className={styles.close} type="button" onClick={closePreferences}>Fechar</button>}
+          <button className={styles.choice} type="button" onClick={() => choose(false)}>{t("Rejeitar opcionais", "Rechazar opcionales")}</button>
+          <button className={styles.choice} type="button" onClick={() => choose(true)}>{t("Aceitar todos", "Aceptar todas")}</button>
+          {customizing ? <button className={styles.secondary} type="button" onClick={() => choose(selection)}>{t("Salvar preferências", "Guardar preferencias")}</button> :
+            <button className={styles.secondary} type="button" onClick={openPreferences}>{t("Personalizar", "Personalizar")}</button>}
+          {customizing && decided && <button className={styles.close} type="button" onClick={closePreferences}>{t("Fechar", "Cerrar")}</button>}
         </div>
       </section>}
     </>

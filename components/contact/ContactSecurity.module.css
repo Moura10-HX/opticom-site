@@ -1,0 +1,3 @@
+.security{display:grid;gap:6px;color:#33425f;max-width:100%;font-size:12px;line-height:1.45}
+.status{margin:0}
+.retry,.call{width:max-content;max-width:100%;background:none;border:0;padding:4px 0;color:#123d82;text-decoration:underline;font-weight:650;cursor:pointer;text-align:left}

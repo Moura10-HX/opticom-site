@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { isPrivatePath } from "./preferences";
+import { isPrivatePath, stripLocalePrefix } from "./preferences";
 
 declare global {
   interface Window {
@@ -22,8 +22,9 @@ export function optionalTrackingLoaded() {
 export default function OptionalTracking({ allowed, pathname }: { allowed: boolean; pathname: string }) {
   useEffect(() => {
     // Reloading a document on withdrawal discards previously executed third-party scripts.
-    // No tag is loaded in the registration flow, even with optional consent.
-    const eventPage = pathname === "/visiontechday" || pathname.startsWith("/visiontechday/");
+    // No tag is loaded on personal-data forms, even with optional consent.
+    const page = stripLocalePrefix(pathname);
+    const eventPage = page === "/visiontechday" || page.startsWith("/visiontechday/");
     if ((!allowed || isPrivatePath(pathname)) && optionalTrackingLoaded()) {
       location.reload();
       return;

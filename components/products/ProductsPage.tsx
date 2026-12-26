@@ -1,5 +1,9 @@
+"use client";
+import { Header } from "@/components/Opticom";
+import { useLocale, t, localizeHref, LocalizedLink } from "@/lib/i18n";
+
 import Image from "next/image";
-import Link from "next/link";
+const Link = LocalizedLink;
 import styles from "./ProductsPage.module.css";
 import OptiVisionPage from "./OptiVisionPage";
 import { DualFaceFeature } from "./DualFace/DualFace";
@@ -375,92 +379,13 @@ const solutionProducts: SolutionProduct[] = [
    HEADER
    ========================================================= */
 
-function ProductsHeader() {
-  return (
-    <header className={styles.header}>
-      <div className={styles.headerInner}>
-        <Link
-          href="/"
-          className={styles.logoLink}
-          aria-label="Opticom Laboratório Óptico - Página inicial"
-        >
-          <Image
-            src="/images/opticom-lab.svg"
-            alt="Opticom Laboratório Óptico"
-            width={220}
-            height={72}
-            priority
-            className={styles.logo}
-          />
-        </Link>
-
-        <nav
-          className={styles.desktopNav}
-          aria-label="Navegação principal"
-        >
-          <Link
-            href="/produtos"
-            className={`${styles.navLink} ${styles.navLinkActive}`}
-          >
-            <span>PRODUTOS</span>
-            <ChevronDownIcon />
-          </Link>
-
-          <Link
-            href="/#tratamentos"
-            className={styles.navLink}
-          >
-            TRATAMENTOS
-          </Link>
-
-          <Link
-            href="/#tecnologia"
-            className={styles.navLink}
-          >
-            TECNOLOGIA
-          </Link>
-
-          <Link
-            href="/#empresa"
-            className={styles.navLink}
-          >
-            <span>EMPRESA</span>
-            <ChevronDownIcon />
-          </Link>
-
-          <Link
-            href="/#blog"
-            className={styles.navLink}
-          >
-            BLOG
-          </Link>
-
-          <Link
-            href="/#contato"
-            className={styles.navLink}
-          >
-            CONTATO
-          </Link>
-        </nav>
-
-        <button
-          type="button"
-          className={styles.partnerButton}
-        >
-          <UserIcon />
-          <span>ÁREA DO PARCEIRO</span>
-          <ChevronDownIcon />
-        </button>
-      </div>
-    </header>
-  );
-}
-
 /* =========================================================
    HERO
    ========================================================= */
 
 function ProductsHero() {
+  const locale = useLocale();
+
   return (
     <section className={styles.hero}>
       <div className={styles.heroBackground}>
@@ -471,32 +396,25 @@ function ProductsHero() {
 
       <div className={styles.heroInner}>
         <div className={styles.breadcrumb}>
-          <Link href="/">HOME</Link>
+          <Link href="/">{t(locale,"HOME")}</Link>
           <span>›</span>
-          <strong>PRODUTOS</strong>
+          <strong>{t(locale,"PRODUTOS")}</strong>
         </div>
 
         <div className={styles.heroContent}>
-          <span className={styles.heroEyebrow}>
-            SOLUÇÕES OPTICOM
-          </span>
+          <span className={styles.heroEyebrow}>{t(locale,"SOLUÇÕES OPTICOM")}</span>
 
-          <h1>
-            NOSSAS SOLUÇÕES
-            <br />
+          <h1>{t(locale,"NOSSAS SOLUÇÕES")}<br />
             <strong>ÓPTICAS</strong>
           </h1>
 
-          <p>
-            Tecnologia, precisão e inovação em cada lente
-            para oferecer experiências visuais de alto desempenho.
-          </p>
+          <p>{t(locale,"Tecnologia, precisão e inovação em cada lente para oferecer experiências visuais de alto desempenho.")}</p>
 
           <Link
             href="#linha-hayamax"
             className={styles.heroLink}
           >
-            <span>CONHEÇA NOSSAS SOLUÇÕES</span>
+            <span>{t(locale,"CONHEÇA NOSSAS SOLUÇÕES")}</span>
             <ArrowRightIcon />
           </Link>
         </div>
@@ -510,6 +428,8 @@ function ProductsHero() {
    ========================================================= */
 
 function ProgressiveSection() {
+  const locale = useLocale();
+
   return (
     <section
       id="progressivas"
@@ -517,21 +437,15 @@ function ProgressiveSection() {
     >
       <div className={styles.sectionContainer}>
         <div className={styles.sectionHeading}>
-          <span className={styles.sectionEyebrow}>
-            LINHA HAYAMAX
-          </span>
+          <span className={styles.sectionEyebrow}>{t(locale,"LINHA HAYAMAX")}</span>
 
           <h2>
             Lentes
             <br />
-            <strong>Progressivas</strong>
+            <strong>{t(locale,"Progressivas")}</strong>
           </h2>
 
-          <p>
-            Conheça a família de lentes progressivas HayaMax e
-            encontre a solução mais adequada para cada perfil e
-            necessidade visual.
-          </p>
+          <p>{t(locale,"Conheça a família de lentes progressivas HayaMax e encontre a solução mais adequada para cada perfil e necessidade visual.")}</p>
         </div>
 
         <DualFaceFeature />
@@ -545,9 +459,7 @@ function ProgressiveSection() {
             >
               <div className={styles.productVisual}>
   {product.featured && (
-    <span className={styles.cardLaunchBadge}>
-      LANÇAMENTO
-    </span>
+    <span className={styles.cardLaunchBadge}>{t(locale,"LANÇAMENTO")}</span>
   )}
 
   <Image
@@ -560,19 +472,17 @@ function ProgressiveSection() {
 </div>
 
               <div className={styles.productCardContent}>
-                <span className={styles.productCategory}>
-                  LENTE PROGRESSIVA
-                </span>
+                <span className={styles.productCategory}>{t(locale,"LENTE PROGRESSIVA")}</span>
 
                 <h3>{product.name}</h3>
 
-                <p>{product.description}</p>
+                <p>{t(locale,product.description)}</p>
 
                 <Link
                   href={`/produtos/${product.slug}`}
                   className={styles.productLink}
                 >
-                  <span>SAIBA MAIS</span>
+                  <span>{t(locale,"SAIBA MAIS")}</span>
                   <ArrowRightIcon />
                 </Link>
               </div>
@@ -589,6 +499,8 @@ function ProgressiveSection() {
    ========================================================= */
 
 function SolutionsSection() {
+  const locale = useLocale();
+
   return (
     <section
       id="ocupacionais"
@@ -597,22 +509,14 @@ function SolutionsSection() {
       <div className={styles.sectionContainer}>
         <div className={styles.solutionsHeading}>
           <div>
-            <span className={styles.sectionEyebrow}>
-              OUTRAS SOLUÇÕES
-            </span>
+            <span className={styles.sectionEyebrow}>{t(locale,"OUTRAS SOLUÇÕES")}</span>
 
-            <h2>
-              Tecnologia HayaMax para
-              <br />
-              <strong>diferentes necessidades.</strong>
+            <h2>{t(locale,"Tecnologia HayaMax para")}<br />
+              <strong>{t(locale,"diferentes necessidades.")}</strong>
             </h2>
           </div>
 
-          <p>
-            Um portfólio desenvolvido para ampliar as possibilidades
-            de atendimento da sua ótica com soluções para diferentes
-            perfis de consumidores.
-          </p>
+          <p>{t(locale,"Um portfólio desenvolvido para ampliar as possibilidades de atendimento da sua ótica com soluções para diferentes perfis de consumidores.")}</p>
         </div>
 
         <div className={styles.solutionsGrid}>
@@ -636,12 +540,12 @@ function SolutionsSection() {
 
                 <h3>{product.name}</h3>
 
-                <p>{product.description}</p>
+                <p>{t(locale,product.description)}</p>
 
                 <Link
                   href={`/produtos/${product.slug}`}
                   className={styles.solutionLink}
-                  aria-label={`Saiba mais sobre ${product.name}`}
+                  aria-label={locale==="es"?`Más información sobre ${product.name}`:`Saiba mais sobre ${product.name}`}
                 >
                   <ArrowRightIcon />
                 </Link>
@@ -659,19 +563,15 @@ function SolutionsSection() {
    ========================================================= */
 
 function DifferentialsSection() {
+  const locale = useLocale();
+
   return (
     <section className={styles.differentialsSection}>
       <div className={styles.sectionContainer}>
         <div className={styles.differentialsHeading}>
-          <span className={styles.sectionEyebrow}>
-            DIFERENCIAIS OPTICOM
-          </span>
+          <span className={styles.sectionEyebrow}>{t(locale,"DIFERENCIAIS OPTICOM")}</span>
 
-          <h2>
-            Tecnologia e precisão
-            <br />
-            em cada detalhe.
-          </h2>
+          <h2>{t(locale,"Tecnologia e precisão")}<br />{t(locale,"em cada detalhe.")}</h2>
         </div>
 
         <div className={styles.differentialsGrid}>
@@ -681,11 +581,8 @@ function DifferentialsSection() {
             </div>
 
             <div>
-              <h3>Tecnologia</h3>
-              <p>
-                Estrutura e processos voltados para soluções ópticas
-                de alta qualidade.
-              </p>
+              <h3>{t(locale,"Tecnologia")}</h3>
+              <p>{t(locale,"Estrutura e processos voltados para soluções ópticas de alta qualidade.")}</p>
             </div>
           </article>
 
@@ -695,11 +592,8 @@ function DifferentialsSection() {
             </div>
 
             <div>
-              <h3>Precisão</h3>
-              <p>
-                Atenção aos detalhes em todas as etapas do processo
-                de produção.
-              </p>
+              <h3>{t(locale,"Precisão")}</h3>
+              <p>{t(locale,"Atenção aos detalhes em todas as etapas do processo de produção.")}</p>
             </div>
           </article>
 
@@ -709,11 +603,8 @@ function DifferentialsSection() {
             </div>
 
             <div>
-              <h3>Qualidade</h3>
-              <p>
-                Compromisso com padrões de qualidade e confiança
-                para nossos parceiros.
-              </p>
+              <h3>{t(locale,"Qualidade")}</h3>
+              <p>{t(locale,"Compromisso com padrões de qualidade e confiança para nossos parceiros.")}</p>
             </div>
           </article>
 
@@ -723,11 +614,8 @@ function DifferentialsSection() {
             </div>
 
             <div>
-              <h3>Parceria</h3>
-              <p>
-                Soluções e atendimento para apoiar o crescimento
-                das óticas parceiras.
-              </p>
+              <h3>{t(locale,"Parceria")}</h3>
+              <p>{t(locale,"Soluções e atendimento para apoiar o crescimento das óticas parceiras.")}</p>
             </div>
           </article>
         </div>
@@ -741,6 +629,8 @@ function DifferentialsSection() {
    ========================================================= */
 
 function ProductsCta() {
+  const locale = useLocale();
+
   return (
     <section
       id="contato-produtos"
@@ -753,25 +643,18 @@ function ProductsCta() {
 
       <div className={styles.ctaContainer}>
         <div className={styles.ctaContent}>
-          <span>ENCONTRE A SOLUÇÃO IDEAL</span>
+          <span>{t(locale,"ENCONTRE A SOLUÇÃO IDEAL")}</span>
 
-          <h2>
-            Sua ótica merece tecnologia
-            <br />
-            para enxergar o futuro.
-          </h2>
+          <h2>{t(locale,"Sua ótica merece tecnologia")}<br />{t(locale,"para enxergar o futuro.")}</h2>
 
-          <p>
-            Fale com a Opticom e conheça as soluções HayaMax
-            disponíveis para ampliar o portfólio da sua ótica.
-          </p>
+          <p>{t(locale,"Fale com a Opticom e conheça as soluções HayaMax disponíveis para ampliar o portfólio da sua ótica.")}</p>
         </div>
 
         <Link
-          href="/#contato"
+          href="/contato"
           className={styles.ctaButton}
         >
-          <span>FALE COM A OPTICOM</span>
+          <span>{t(locale,"FALE COM A OPTICOM")}</span>
           <ArrowRightIcon />
         </Link>
       </div>
@@ -784,23 +667,21 @@ function ProductsCta() {
    ========================================================= */
 
 function ProductsFooter() {
+  const locale = useLocale();
+
   return (
     <footer className={styles.footer}>
       <div className={styles.footerMain}>
         <div className={styles.footerBrand}>
           <Image
             src="/images/logo.svg"
-            alt="Opticom Laboratório Óptico"
+            alt={t(locale,"Opticom Laboratório Óptico")}
             width={190}
             height={62}
             className={styles.footerLogo}
           />
 
-          <p>
-            Tecnologia, qualidade e precisão
-            <br />
-            a serviço da visão.
-          </p>
+          <p>{t(locale,"Tecnologia, qualidade e precisão")}<br />{t(locale,"a serviço da visão.")}</p>
 
           <div className={styles.socialLinks}>
             <a href="#" aria-label="Instagram">
@@ -822,11 +703,9 @@ function ProductsFooter() {
         </div>
 
         <div className={styles.footerColumn}>
-          <h3>PRODUTOS</h3>
+          <h3>{t(locale,"PRODUTOS")}</h3>
 
-          <Link href="#progressivas">
-            Lentes Progressivas
-          </Link>
+          <Link href="#progressivas">{t(locale,"Lentes Progressivas")}</Link>
       
           <Link href="#progressivas">
             HayaMax Light
@@ -858,7 +737,7 @@ function ProductsFooter() {
         </div>
 
         <div className={styles.footerColumn}>
-          <h3>SOLUÇÕES</h3>
+          <h3>{t(locale,"SOLUÇÕES")}</h3>
 
           <Link href="#">
             HayaMax Work
@@ -880,25 +759,17 @@ function ProductsFooter() {
         <div className={styles.footerColumn}>
           <h3>EMPRESA</h3>
 
-          <Link href="/#empresa">
-            Quem Somos
-          </Link>
+          <Link href="/#empresa">{t(locale,"Quem Somos")}</Link>
 
-          <Link href="/#tecnologia">
-            Tecnologia
-          </Link>
+          <Link href="/#tecnologia">{t(locale,"Tecnologia")}</Link>
 
-          <Link href="/#contato">
-            Contato
-          </Link>
+          <Link href="/contato">{t(locale,"Contato")}</Link>
 
-          <Link href="/">
-            Página Inicial
-          </Link>
+          <Link href="/">{t(locale,"Página Inicial")}</Link>
         </div>
 
         <div className={styles.footerColumn}>
-          <h3>CONTATO</h3>
+          <h3>{t(locale,"CONTATO")}</h3>
 
           <a href="tel:+554333360000">
             43 3336-XXXX
@@ -909,24 +780,17 @@ function ProductsFooter() {
           </a>
 
           <span>Londrina - PR</span>
-          <span>Atendemos todo o Brasil</span>
+          <span>{t(locale,"Atendemos todo o Brasil")}</span>
         </div>
       </div>
 
       <div className={styles.footerBottom}>
-        <span>
-          © 2026 Opticom Laboratório Óptico. Todos os direitos
-          reservados.
-        </span>
+        <span>{t(locale,"© 2026 Opticom Laboratório Óptico. Todos os direitos reservados.")}</span>
 
         <div className={styles.footerLegal}>
-          <Link href="#">
-            Política de Privacidade
-          </Link>
+          <Link href="#">{t(locale,"Política de Privacidade")}</Link>
 
-          <Link href="#">
-            Termos de Uso
-          </Link>
+          <Link href="#">{t(locale,"Termos de Uso")}</Link>
         </div>
       </div>
     </footer>
@@ -938,9 +802,11 @@ function ProductsFooter() {
    ========================================================= */
 
 export default function ProductsPage() {
+  const locale = useLocale();
+
   return (
     <div className={styles.page}>
-      <ProductsHeader />
+      <Header productsPage />
 
       <main>
         <ProductsHero />

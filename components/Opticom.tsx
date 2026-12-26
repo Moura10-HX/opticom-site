@@ -1,8 +1,12 @@
 "use client";
+import DualFaceLaunch from "@/components/DualFaceLaunch";
+import { useLocale, t, localizeHref, LocalizedLink } from "@/lib/i18n";
+
 
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
+const Link = LocalizedLink;
+import { useCallback, useState } from "react";
+import ContactSecurity from "@/components/contact/ContactSecurity";
 import styles from "./Opticom.module.css";
 
 /* =========================================================
@@ -489,7 +493,10 @@ const products: Product[] = [
    HEADER
    ========================================================= */
 
-function Header() {
+export function Header({ productsPage = false }: { productsPage?: boolean }) {
+  const locale = useLocale();
+  const homeSection = (hash: string) => productsPage ? "/" + hash : hash;
+
   const [partnerOpen, setPartnerOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -504,12 +511,12 @@ function Header() {
         <Link
           href="/"
           className={styles.logoLink}
-          aria-label="Opticom Laboratório Óptico - Página inicial"
+          aria-label={t(locale,"Opticom Laboratório Óptico - Página inicial")}
           onClick={closeMenus}
         >
           <Image
             src="/images/logo.svg"
-            alt="Opticom Laboratório Óptico"
+            alt={t(locale,"Opticom Laboratório Óptico")}
             width={220}
             height={72}
             priority
@@ -519,39 +526,33 @@ function Header() {
 
         <nav
           className={styles.desktopNav}
-          aria-label="Navegação principal"
+          aria-label={t(locale,"Navegação principal")}
         >
-          <Link href="#produtos" className={styles.navLink}>
-            <span>PRODUTOS</span>
+          <Link href={productsPage ? "/produtos" : "#produtos"} className={styles.navLink} aria-current={productsPage ? "page" : undefined}>
+            <span>{t(locale,"PRODUTOS")}</span>
             <ChevronDownIcon className={styles.navChevron} />
           </Link>
 
-          <Link href="#tratamentos" className={styles.navLink}>
-            TRATAMENTOS
-          </Link>
+          <Link href={homeSection("#tratamentos")} className={styles.navLink}>{t(locale,"TRATAMENTOS")}</Link>
 
-          <Link href="#tecnologia" className={styles.navLink}>
-            TECNOLOGIA
-          </Link>
+          <Link href={homeSection("#tecnologia")} className={styles.navLink}>{t(locale,"TECNOLOGIA")}</Link>
 
-          <Link href="#empresa" className={styles.navLink}>
+          <Link href={homeSection("#empresa")} className={styles.navLink}>
             <span>EMPRESA</span>
             <ChevronDownIcon className={styles.navChevron} />
           </Link>
 
-          <Link href="#blog" className={styles.navLink}>
+          <Link href={homeSection("#blog")} className={styles.navLink}>
             BLOG
           </Link>
 
-          <Link href="/contato" className={styles.navLink}>
-            CONTATO
-          </Link>
+          <Link href="/contato" className={styles.navLink}>{t(locale,"CONTATO")}</Link>
         </nav>
 
         <div className={styles.headerActions}>
           <div
-  className={styles.partnerAccess}
-  onMouseLeave={() => setPartnerOpen(false)}
+  className={`${styles.partnerAccess} ${partnerOpen ? styles.partnerAccessOpen : ""}`}
+  onKeyDown={event => { if (event.key === "Escape") setPartnerOpen(false); }}
 >
             <button
               type="button"
@@ -562,7 +563,7 @@ function Header() {
             >
               <UserIcon className={styles.partnerButtonIcon} />
 
-              <span>ÁREA DO PARCEIRO</span>
+              <span>{t(locale,"ÁREA DO PARCEIRO")}</span>
 
               <ChevronDownIcon
                 className={`${styles.partnerChevron} ${
@@ -576,9 +577,8 @@ function Header() {
                 id="partner-access-menu"
                 className={styles.partnerMenu}
               >
-                <span className={styles.partnerMenuEyebrow}>
-                  PORTAIS DE ACESSO
-                </span>
+                <button type="button" className={styles.partnerClose} onClick={() => setPartnerOpen(false)} aria-label={locale === "es" ? "Cerrar área de socios" : "Fechar área do parceiro"}>×</button>
+                <span className={styles.partnerMenuEyebrow}>{t(locale,"PORTAIS DE ACESSO")}</span>
 
                 <div className={styles.portalItem}>
                   <div className={styles.portalIcon}>
@@ -588,14 +588,11 @@ function Header() {
                   <div className={styles.portalContent}>
                     <strong>WebPedidos</strong>
 
-                    <p>
-                      Sistema tradicional de pedidos integrado ao SAO.
-                    </p>
+                    <p>{t(locale,"Sistema tradicional de pedidos integrado ao SAO.")}</p>
 
-                    <a href="http://24.152.17.68:8080/saoweb/index.html">
-                    ACESSAR WEBPEDIDOS
-                    <ArrowRightIcon />
+                    <a href="http://24.152.17.68:8080/saoweb/index.html" rel="noopener noreferrer" target="_blank">{t(locale,"ACESSAR WEBPEDIDOS")}<ArrowRightIcon />
                     </a>
+                    <small className={styles.portalWarning}>{locale === "es" ? "Portal externo sin conexión HTTPS." : "Portal externo sem conexão HTTPS."}</small>
                   </div>
                 </div>
 
@@ -607,14 +604,9 @@ function Header() {
                   <div className={styles.portalContent}>
                     <strong>OptiMeta</strong>
 
-                    <p>
-                      Programa de fidelidade, pontos e resgates.
-                    </p>
+                    <p>{t(locale,"Programa de fidelidade, pontos e resgates.")}</p>
 
-                    <a href="#">
-                      ACESSAR OPTIMETA
-                      <ArrowRightIcon />
-                    </a>
+                    <span className={styles.portalPending}>{locale === "es" ? "Acceso en preparación" : "Acesso em preparação"}</span>
                   </div>
                 </div>
 
@@ -626,24 +618,19 @@ function Header() {
                   <div className={styles.portalContent}>
                     <strong>Representantes</strong>
 
-                    <p>
-                      Acesso exclusivo para representantes Opticom.
-                    </p>
+                    <p>{t(locale,"Acesso exclusivo para representantes Opticom.")}</p>
 
-                    <a href="#">
-                      ACESSAR PORTAL
-                      <ArrowRightIcon />
-                    </a>
+                    <span className={styles.portalPending}>{locale === "es" ? "Acceso en preparación" : "Acesso em preparação"}</span>
                   </div>
                 </div>
 
                 <div className={styles.partnerHelp}>
                   <div>
-                    <strong>Precisa de ajuda?</strong>
-                    <span>Fale com nosso time de suporte.</span>
+                    <strong>{t(locale,"Precisa de ajuda?")}</strong>
+                    <span>{t(locale,"Fale com nosso time de suporte.")}</span>
                   </div>
 
-                  <a href="#">FALE CONOSCO</a>
+                  <Link href="/contato" onClick={closeMenus}>{t(locale,"FALE CONOSCO")}</Link>
                 </div>
               </div>
             )}
@@ -652,9 +639,9 @@ function Header() {
           <button
             type="button"
             className={styles.mobileMenuButton}
-            onClick={() => setMobileOpen((current) => !current)}
+            onClick={() => { setPartnerOpen(false); setMobileOpen((current) => !current); }}
             aria-label={
-              mobileOpen ? "Fechar menu" : "Abrir menu"
+              mobileOpen ? t(locale,"Fechar menu") : t(locale,"Abrir menu")
             }
             aria-expanded={mobileOpen}
           >
@@ -670,31 +657,23 @@ function Header() {
       {mobileOpen && (
         <nav
           className={styles.mobileNav}
-          aria-label="Navegação móvel"
+          aria-label={t(locale,"Navegação móvel")}
         >
-          <Link href="#produtos" onClick={closeMenus}>
-            PRODUTOS
-          </Link>
+          <Link href={productsPage ? "/produtos" : "#produtos"} onClick={closeMenus}>{t(locale,"PRODUTOS")}</Link>
 
-          <Link href="#tratamentos" onClick={closeMenus}>
-            TRATAMENTOS
-          </Link>
+          <Link href={homeSection("#tratamentos")} onClick={closeMenus}>{t(locale,"TRATAMENTOS")}</Link>
 
-          <Link href="#tecnologia" onClick={closeMenus}>
-            TECNOLOGIA
-          </Link>
+          <Link href={homeSection("#tecnologia")} onClick={closeMenus}>{t(locale,"TECNOLOGIA")}</Link>
 
-          <Link href="#empresa" onClick={closeMenus}>
+          <Link href={homeSection("#empresa")} onClick={closeMenus}>
             EMPRESA
           </Link>
 
-          <Link href="#blog" onClick={closeMenus}>
+          <Link href={homeSection("#blog")} onClick={closeMenus}>
             BLOG
           </Link>
 
-          <Link href="/contato" onClick={closeMenus}>
-            CONTATO
-          </Link>
+          <Link href="/contato" onClick={closeMenus}>{t(locale,"CONTATO")}</Link>
 
           <button
             type="button"
@@ -702,9 +681,7 @@ function Header() {
               setPartnerOpen(true);
               setMobileOpen(false);
             }}
-          >
-            ÁREA DO PARCEIRO
-          </button>
+          >{t(locale,"ÁREA DO PARCEIRO")}</button>
         </nav>
       )}
     </header>
@@ -716,28 +693,23 @@ function Header() {
    ========================================================= */
 
 function HeroSection() {
+  const locale = useLocale();
+
   return (
     <section className={styles.hero}>
       <div className={styles.heroInner}>
         <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>
-            TECNOLOGIA PARA
-            <br />
-            ENXERGAR O <span>FUTURO.</span>
+          <h1 className={styles.heroTitle}>{t(locale,"TECNOLOGIA PARA")}<br />{t(locale,"ENXERGAR O ")}<span>FUTURO.</span>
           </h1>
 
-          <p className={styles.heroDescription}>
-            Precisão, inovação e qualidade em cada lente
-            <br className={styles.desktopBreak} />
-            produzida para impulsionar o sucesso da sua ótica.
-          </p>
+          <p className={styles.heroDescription}>{t(locale,"Precisão, inovação e qualidade em cada lente")}<br className={styles.desktopBreak} />{t(locale,"produzida para impulsionar o sucesso da sua ótica.")}</p>
 
           <div className={styles.heroActions}>
             <Link
               href="#parceiro"
               className={styles.primaryButton}
             >
-              <span>SEJA UM PARCEIRO</span>
+              <span>{t(locale,"SEJA UM PARCEIRO")}</span>
               <ArrowRightIcon />
             </Link>
 
@@ -745,7 +717,7 @@ function HeroSection() {
               href="#produtos"
               className={styles.secondaryButton}
             >
-              <span>CONHEÇA NOSSOS PRODUTOS</span>
+              <span>{t(locale,"CONHEÇA NOSSOS PRODUTOS")}</span>
               <ArrowRightIcon />
             </Link>
           </div>
@@ -754,7 +726,7 @@ function HeroSection() {
         <div className={styles.heroImageWrapper}>
           <Image
             src="/hero/hero-hayamax.webp"
-            alt="Lente oftálmica de alta tecnologia em ambiente de laboratório"
+            alt={t(locale,"Lente oftálmica de alta tecnologia em ambiente de laboratório")}
             fill
             priority
             sizes="(max-width: 900px) 100vw, 58vw"
@@ -771,10 +743,12 @@ function HeroSection() {
    ========================================================= */
 
 function TrustBar() {
+  const locale = useLocale();
+
   return (
     <section
       className={styles.trustBar}
-      aria-label="Diferenciais Opticom"
+      aria-label={t(locale,"Diferenciais Opticom")}
     >
       <div className={styles.trustBarInner}>
         <div className={styles.trustItem}>
@@ -783,8 +757,8 @@ function TrustBar() {
           </div>
 
           <div className={styles.trustText}>
-            <strong>PRODUÇÃO COM PADRÕES</strong>
-            <span>internacionais</span>
+            <strong>{t(locale,"PRODUÇÃO COM PADRÕES")}</strong>
+            <span>{t(locale,"internacionais")}</span>
           </div>
         </div>
 
@@ -796,8 +770,8 @@ function TrustBar() {
           </div>
 
           <div className={styles.trustText}>
-            <strong>TECNOLOGIA</strong>
-            <span>de última geração</span>
+            <strong>{t(locale,"TECNOLOGIA")}</strong>
+            <span>{t(locale,"de última geração")}</span>
           </div>
         </div>
 
@@ -809,8 +783,8 @@ function TrustBar() {
           </div>
 
           <div className={styles.trustText}>
-            <strong>QUALIDADE GARANTIDA</strong>
-            <span>1 ano de garantia</span>
+            <strong>{t(locale,"QUALIDADE GARANTIDA")}</strong>
+            <span>{t(locale,"1 ano de garantia")}</span>
           </div>
         </div>
 
@@ -823,7 +797,7 @@ function TrustBar() {
 
           <div className={styles.trustText}>
             <strong>LOGÍSTICA ÁGIL</strong>
-            <span>para todo o Brasil</span>
+            <span>{t(locale,"para todo o Brasil")}</span>
           </div>
         </div>
       </div>
@@ -836,6 +810,8 @@ function TrustBar() {
    ========================================================= */
 
 function ProductsSection() {
+  const locale = useLocale();
+
   return (
     <section
       id="produtos"
@@ -844,19 +820,13 @@ function ProductsSection() {
       <div className={styles.sectionContainer}>
         <div className={styles.productsHeader}>
           <div>
-            <span className={styles.sectionEyebrow}>
-              NOSSAS LINHAS DE LENTES
-            </span>
+            <span className={styles.sectionEyebrow}>{t(locale,"NOSSAS LINHAS DE LENTES")}</span>
 
-            <h2 className={styles.sectionTitle}>
-              Soluções para
-              <br />
-              cada necessidade
-            </h2>
+            <h2 className={styles.sectionTitle}>{t(locale,"Soluções para")}<br />{t(locale,"cada necessidade")}</h2>
           </div>
 
-          <Link href="#" className={styles.viewAllLink}>
-            <span>VER TODOS OS PRODUTOS</span>
+          <Link href="/produtos" className={styles.viewAllLink}>
+            <span>{t(locale,"VER TODOS OS PRODUTOS")}</span>
             <ArrowRightIcon />
           </Link>
         </div>
@@ -870,7 +840,7 @@ function ProductsSection() {
               <div className={styles.productImageWrapper}>
                 <Image
                   src={product.image}
-                  alt={product.title}
+                  alt={t(locale,product.title)}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 20vw"
                   className={styles.productImage}
@@ -878,15 +848,15 @@ function ProductsSection() {
               </div>
 
               <div className={styles.productCardContent}>
-                <h3>{product.title}</h3>
+                <h3>{t(locale,product.title)}</h3>
 
-                <p>{product.description}</p>
+                <p>{t(locale,product.description)}</p>
 
                 <Link
                   href={product.href}
                   className={styles.productLink}
                 >
-                  <span>SAIBA MAIS</span>
+                  <span>{t(locale,"SAIBA MAIS")}</span>
                   <ArrowRightIcon />
                 </Link>
               </div>
@@ -903,6 +873,8 @@ function ProductsSection() {
    ========================================================= */
 
 function TechnologySection() {
+  const locale = useLocale();
+
   return (
     <section
       id="tecnologia"
@@ -910,21 +882,13 @@ function TechnologySection() {
     >
       <div className={styles.technologyInner}>
         <div className={styles.technologyContent}>
-          <span className={styles.technologyEyebrow}>
-            TECNOLOGIA E PRECISÃO
-          </span>
+          <span className={styles.technologyEyebrow}>{t(locale,"TECNOLOGIA E PRECISÃO")}</span>
 
-          <h2>
-            Estrutura completa para
-            <br />
+          <h2>{t(locale,"Estrutura completa para")}<br />
             resultados superiores
           </h2>
 
-          <p className={styles.technologyDescription}>
-            Investimos constantemente em tecnologia de ponta
-            e em profissionais qualificados para entregar lentes
-            com máxima precisão, durabilidade e desempenho.
-          </p>
+          <p className={styles.technologyDescription}>{t(locale,"Investimos constantemente em tecnologia de ponta e em profissionais qualificados para entregar lentes com máxima precisão, durabilidade e desempenho.")}</p>
 
           <div className={styles.technologyBenefits}>
             <div className={styles.technologyBenefit}>
@@ -932,11 +896,7 @@ function TechnologySection() {
                 className={styles.technologyBenefitIcon}
               />
 
-              <span>
-                Equipamentos
-                <br />
-                de última geração
-              </span>
+              <span>{t(locale,"Equipamentos")}<br />{t(locale,"de última geração")}</span>
             </div>
 
             <div className={styles.technologyBenefit}>
@@ -944,11 +904,7 @@ function TechnologySection() {
                 className={styles.technologyBenefitIcon}
               />
 
-              <span>
-                Processos digitais
-                <br />
-                e automatizados
-              </span>
+              <span>{t(locale,"Processos digitais")}<br />{t(locale,"e automatizados")}</span>
             </div>
 
             <div className={styles.technologyBenefit}>
@@ -956,11 +912,7 @@ function TechnologySection() {
                 className={styles.technologyBenefitIcon}
               />
 
-              <span>
-                Rigoroso controle
-                <br />
-                de qualidade
-              </span>
+              <span>{t(locale,"Rigoroso controle")}<br />{t(locale,"de qualidade")}</span>
             </div>
           </div>
         </div>
@@ -968,7 +920,7 @@ function TechnologySection() {
         <div className={styles.technologyImageWrapper}>
           <Image
             src="/technology/freeform-opticom.webp"
-            alt="Estrutura tecnológica do laboratório óptico Opticom"
+            alt={t(locale,"Estrutura tecnológica do laboratório óptico Opticom")}
             fill
             sizes="(max-width: 900px) 100vw, 55vw"
             className={styles.technologyImage}
@@ -984,6 +936,8 @@ function TechnologySection() {
    ========================================================= */
 
 function ProcessSection() {
+  const locale = useLocale();
+
 /* =========================================================
    MARCAS PARCEIRAS
    ========================================================= */
@@ -1018,23 +972,17 @@ const brands = [
     >
       <div className={styles.brandsContainer}>
         <div className={styles.brandsHeader}>
-          <span className={styles.brandsEyebrow}>
-            MARCAS PARCEIRAS
-          </span>
+          <span className={styles.brandsEyebrow}>{t(locale,"MARCAS PARCEIRAS")}</span>
 
           <h2
             id="brands-title"
             className={styles.brandsTitle}
-          >
-            As melhores marcas do mercado
-            <br />
-            em um único lugar.
-          </h2>
+          >{t(locale,"As melhores marcas do mercado")}<br />{t(locale,"em um único lugar.")}</h2>
         </div>
 
         <div
           className={styles.brandsGrid}
-          aria-label="Marcas disponíveis na Opticom"
+          aria-label={t(locale,"Marcas disponíveis na Opticom")}
         >
           {brands.map((brand) => (
             <div
@@ -1061,6 +1009,8 @@ const brands = [
    ========================================================= */
 
 function PartnerSection() {
+  const locale = useLocale();
+
   return (
     <section
       id="parceiro"
@@ -1068,27 +1018,17 @@ function PartnerSection() {
     >
       <div className={styles.partnerSectionInner}>
         <div className={styles.partnerSectionContent}>
-          <span className={styles.partnerEyebrow}>
-            SEJA UM PARCEIRO
-          </span>
+          <span className={styles.partnerEyebrow}>{t(locale,"SEJA UM PARCEIRO")}</span>
 
-          <h2>
-            Sua ótica merece um parceiro
-            <br />
-            que enxerga o futuro com você.
-          </h2>
+          <h2>{t(locale,"Sua ótica merece um parceiro")}<br />{t(locale,"que enxerga o futuro com você.")}</h2>
 
-          <p>
-            Oferecemos soluções completas, atendimento
-            especializado e benefícios exclusivos para
-            impulsionar o crescimento da sua ótica.
-          </p>
+          <p>{t(locale,"Oferecemos soluções completas, atendimento especializado e benefícios exclusivos para impulsionar o crescimento da sua ótica.")}</p>
 
           <Link
             href="/contato"
             className={styles.partnerCtaButton}
           >
-            <span>QUERO SER PARCEIRO</span>
+            <span>{t(locale,"QUERO SER PARCEIRO")}</span>
             <ArrowRightIcon className={styles.partnerCtaIcon} />
           </Link>
         </div>
@@ -1096,7 +1036,7 @@ function PartnerSection() {
         <div className={styles.partnerImageWrapper}>
           <Image
             src="/products/partner/handshake-2.webp"
-            alt="Parceria comercial Opticom"
+            alt={t(locale,"Parceria comercial Opticom")}
             fill
             sizes="(max-width: 900px) 100vw, 55vw"
             className={styles.partnerImage}
@@ -1107,8 +1047,13 @@ function PartnerSection() {
   );
 }
 
-export function ContactSection() {
+export function ContactSection({siteKey}: {siteKey:string|null}) {
+  const locale = useLocale();
+
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken,setTurnstileToken]=useState<string|null>(null);
+  const [resetKey,setResetKey]=useState(0);
+  const onSecurityToken=useCallback((token:string|null)=>setTurnstileToken(token),[]);
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
     message: string;
@@ -1118,6 +1063,10 @@ export function ContactSection() {
     event: React.FormEvent<HTMLFormElement>
   ) {
     event.preventDefault();
+    if (!turnstileToken || !siteKey || isSubmitting) {
+      setFeedback({type:"error", message:t(locale,"Conclua a verificação de segurança antes de enviar.")});
+      return;
+    }
 
     setIsSubmitting(true);
     setFeedback(null);
@@ -1134,6 +1083,7 @@ export function ContactSection() {
       state: formData.get("state"),
       subject: formData.get("subject"),
       message: formData.get("message"),
+      turnstileToken,
     };
 
     try {
@@ -1148,9 +1098,15 @@ export function ContactSection() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.message || "Não foi possível enviar a mensagem."
-        );
+        const messages:Record<string,string> = {
+          origin:"No se permitió el origen de la solicitud.",
+          invalid:"Revise los datos del formulario.",
+          security_invalid:"Complete la verificación de seguridad e inténtelo de nuevo.",
+          security_unavailable:"Verificación de seguridad no disponible. Inténtelo más tarde.",
+          limited:"Límite temporal de envíos. Inténtelo más tarde.",
+          delivery:"No se pudo enviar el mensaje. Inténtelo más tarde."
+        };
+        throw new Error(locale==="es" ? (messages[result.code] || "No se pudo enviar el mensaje. Inténtelo de nuevo.") : (result.message || "Não foi possível enviar a mensagem."));
       }
 
       setFeedback({
@@ -1169,6 +1125,7 @@ export function ContactSection() {
             : "Não foi possível enviar a mensagem. Tente novamente.",
       });
     } finally {
+      setTurnstileToken(null); setResetKey(v=>v+1);
       setIsSubmitting(false);
     }
   }
@@ -1180,21 +1137,13 @@ export function ContactSection() {
     >
       <div className={styles.contactContainer}>
         <div className={styles.contactIntro}>
-          <span className={styles.contactEyebrow}>
-            FALE COM A OPTICOM
-          </span>
+          <span className={styles.contactEyebrow}>{t(locale,"FALE COM A OPTICOM")}</span>
 
-          <h2>
-            Vamos construir novas
-            <br />
-            <strong>possibilidades juntos.</strong>
+          <h2>{t(locale,"Vamos construir novas")}<br />
+            <strong>{t(locale,"possibilidades juntos.")}</strong>
           </h2>
 
-          <p>
-            Se você representa uma ótica e deseja conhecer nossas
-            soluções, tornar-se parceiro ou falar com nossa equipe
-            comercial, entre em contato.
-          </p>
+          <p>{t(locale,"Se você representa uma ótica e deseja conhecer nossas soluções, tornar-se parceiro ou falar com nossa equipe comercial, entre em contato.")}</p>
         </div>
 
         <form
@@ -1203,21 +1152,21 @@ export function ContactSection() {
         >
           <div className={styles.contactFormGrid}>
             <label className={styles.contactField}>
-              <span>NOME</span>
+              <span>{t(locale,"NOME")}</span>
               <input
                 type="text"
                 name="name"
-                placeholder="Seu nome"
+                placeholder={t(locale,"Seu nome")}
                 required
               />
             </label>
 
             <label className={styles.contactField}>
-              <span>ÓTICA / EMPRESA</span>
+              <span>{t(locale,"ÓTICA / EMPRESA")}</span>
               <input
                 type="text"
                 name="company"
-                placeholder="Nome da empresa"
+                placeholder={t(locale,"Nome da empresa")}
                 required
               />
             </label>
@@ -1237,17 +1186,17 @@ export function ContactSection() {
               <input
                 type="email"
                 name="email"
-                placeholder="seu@email.com"
+                placeholder={t(locale,"seu@email.com")}
                 required
               />
             </label>
 
             <label className={styles.contactField}>
-              <span>CIDADE</span>
+              <span>{t(locale,"CIDADE")}</span>
               <input
                 type="text"
                 name="city"
-                placeholder="Sua cidade"
+                placeholder={t(locale,"Sua cidade")}
               />
             </label>
 
@@ -1256,42 +1205,34 @@ export function ContactSection() {
               <input
                 type="text"
                 name="state"
-                placeholder="UF"
+                placeholder={t(locale,"UF")}
                 maxLength={2}
               />
             </label>
           </div>
 
           <label className={styles.contactField}>
-            <span>ASSUNTO</span>
+            <span>{t(locale,"ASSUNTO")}</span>
             <select
               name="subject"
               defaultValue="parceiro"
             >
-              <option value="parceiro">
-                Quero ser parceiro da Opticom
-              </option>
+              <option value="parceiro">{t(locale,"Quero ser parceiro da Opticom")}</option>
 
-              <option value="produtos">
-                Quero conhecer produtos e soluções
-              </option>
+              <option value="produtos">{t(locale,"Quero conhecer produtos e soluções")}</option>
 
-              <option value="comercial">
-                Atendimento comercial
-              </option>
+              <option value="comercial">{t(locale,"Atendimento comercial")}</option>
 
-              <option value="outro">
-                Outro assunto
-              </option>
+              <option value="outro">{t(locale,"Outro assunto")}</option>
             </select>
           </label>
 
           <label className={styles.contactField}>
-            <span>MENSAGEM</span>
+            <span>{t(locale,"MENSAGEM")}</span>
             <textarea
               name="message"
               rows={4}
-              placeholder="Como podemos ajudar?"
+              placeholder={t(locale,"Como podemos ajudar?")}
               required
             />
           </label>
@@ -1301,19 +1242,20 @@ export function ContactSection() {
               role="status"
               aria-live="polite"
             >
-              {feedback.message}
+              {t(locale,feedback.message)}
             </p>
           )}
 
+          <ContactSecurity siteKey={siteKey} lang={locale} onToken={onSecurityToken} resetKey={resetKey}/>
           <button
             type="submit"
             className={styles.contactSubmit}
-            disabled={isSubmitting}
+            disabled={isSubmitting || !siteKey || !turnstileToken}
           >
             <span>
               {isSubmitting
                 ? "ENVIANDO..."
-                : "ENVIAR MENSAGEM"}
+                : t(locale,"ENVIAR MENSAGEM")}
             </span>
 
             <ArrowRightIcon
@@ -1331,6 +1273,8 @@ export function ContactSection() {
    ========================================================= */
 
 function Footer() {
+  const locale = useLocale();
+
   return (
     <footer
       className={styles.footer}
@@ -1340,25 +1284,21 @@ function Footer() {
           <div className={styles.footerLogoWrapper}>
             <Image
               src="/images/opticom-lab.svg"
-              alt="Opticom Laboratório Óptico"
+              alt={t(locale,"Opticom Laboratório Óptico")}
               width={190}
               height={62}
               className={styles.footerLogo}
             />
           </div>
 
-          <p>
-            Tecnologia, qualidade e precisão
-            <br />
-            a serviço da visão.
-          </p>
+          <p>{t(locale,"Tecnologia, qualidade e precisão")}<br />{t(locale,"a serviço da visão.")}</p>
 
           <div className={styles.socialLinks}>
             <a
              href="https://www.instagram.com/opticomlab"
               target="_blank"
                rel="noopener noreferrer"
-              aria-label="Instagram da Opticom"
+              aria-label={t(locale,"Instagram da Opticom")}
               >
               <InstagramIcon />
               </a>
@@ -1367,7 +1307,7 @@ function Footer() {
             href="https://www.facebook.com/share/1D1fem3L3N/?mibextid=wwXIfr"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Facebook da Opticom"
+            aria-label={t(locale,"Facebook da Opticom")}
             >
             <FacebookIcon />
             </a>
@@ -1380,7 +1320,7 @@ function Footer() {
             href="https://www.youtube.com/@Opticomlab"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="YouTube da Opticom"
+            aria-label={t(locale,"YouTube da Opticom")}
               >
               <YoutubeIcon />
             </a>
@@ -1388,23 +1328,23 @@ function Footer() {
         </div>
 
         <div className={styles.footerColumn}>
-          <h3>PRODUTOS</h3>
+          <h3>{t(locale,"PRODUTOS")}</h3>
 
-          <Link href="#">Lentes Progressivas</Link>
-          <Link href="#">Lentes Monofocais</Link>
-          <Link href="#">Lentes Controle de Miopia</Link>
-          <Link href="#">Lentes Inteligentes</Link>
-          <Link href="#">Lentes Ocupacionais</Link>
-          <Link href="#">Ver Todos</Link>
+          <Link href="/produtos#progressivas">{t(locale,"Lentes Progressivas")}</Link>
+          <Link href="/produtos/hayamax-single">{t(locale,"Lentes Monofocais")}</Link>
+          <Link href="/produtos/hayamax-myo-safe">{t(locale,"Lentes Controle de Miopia")}</Link>
+          <Link href="/produtos/hayamax-optivision-ia">{t(locale,"Lentes Inteligentes")}</Link>
+          <Link href="/produtos#ocupacionais">{t(locale,"Lentes Ocupacionais")}</Link>
+          <Link href="/produtos">{t(locale,"Ver Todos")}</Link>
         </div>
 
         <div
           id="tratamentos"
           className={styles.footerColumn}
         >
-          <h3>TRATAMENTOS</h3>
+          <h3>{t(locale,"TRATAMENTOS")}</h3>
 
-          <Link href="#">Antirreflexo</Link>
+          <Link href="#">{t(locale,"Antirreflexo")}</Link>
           <Link href="#">Blue Shield</Link>
           <Link href="#">Sun Active</Link>
           <Link href="#">Polarizado</Link>
@@ -1417,15 +1357,15 @@ function Footer() {
         >
           <h3>EMPRESA</h3>
 
-          <Link href="#">Quem Somos</Link>
-          <Link href="#">Nossa História</Link>
-          <Link href="#">Missão e Valores</Link>
-          <Link href="#">Trabalhe Conosco</Link>
-          <a href="/visiontechday">Vision Tech Day 2027</a>
+          <Link href="#">{t(locale,"Quem Somos")}</Link>
+          <Link href="#">{t(locale,"Nossa História")}</Link>
+          <Link href="#">{t(locale,"Missão e Valores")}</Link>
+          <Link href="#">{t(locale,"Trabalhe Conosco")}</Link>
+          <a href={localizeHref(locale,"/visiontechday")}>Vision Tech Day 2027</a>
         </div>
 
         <div className={styles.footerColumn}>
-          <h3>CONTATO</h3>
+          <h3>{t(locale,"CONTATO")}</h3>
 
           <a href="tel:+554333250600">
             43 3325-0600
@@ -1445,56 +1385,23 @@ function Footer() {
   <br />
   Vila Ipiranga — Londrina/PR
   <br />
-  <strong>Ver localização no Google Maps</strong>
+  <strong>{t(locale,"Ver localização no Google Maps")}</strong>
 </a>
-          <span>Atendemos todo o Brasil</span>
+          <span>{t(locale,"Atendemos todo o Brasil")}</span>
         </div>
 
         <div className={styles.newsletter}>
-          <h3>NEWSLETTER</h3>
-
-          <p>
-            Receba novidades e
-            <br />
-            conteúdos exclusivos.
-          </p>
-
-          <form
-            className={styles.newsletterForm}
-            onSubmit={(event) => event.preventDefault()}
-          >
-            <label
-              htmlFor="newsletter-email"
-              className={styles.srOnly}
-            >
-              Seu melhor e-mail
-            </label>
-
-            <input
-              id="newsletter-email"
-              type="email"
-              placeholder="Seu melhor e-mail"
-              autoComplete="email"
-            />
-
-            <button
-              type="submit"
-              aria-label="Cadastrar e-mail na newsletter"
-            >
-              <ArrowRightIcon />
-            </button>
-          </form>
+          <h3>{locale==="es"?"CONTACTO":"CONTATO"}</h3>
+          <p>{locale==="es"?"Conozca nuestras soluciones y novedades.":"Conheça nossas soluções e novidades."}</p>
+          <a href={localizeHref(locale,"/contato")} className={styles.productLink}>{locale==="es"?"Hable con Opticom":"Fale com a Opticom"} <ArrowRightIcon /></a>
         </div>
       </div>
       <div className={styles.footerBottom}>
-        <span>
-          © 2026 Opticom Laboratório Óptico. Todos os direitos
-          reservados.
-        </span>
+        <span>{t(locale,"© 2026 Opticom Laboratório Óptico. Todos os direitos reservados.")}</span>
 
         <div className={styles.footerLegal}>
-          <Link href="#">Política de Privacidade</Link>
-          <Link href="#">Termos de Uso</Link>
+          <Link href="#">{t(locale,"Política de Privacidade")}</Link>
+          <Link href="#">{t(locale,"Termos de Uso")}</Link>
         </div>
       </div>
     </footer>
@@ -1506,6 +1413,8 @@ function Footer() {
    ========================================================= */
 
 function VisionTechDaySection() {
+  const locale = useLocale();
+
   return (
     <section
       id="eventos"
@@ -1515,14 +1424,12 @@ function VisionTechDaySection() {
       <div className={styles.sectionContainer}>
         <div className={styles.eventCard}>
           <div className={styles.eventCopy}>
-            <span className={styles.eventEyebrow}>EVENTOS OPTICOM · PRÓXIMA EDIÇÃO</span>
+            <span className={styles.eventEyebrow}>{t(locale,"EVENTOS OPTICOM · PRÓXIMA EDIÇÃO")}</span>
             <h2 id="home-event-title">Vision Tech Day <span>2027</span></h2>
-            <p>Tecnologia, conhecimento e visão de futuro para o mercado óptico.</p>
+            <p>{t(locale,"Tecnologia, conhecimento e visão de futuro para o mercado óptico.")}</p>
           </div>
           <div className={styles.eventAction}>
-            <a href="/visiontechday" className={styles.eventLink}>
-              Conheça o Vision Tech Day
-              <ArrowRightIcon className={styles.eventArrow} />
+            <a href={localizeHref(locale,"/visiontechday")} className={styles.eventLink}>{t(locale,"Conheça o Vision Tech Day")}<ArrowRightIcon className={styles.eventArrow} />
             </a>
           </div>
         </div>
@@ -1532,12 +1439,15 @@ function VisionTechDaySection() {
 }
 
 export default function Opticom() {
+  const locale = useLocale();
+
   return (
     <div className={styles.site}>
       <Header />
       <main>
         <HeroSection />
         <TrustBar />
+        <DualFaceLaunch />
         <ProductsSection />
         <TechnologySection />
         <ProcessSection />

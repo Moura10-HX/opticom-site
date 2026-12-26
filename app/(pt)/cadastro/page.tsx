@@ -4,12 +4,12 @@ import { notFound } from "next/navigation";
 import {previewForHost,registrationEnabled} from "@/lib/cadastro/server";
 import {publicTurnstileSiteKey} from "@/lib/cadastro/turnstile";
 import {configuredDelivery,selectedProvider} from "@/lib/cadastro/delivery";
-import RegistrationForm from "./RegistrationForm";
+import RegistrationForm from "@/app/cadastro/RegistrationForm";
 
 export const dynamic="force-dynamic";
 export const metadata:Metadata={
  title:"Cadastro de clientes",description:"Seja parceiro do Laboratório Óptico Opticom.",
- alternates:{canonical:"/cadastro"},robots:{index:false,follow:false}
+ alternates:{canonical:"/cadastro",languages:{"pt-BR":"/cadastro",es:"/es/cadastro"}},robots:{index:false,follow:false}
 };
 export default async function CadastroPage(){
  const h=await headers();
