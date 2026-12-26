@@ -493,9 +493,9 @@ const products: Product[] = [
    HEADER
    ========================================================= */
 
-export function Header({ productsPage = false, treatmentsPage = false, launchHeader = false }: { productsPage?: boolean; treatmentsPage?: boolean; launchHeader?: boolean }) {
+export function Header({ productsPage = false, treatmentsPage = false, companyPage = false, launchHeader = false }: { productsPage?: boolean; treatmentsPage?: boolean; companyPage?: boolean; launchHeader?: boolean }) {
   const locale = useLocale();
-  const homeSection = (hash: string) => productsPage || treatmentsPage ? "/" + hash : hash;
+  const homeSection = (hash: string) => productsPage || treatmentsPage || companyPage ? "/" + hash : hash;
 
   const [partnerOpen, setPartnerOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -528,7 +528,7 @@ export function Header({ productsPage = false, treatmentsPage = false, launchHea
           className={styles.desktopNav}
           aria-label={t(locale,"Navegação principal")}
         >
-          <Link href={productsPage || treatmentsPage ? "/produtos" : "#produtos"} className={styles.navLink} aria-current={productsPage ? "page" : undefined}>
+          <Link href={productsPage || treatmentsPage || companyPage ? "/produtos" : "#produtos"} className={styles.navLink} aria-current={productsPage ? "page" : undefined}>
             <span>{t(locale,"PRODUTOS")}</span>
             <ChevronDownIcon className={styles.navChevron} />
           </Link>
@@ -661,7 +661,7 @@ export function Header({ productsPage = false, treatmentsPage = false, launchHea
           className={styles.mobileNav}
           aria-label={t(locale,"Navegação móvel")}
         >
-          <Link href={productsPage || treatmentsPage ? "/produtos" : "#produtos"} onClick={closeMenus}>{t(locale,"PRODUTOS")}</Link>
+          <Link href={productsPage || treatmentsPage || companyPage ? "/produtos" : "#produtos"} onClick={closeMenus}>{t(locale,"PRODUTOS")}</Link>
 
           <Link href="/tratamentos" onClick={closeMenus} aria-current={treatmentsPage ? "page" : undefined}>{t(locale,"TRATAMENTOS")}</Link>
 
@@ -1365,7 +1365,7 @@ export function Footer() {
           <h3>EMPRESA</h3>
 
           <Link href="#">{t(locale,"Quem Somos")}</Link>
-          <Link href="#">{t(locale,"Nossa História")}</Link>
+          <Link href="/nossa-historia">{t(locale,"Nossa História")}</Link>
           <Link href="#">{t(locale,"Missão e Valores")}</Link>
           <Link href="#">{t(locale,"Trabalhe Conosco")}</Link>
           <a href={localizeHref(locale,"/visiontechday")}>Vision Tech Day 2027</a>
