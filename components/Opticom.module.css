@@ -614,6 +614,10 @@
   white-space: nowrap;
 }
 
+.trustItem:last-child .trustText span {
+  white-space: normal;
+}
+
 .trustDivider {
   width: 1px;
   height: 42px;
