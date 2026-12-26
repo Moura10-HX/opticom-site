@@ -7,3 +7,5 @@
 
 @media(max-width:520px) { body:has([aria-labelledby="cookie-consent-heading"]) .switcher {bottom: 205px;} }
 @media(max-width:350px) { body:has([aria-labelledby="cookie-consent-heading"]) .switcher {bottom: 265px;} }
+
+@media(max-width:760px) { .switcher.careers { position:absolute;top:100px;bottom:auto;right:8px; } }

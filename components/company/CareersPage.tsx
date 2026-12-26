@@ -3,8 +3,8 @@
 import { Header, Footer } from "@/components/Opticom";
 import { LocalizedLink as Link, useLocale } from "@/lib/i18n";
 import styles from "./CareersPage.module.css";
+import CareersForm from "./CareersForm";
 
-const email = "financeiro@opticom.com.br";
 const copy = {
   pt: {
     home: "Página inicial", page: "Trabalhe Conosco", label: "CARREIRAS · OPTICOM",
@@ -21,9 +21,7 @@ const copy = {
     ],
     notice: "As áreas acima representam possibilidades de atuação, não vagas abertas.",
     applicationLabel: "FAÇA PARTE DA OPTICOM", applicationTitle: "Sua próxima oportunidade pode começar aqui.",
-    applicationText: "Envie seu currículo em PDF e informe a área de interesse na mensagem. Seu currículo será encaminhado diretamente por e-mail à equipe responsável.",
-    mailAction: "Enviar currículo por e-mail", subject: "Trabalhe Conosco | Currículo",
-    privacy: "Não é necessário enviar documentos pessoais nesta etapa. O site não recebe nem armazena seu currículo.",
+    applicationText: "Preencha o formulário e envie seu currículo. Nossa equipe avaliará seu perfil para oportunidades profissionais na Opticom.",
   },
   es: {
     home: "Inicio", page: "Trabaje con nosotros", label: "CARRERAS · OPTICOM",
@@ -40,9 +38,7 @@ const copy = {
     ],
     notice: "Las áreas anteriores representan posibilidades de actividad, no vacantes abiertas.",
     applicationLabel: "FORME PARTE DE OPTICOM", applicationTitle: "Su próxima oportunidad puede comenzar aquí.",
-    applicationText: "Envíe su currículum en PDF e indique el área de interés en el mensaje. Su currículum se enviará directamente por correo electrónico al equipo responsable.",
-    mailAction: "Enviar currículum por correo", subject: "Trabaje con nosotros | Currículum",
-    privacy: "No es necesario enviar documentos personales en esta etapa. El sitio no recibe ni almacena su currículum.",
+    applicationText: "Complete el formulario y envíe su currículum. Nuestro equipo evaluará su perfil para oportunidades profesionales en Opticom.",
   },
 };
 
@@ -96,9 +92,8 @@ function TalentVisual() {
   </svg>;
 }
 
-export default function CareersPage() {
+export default function CareersPage({siteKey}:{siteKey:string|null}) {
   const c = useLocale() === "es" ? copy.es : copy.pt;
-  const mailto = `mailto:${email}?subject=${encodeURIComponent(c.subject)}`;
   return <div className={styles.page}>
     <Header companyPage launchHeader/>
     <main>
@@ -136,13 +131,8 @@ export default function CareersPage() {
       <section id="candidatura" className={styles.apply} aria-labelledby="application-title">
         <div className={styles.wrap}>
           <div className={styles.applyGrid}>
-            <div><p className={styles.eyebrow}>{c.applicationLabel}</p><h2 id="application-title">{c.applicationTitle}</h2></div>
-            <div className={styles.applicationDetails}>
-              <p>{c.applicationText}</p>
-              <a className={styles.primary} href={mailto}>{c.mailAction}<Arrow/></a>
-              <p className={styles.address}>{email}</p>
-              <p className={styles.privacy}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M12 3 20 7v6c0 4-4 7-8 9-4-2-8-5-8-9V7l8-4Z" stroke="currentColor" strokeWidth="1.4"/><path d="m8 12 3 3 5-6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>{c.privacy}</p>
-            </div>
+            <div><p className={styles.eyebrow}>{c.applicationLabel}</p><h2 id="application-title">{c.applicationTitle}</h2><p className={styles.applicationIntro}>{c.applicationText}</p></div>
+            <CareersForm siteKey={siteKey}/>
           </div>
         </div>
       </section>

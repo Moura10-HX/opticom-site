@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
       {source:"/api/cadastro/:path*",headers:registrationHeaders},
       {source:"/contato/:path*",headers:privateFormHeaders},
       {source:"/es/contato/:path*",headers:privateFormHeaders},
+      {source:"/trabalhe-conosco/:path*",headers:privateFormHeaders},
+      {source:"/es/trabalhe-conosco/:path*",headers:privateFormHeaders},
     ];
   },
   experimental:{turbopackPluginRuntimeStrategy:"workerThreads"}

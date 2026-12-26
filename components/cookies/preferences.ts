@@ -43,5 +43,6 @@ export function isPrivatePath(path: string) {
   path = stripLocalePrefix(path);
   return path === "/cadastro" || path.startsWith("/cadastro/") ||
     path === "/contato" || path.startsWith("/contato/") ||
+    path === "/trabalhe-conosco" || path.startsWith("/trabalhe-conosco/") ||
     path === "/politica-de-cookies";
 }
