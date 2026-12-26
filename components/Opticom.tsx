@@ -593,7 +593,7 @@ export function Header({ productsPage = false, launchHeader = false }: { product
 
                     <p>{t(locale,"Sistema tradicional de pedidos integrado ao SAO.")}</p>
 
-                    <a href="http://24.152.17.68:8080/saoweb/index.html" rel="noopener noreferrer" target="_blank">{t(locale,"ACESSAR WEBPEDIDOS")}<ArrowRightIcon />
+                    <a href="http://24.152.17.68:8080/saoweb/index.html" rel="noreferrer">{t(locale,"ACESSAR WEBPEDIDOS")}<ArrowRightIcon />
                     </a>
                   </div>
                 </div>

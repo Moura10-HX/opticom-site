@@ -2195,3 +2195,289 @@
     gap: 10px;
   }
 }
+/* PORTFOLIO · optical system
+   A single visual flow from the product entrance through the two innovations. */
+@font-face {
+  font-family: "Portfolio Space";
+  src: url("/fonts/space-grotesk-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Portfolio Space";
+  src: url("/fonts/space-grotesk-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.hero {
+  --portfolio-night: #071020;
+  min-height: 0;
+  background: transparent;
+  overflow: visible;
+  font-family: "Portfolio Space", Arial, sans-serif;
+}
+.heroInner { min-height: 0; padding: 24px 0 27px; }
+.heroContent { margin-top: 38px; max-width: 750px; }
+.heroContent h1 { font-size: clamp(38px,4.7vw,66px); line-height: 1.02; }
+.heroContent h1 strong { color: #a6e8ff; font-weight: 700; }
+.heroContent p { margin-top: 18px; color: #c6d8ea; }
+.heroGlow { opacity: .28; }
+.lensLarge {
+  top: 16px;
+  right: 8%;
+  width: 390px;
+  height: 224px;
+  border-width: 1.5px;
+  box-shadow: inset 0 0 30px rgba(178,220,255,.18), 0 0 40px rgba(43,132,255,.10);
+}
+.lensSmall { right: -30px; bottom: -100px; opacity: .65; }
+.heroLink { margin-top: 20px; color: #d5f3ff; }
+.catalogIndex { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+.catalogIndex a {
+  display: inline-flex;
+  min-height: 35px;
+  align-items: center;
+  padding: 7px 15px;
+  color: #d2e8fa;
+  border: 1px solid rgba(166,208,247,.28);
+  border-radius: 99px;
+  background: rgba(127,189,244,.06);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background .18s ease, border-color .18s ease;
+}
+.catalogIndex a:hover, .catalogIndex a:focus-visible {
+  border-color: #a6e8ff;
+  background: rgba(127,189,244,.15);
+}
+.progressiveSection {
+  position: relative;
+  padding: 0;
+  background: transparent;
+  font-family: "Portfolio Space", Arial, sans-serif;
+}
+.legacyAnchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
+/* One uninterrupted optical canvas: light and contours cross the former seam.
+   The collection remains a distinct light surface below the two technologies. */
+.portfolioCanvas {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 56% 620px at 83% 320px, rgba(30,68,122,.50) 0%,rgba(12,29,54,.36) 51%,transparent 100%),
+    radial-gradient(ellipse 54% 500px at 70% 790px, rgba(28,59,102,.25), transparent 100%),
+    #071020;
+}
+.portfolioCanvas::before {
+  content: "";
+  position: absolute;
+  width: min(75vw,1100px);
+  height: 230px;
+  top: 386px;
+  right: -10%;
+  z-index: 0;
+  pointer-events: none;
+  background: url("/products/hayamax/dualface-onda-pontos.webp") center/contain no-repeat;
+  transform: rotate(-11deg);
+  opacity: .17;
+  mask-image: radial-gradient(ellipse at 55% 48%, #000 19%,rgba(0,0,0,.72) 43%,transparent 75%);
+}
+.portfolioCanvas .heroBackground {
+  bottom: -145px;
+  mask-image: linear-gradient(180deg, #000 0%, #000 54%, rgba(0,0,0,.65) 72%, transparent 100%);
+}
+.portfolioCanvas .lensSmall { bottom: 25px; opacity: .52; }
+.progressiveShowcase {
+  position: relative;
+  z-index: 1;
+  padding: 22px 0 64px;
+  color: #f3f8ff;
+  background: transparent;
+}
+.progressiveCollection { position: relative; z-index: 2; }
+.progressiveIntro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+.showcaseEyebrow {
+  display: inline-flex; align-items: center; gap: 9px;
+  color: #a6e8ff; font-size: 12px; font-weight: 700; letter-spacing: .14em;
+}
+.showcaseEyebrow i, .innovationBadge i {
+  width: 6px; height: 6px; flex: 0 0 6px;
+  border-radius: 50%; background: #a6e8ff; box-shadow: 0 0 10px #6ac9ff;
+}
+.progressiveIntro h2 {
+  margin: 12px 0 10px; color: #f3f8ff;
+  font-size: clamp(36px, 4vw, 58px); font-weight: 400; letter-spacing: -.05em; line-height: 1.06;
+}
+.progressiveIntro h2 strong { color: #a6e8ff; font-weight: 700; }
+.progressiveIntro p { max-width: 720px; margin: 0; color: #c5d4e7; font-size: 15px; line-height: 1.55; }
+.collectionJump {
+  display: inline-flex; align-items: center; gap: 12px; flex: none;
+  padding: 11px 17px; border: 1px solid #385677; border-radius: 999px;
+  color: #cfe8ff; background: rgba(97,158,223,.06); font-size: 12px; font-weight: 700;
+}
+.collectionJump:hover { border-color: #a6e8ff; color: #fff; }
+.featuredGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.innovationCard {
+  position: relative; min-width: 0; isolation: isolate; overflow: hidden;
+  min-height: 340px; display: flex;
+  border: 1px solid rgba(137,190,238,.25); border-radius: 18px;
+  background: radial-gradient(ellipse at 85% 45%, #163b6c 0%,#0b1c37 45%,#091427 80%);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.innovationCard:hover, .innovationCard:focus-within {
+  transform: translateY(-3px);
+  border-color: rgba(166,232,255,.65);
+  box-shadow: 0 16px 35px rgba(0,0,0,.24);
+}
+.innovationArt { position: absolute; inset: 5% 0 5% 41%; pointer-events: none; z-index: 0; }
+.innovationArt img { object-fit: contain; transition: transform .5s ease; }
+.innovationCard:hover .innovationArt img { transform: scale(1.035); }
+.dualArt { object-position: 80% center; }
+.aiArt {
+  object-position: 70% center;
+  mask-image: radial-gradient(ellipse at 55% 50%,#000 34%,#000 48%,transparent 79%);
+}
+.innovationCard::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg,#091427 0%,rgba(9,20,39,.96) 35%,rgba(9,20,39,.63) 55%,transparent 83%);
+}
+.innovationCopy {
+  position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start;
+  width: 60%; min-width: 0; padding: clamp(22px,2.25vw,32px);
+}
+.innovationBadge {
+  display: inline-flex; gap: 8px; align-items: center;
+  color: #a6e8ff; line-height: 1.4; font-size: 10px; font-weight: 700; letter-spacing: .08em;
+}
+.dualBrand { width: min(100%,220px); margin: 19px 0 12px; }
+.dualBrand img { display: block; width: 100%; height: auto; }
+.aiBrand { margin: 23px 0 14px; color: #f3f8ff; font-size: clamp(29px,2.85vw,43px); line-height: 1; letter-spacing: -.055em; font-weight: 700; }
+.aiBrand span { color: #7ed8ff; }
+.innovationHeadline { font-size: clamp(19px,1.9vw,27px); line-height: 1.12; font-weight: 700; letter-spacing: -.035em; color: #f4f8ff; margin: 0 0 10px; }
+.innovationDescription { font-size: 14px; line-height: 1.55; color: #c3d5e9; margin: 0 0 20px; }
+.innovationLink {
+  display: inline-flex; align-items: center; gap: 16px; margin-top: auto;
+  padding: 11px 15px; background: #eaf5ff; border-radius: 6px;
+  color: #0b2853 !important; font-weight: 700; font-size: 12px;
+}
+.innovationLink svg { width: 17px; height: 17px; transition: transform .18s ease; }
+.innovationLink:hover { background: #a6e8ff; }
+.innovationLink:hover svg { transform: translateX(3px); }
+.progressiveCollection {
+  padding: 64px 0 75px;
+  background: linear-gradient(180deg,#e9f1fc 0%,#f9fbfe 180px,#fff 100%);
+}
+.collectionHeading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.collectionHeading h2 { color: #071a49; font-size: clamp(30px,3vw,45px); margin: 10px 0 0; letter-spacing: -.045em; line-height: 1.05; }
+.collectionHeading p { max-width: 330px; color: #50627a; font-size: 15px; line-height: 1.55; }
+.progressiveGrid { margin-top: 24px; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 14px; }
+.progressiveGrid .productCard { border-radius: 13px; box-shadow: 0 8px 25px rgba(7,26,73,.06); }
+.progressiveGrid .productVisual { height: auto; aspect-ratio: 1.29; }
+.progressiveGrid .productCardContent { padding: 18px 17px 20px; }
+.progressiveGrid .productCardContent h3 { font-size: clamp(17px,1.5vw,22px); }
+.progressiveGrid .productCardContent p { font-size: 13px; margin: 10px 0 0; }
+.progressiveGrid .productLink { font-size: 11px; padding-top: 17px; }
+.collectionJump:focus-visible, .innovationLink:focus-visible, .catalogIndex a:focus-visible, .progressiveGrid .productLink:focus-visible { outline: 2px solid #71c8ff; outline-offset: 4px; }
+@media (max-width: 1199px) {
+  .progressiveGrid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .innovationCopy { width: 65%; }
+  .innovationArt { left: 44%; }
+}
+@media (max-width: 900px) {
+  .heroInner { padding: 23px 0 22px; }
+  .heroContent { margin-top: 32px; max-width: 580px; }
+  .lensLarge { right: -90px; opacity: .34; }
+  .innovationCard { min-height: 360px; }
+  .innovationCopy { width: 75%; padding: 22px; }
+  .innovationArt { left: 38%; opacity: .70; }
+  .innovationCard::after { background: linear-gradient(90deg,#091427 0%,rgba(9,20,39,.94) 42%,rgba(9,20,39,.50) 69%,transparent 100%); }
+  .innovationHeadline { font-size: 23px; }
+  .progressiveGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+  .heroContent h1 { font-size: clamp(36px,10vw,52px); }
+  .heroContent p { font-size: 15px; }
+  .heroInner { padding-bottom: 20px; }
+  .progressiveShowcase { padding: 22px 0 48px; }
+  .portfolioCanvas::before { width: 100vw; right: -40%; top: 360px; opacity: .10; }
+  .portfolioCanvas .heroBackground { bottom: -95px; }
+  .portfolioCanvas .lensSmall { opacity: .25; }
+  .progressiveIntro { display: block; margin-bottom: 20px; }
+  .progressiveIntro p { font-size: 14px; }
+  .collectionJump { margin-top: 14px; }
+  .featuredGrid { grid-template-columns: 1fr; gap: 14px; }
+  .innovationCard { min-height: 315px; }
+  .innovationCopy { width: 68%; padding: 22px; }
+  .innovationArt { left: 43%; opacity: .92; }
+  .innovationHeadline { font-size: 23px; }
+  .innovationDescription { font-size: 13px; }
+  .collectionHeading { display: block; }
+  .collectionHeading p { margin-top: 12px; }
+  .progressiveCollection { padding: 42px 0 48px; }
+}
+@media (max-width: 440px) {
+  .innovationArt { inset: 10% 0 8% 43%; }
+  .innovationCopy { width: 76%; padding: 19px; }
+  .innovationHeadline { font-size: 21px; }
+  .innovationCard::after { background: linear-gradient(90deg,#091427 0%,rgba(9,20,39,.96) 40%,rgba(9,20,39,.58) 70%,transparent); }
+  .progressiveGrid { grid-template-columns: 1fr; gap: 12px; }
+  .progressiveGrid .productCard { display: grid; grid-template-columns: 40% minmax(0,1fr); }
+  .progressiveGrid .productVisual { min-height: 100%; aspect-ratio: auto; }
+  .progressiveGrid .productVisual img { object-fit: cover; }
+  .progressiveGrid .productCardContent { padding: 15px 13px; }
+  .progressiveGrid .productCardContent h3 { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .innovationCard, .innovationArt img, .innovationLink svg { transition: none; }
+  .innovationCard:hover, .innovationCard:hover .innovationArt img { transform: none; }
+}
+
+/* Keep product art and text in independent visual zones, including phones. */
+.progressiveIntro { display: block; }
+.progressiveQuickNav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.progressiveQuickNav .collectionJump { margin-top: 0; min-height: 34px; padding: 7px 14px; }
+.innovationCopy { width: 55%; }
+.innovationArt { inset: 5% 2% 5% 51%; }
+.innovationCard::after { background: linear-gradient(90deg,#091427 0%,#091427 37%,rgba(9,20,39,.75) 51%,transparent 75%); }
+.progressiveCollection { border-radius: 28px 28px 0 0; }
+@media (max-width: 1199px) {
+  .innovationCopy { width: 61%; }
+  .innovationArt { left: 57%; }
+}
+@media (max-width: 900px) {
+  .innovationCopy { width: 64%; }
+  .innovationArt { left: 60%; opacity: 1; }
+}
+@media (max-width: 720px) {
+  .innovationCard { display: flex; flex-direction: column; min-height: 0; }
+  .innovationArt { position: relative; inset: auto; flex: 0 0 174px; width: 100%; opacity: 1; }
+  .innovationArt img { object-position: center; }
+  .innovationCard::after { display: none; }
+  .innovationCopy { width: 100%; padding: 20px 22px 24px; border-top: 1px solid rgba(151,199,240,.14); background: rgba(9,20,39,.36); }
+  .dualBrand { width: 200px; margin: 13px 0 10px; }
+  .aiBrand { margin: 15px 0 12px; font-size: 34px; }
+  .innovationHeadline { font-size: 24px; }
+  .innovationDescription { font-size: 14px; }
+  .progressiveCollection { border-radius: 22px 22px 0 0; }
+}
+/* The OptiVision illustration is square; mask its actual painted area rather
+   than the wider mobile stage, avoiding a visible rectangular image boundary. */
+@media (max-width: 720px) {
+  .innovationArt .aiArt {
+    width: 174px !important;
+    height: 174px !important;
+    inset: 0 auto auto 50% !important;
+    transform: translateX(-50%);
+    mask-image: radial-gradient(ellipse at 50% 50%, #000 40%, #000 50%, transparent 79%);
+  }
+  .innovationCard:hover .innovationArt .aiArt { transform: translateX(-50%) scale(1.035); }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .innovationCard:hover .innovationArt .aiArt { transform: translateX(-50%); }
+}
