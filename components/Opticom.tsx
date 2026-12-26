@@ -493,9 +493,9 @@ const products: Product[] = [
    HEADER
    ========================================================= */
 
-export function Header({ productsPage = false, launchHeader = false }: { productsPage?: boolean; launchHeader?: boolean }) {
+export function Header({ productsPage = false, treatmentsPage = false, launchHeader = false }: { productsPage?: boolean; treatmentsPage?: boolean; launchHeader?: boolean }) {
   const locale = useLocale();
-  const homeSection = (hash: string) => productsPage ? "/" + hash : hash;
+  const homeSection = (hash: string) => productsPage || treatmentsPage ? "/" + hash : hash;
 
   const [partnerOpen, setPartnerOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -528,12 +528,12 @@ export function Header({ productsPage = false, launchHeader = false }: { product
           className={styles.desktopNav}
           aria-label={t(locale,"Navegação principal")}
         >
-          <Link href={productsPage ? "/produtos" : "#produtos"} className={styles.navLink} aria-current={productsPage ? "page" : undefined}>
+          <Link href={productsPage || treatmentsPage ? "/produtos" : "#produtos"} className={styles.navLink} aria-current={productsPage ? "page" : undefined}>
             <span>{t(locale,"PRODUTOS")}</span>
             <ChevronDownIcon className={styles.navChevron} />
           </Link>
 
-          <Link href={homeSection("#tratamentos")} className={styles.navLink}>{t(locale,"TRATAMENTOS")}</Link>
+          <Link href="/tratamentos" className={styles.navLink} aria-current={treatmentsPage ? "page" : undefined}>{t(locale,"TRATAMENTOS")}</Link>
 
           <Link href={homeSection("#tecnologia")} className={styles.navLink}>{t(locale,"TECNOLOGIA")}</Link>
 
@@ -661,9 +661,9 @@ export function Header({ productsPage = false, launchHeader = false }: { product
           className={styles.mobileNav}
           aria-label={t(locale,"Navegação móvel")}
         >
-          <Link href={productsPage ? "/produtos" : "#produtos"} onClick={closeMenus}>{t(locale,"PRODUTOS")}</Link>
+          <Link href={productsPage || treatmentsPage ? "/produtos" : "#produtos"} onClick={closeMenus}>{t(locale,"PRODUTOS")}</Link>
 
-          <Link href={homeSection("#tratamentos")} onClick={closeMenus}>{t(locale,"TRATAMENTOS")}</Link>
+          <Link href="/tratamentos" onClick={closeMenus} aria-current={treatmentsPage ? "page" : undefined}>{t(locale,"TRATAMENTOS")}</Link>
 
           <Link href={homeSection("#tecnologia")} onClick={closeMenus}>{t(locale,"TECNOLOGIA")}</Link>
 
@@ -1279,7 +1279,7 @@ export function ContactSection({siteKey}: {siteKey:string|null}) {
    FOOTER
    ========================================================= */
 
-function Footer() {
+export function Footer() {
   const locale = useLocale();
 
   return (
@@ -1351,11 +1351,11 @@ function Footer() {
         >
           <h3>{t(locale,"TRATAMENTOS")}</h3>
 
-          <Link href="#">{t(locale,"Antirreflexo")}</Link>
-          <Link href="#">Blue Shield</Link>
-          <Link href="#">Sun Active</Link>
-          <Link href="#">Polarizado</Link>
-          <Link href="#">Ver todos</Link>
+          <Link href="/tratamentos#premium">{locale === "es" ? "Antirreflejo Premium" : "Antirreflexo Premium"}</Link>
+          <Link href="/tratamentos#start">Start</Link>
+          <Link href="/tratamentos#safe">Safe</Link>
+          <Link href="/tratamentos#sky">SKY</Link>
+          <Link href="/tratamentos">Ver todos</Link>
         </div>
 
         <div
