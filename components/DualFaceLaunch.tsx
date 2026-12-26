@@ -3,34 +3,39 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import styles from "./DualFaceLaunch.module.css";
 
 const copy = {
   pt: {
-    eyebrow: "HAYAMAX · LANÇAMENTO · JANEIRO DE 2027",
+    eyebrow: "HAYAMAX · LANÇAMENTO JANEIRO 2027",
     logoAlt: "DualFace — Tecnologia inovadora",
-    title: "Duas superfícies. Uma nova perspectiva.",
-    description:
-      "A tecnologia DualFace integra as duas superfícies da lente progressiva freeform para ampliar os campos visuais.",
-    gain: "de ganho, em média*",
-    fields: "Campos intermediário e de perto",
+    title: "Uma tecnologia inovadora",
+    accent: "para superar qualquer desafio.",
+    description: "Hayamax DualFace, conheça e se surpreenda com os resultados.",
     action: "Conheça a DualFace",
-    visualCaption: "ENGENHARIA ÓPTICA · PONTO A PONTO",
-    note: "* Média calculada por mapeamento digital, comparada a lentes freeform sem tecnologia de bloco parabólico.",
+    note: "Representação ilustrativa.",
+    videoLabel: "Animação DualFace: construção e representação dos campos visuais",
+    play: "Reproduzir animação",
+    pause: "Pausar animação",
+    replay: "Reproduzir novamente",
   },
   es: {
-    eyebrow: "HAYAMAX · LANZAMIENTO · ENERO DE 2027",
+    eyebrow: "HAYAMAX · LANZAMIENTO ENERO 2027",
     logoAlt: "DualFace — Tecnología innovadora",
-    title: "Dos superficies. Una nueva perspectiva.",
-    description:
-      "La tecnología DualFace integra las dos superficies de la lente progresiva freeform para ampliar los campos visuales.",
-    gain: "de ganancia, en promedio*",
-    fields: "Campos de visión intermedia y de cerca",
+    title: "Una tecnología innovadora",
+    accent: "para superar cualquier desafío.",
+    description: "Conozca Hayamax DualFace y sorpréndase con los resultados.",
     action: "Conozca DualFace",
-    visualCaption: "INGENIERÍA ÓPTICA · PUNTO A PUNTO",
-    note: "* Promedio calculado mediante mapeo digital, en comparación con lentes freeform sin tecnología de bloque parabólico.",
+    note: "Representación ilustrativa.",
+    videoLabel: "Animación DualFace: construcción y representación de los campos visuales",
+    play: "Reproducir animación",
+    pause: "Pausar animación",
+    replay: "Volver a reproducir",
   },
 };
+
+type Playback = "ready" | "playing" | "paused" | "ended";
 
 export default function DualFaceLaunch({ language }: { language?: string }) {
   const pathname = usePathname();
@@ -39,10 +44,42 @@ export default function DualFaceLaunch({ language }: { language?: string }) {
     : pathname === "/es" || pathname?.startsWith("/es/");
   const t = isSpanish ? copy.es : copy.pt;
   const href = (isSpanish ? "/es" : "") + "/produtos/hayamax-dualface";
+  const media = "/products/hayamax/dualface-home-v4" + (isSpanish ? "-es" : "");
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playback, setPlayback] = useState<Playback>("ready");
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      video.muted = true;
+      void video.play().catch(() => {});
+    }, { threshold: 0.15 });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [media]);
+
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!video.paused && !video.ended) {
+      video.pause();
+      return;
+    }
+    if (video.ended) video.currentTime = 0;
+    void video.play().catch(() => setPlayback("paused"));
+  }
+
+  const control = playback === "playing" ? t.pause : playback === "ended" ? t.replay : t.play;
 
   return (
     <section id="lancamento-dualface" className={styles.section} aria-labelledby="home-dualface-title">
-      <div className={styles.panel}>
+      <div className={styles.inner}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}><span aria-hidden="true" />{t.eyebrow}</p>
           <Image
@@ -52,13 +89,10 @@ export default function DualFaceLaunch({ language }: { language?: string }) {
             alt={t.logoAlt}
             className={styles.mark}
             unoptimized
+            priority
           />
-          <h2 id="home-dualface-title">{t.title}</h2>
+          <h1 id="home-dualface-title">{t.title} <span>{t.accent}</span></h1>
           <p className={styles.description}>{t.description}</p>
-          <div className={styles.stat}>
-            <strong>+30<small>%</small></strong>
-            <p><b>{t.gain}</b><br />{t.fields}</p>
-          </div>
           <Link href={href} prefetch={false} className={styles.cta}>
             {t.action}
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
@@ -66,18 +100,34 @@ export default function DualFaceLaunch({ language }: { language?: string }) {
             </svg>
           </Link>
         </div>
-        <div className={styles.art} aria-hidden="true">
-          <Image
-            src="/products/hayamax/dualface-malha-optica.webp"
-            width={1520}
-            height={1160}
-            sizes="(max-width: 760px) 88vw, (max-width: 1100px) 44vw, 600px"
-            alt=""
-            className={styles.lens}
+        <figure className={styles.art}>
+          <video
+            key={media}
+            id="home-dualface-video"
+            ref={videoRef}
+            className={styles.video}
+            poster={media + ".webp"}
+            src={media + ".mp4"}
+            muted playsInline preload="metadata"
+            width={800} height={746}
+            aria-label={t.videoLabel}
+            onPlay={() => setPlayback("playing")}
+            onPause={() => setPlayback(videoRef.current?.ended ? "ended" : "paused")}
+            onEnded={() => setPlayback("ended")}
           />
-          <span>{t.visualCaption}</span>
-        </div>
-        <p className={styles.note}>{t.note}</p>
+          <figcaption className={styles.controls}>
+            <span className={styles.note}>{t.note}</span>
+            <button type="button" onClick={togglePlayback} className={styles.control}
+              aria-controls="home-dualface-video" aria-label={control}>
+              <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                {playback === "playing" ? <><path d="M7 4v12"/><path d="M13 4v12"/></> :
+                  playback === "ended" ? <><path d="M4.6 5.4A7 7 0 1 1 3 11"/><path d="M3 3v5h5"/></> :
+                    <path d="m7 4 9 6-9 6z" fill="currentColor" stroke="none"/>}
+              </svg>
+              {control}
+            </button>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
