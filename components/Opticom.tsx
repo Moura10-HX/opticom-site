@@ -1354,7 +1354,7 @@ export function Footer() {
           <Link href="/tratamentos#premium">{locale === "es" ? "Antirreflejo Premium" : "Antirreflexo Premium"}</Link>
           <Link href="/tratamentos#start">Start</Link>
           <Link href="/tratamentos#safe">Safe</Link>
-          <Link href="/tratamentos#sky">SKY</Link>
+          <Link href="/tratamentos#sky">Sky</Link>
           <Link href="/tratamentos">Ver todos</Link>
         </div>
 

@@ -277,3 +277,21 @@
   .counterCopy h2 {font-size:28px}
   .counterCopy .contactAction {font-size:13px;padding:12px 14px}
 }
+
+/* A faithful process illustration, integrated with the Premium dark canvas. */
+.processSection {padding:0 0 64px}
+.processGrid {display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5.2vw,78px)}
+.processFigure {min-width:0;margin:0}
+.processImage {width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover;border-radius:16px;border:1px solid rgba(139,177,218,.16)}
+.processFigure figcaption {font-size:11px;line-height:1.55;color:#a7bbd2;margin:9px 0 0}
+.processCopy {min-width:0}
+.processCopy h2 {font-size:clamp(34px,4.2vw,60px);font-weight:400;letter-spacing:-.045em;line-height:1.05;color:#f1f7ff;margin:12px 0 18px}
+.processCopy strong {font-weight:700;color:#e8c982}
+.processCopy p {font-size:16px;color:#bdcfe4;line-height:1.65;max-width:430px;margin:0}
+@media(max-width:800px) {
+  .processGrid {grid-template-columns:1fr;gap:18px}
+  .processSection {padding:0 0 42px}
+  .processCopy h2 {font-size:clamp(33px,7.8vw,48px);margin:9px 0 12px}
+  .processCopy p {font-size:15px}
+  .processImage {border-radius:12px}
+}

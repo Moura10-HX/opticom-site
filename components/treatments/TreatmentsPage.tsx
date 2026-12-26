@@ -133,7 +133,7 @@ function HydroFigure({ es }: { es: boolean }) {
 const standardTreatments = [
   { id:"start", name:"Start", finish:finishes[0], pt:"Antirreflexo de entrada.", es:"Antirreflejo de entrada.", ptDetail:"Opção de entrada da linha de tratamentos Opticom, com residual verde.", esDetail:"Opción de entrada de la línea de tratamientos Opticom, con residual verde." },
   { id:"safe", name:"Safe", finish:finishes[0], pt:"Evolução em camadas.", es:"Evolución en capas.", ptDetail:"Estrutura de camadas superior à do Start, com residual verde.", esDetail:"Estructura de capas superior a la de Start, con residual verde." },
-  { id:"sky", name:"SKY", finish:finishes[1], pt:"Residual azul.", es:"Residual azul.", ptDetail:"Tratamento antirreflexo com acabamento residual azul.", esDetail:"Tratamiento antirreflejo con acabado residual azul." },
+  { id:"sky", name:"Sky", finish:finishes[1], pt:"Residual azul.", es:"Residual azul.", ptDetail:"Tratamento antirreflexo com acabamento residual azul.", esDetail:"Tratamiento antirreflejo con acabado residual azul." },
 ] as const;
 
 export default function TreatmentsPage() {
@@ -156,7 +156,7 @@ export default function TreatmentsPage() {
                 <span className={styles.eyebrow}><i aria-hidden="true"/>{es ? "EXCLUSIVO · HAYAMAX FREEFORM" : "EXCLUSIVO · HAYAMAX FREEFORM"}</span>
                 <h1 id="treatment-title">{es ? "Antirreflejo" : "Antirreflexo"} <span>Premium.</span></h1>
                 <p className={styles.lead}>{es ? "Protección superior. Cuatro colores residuales." : "Proteção superior. Quatro cores residuais."}</p>
-                <p className={styles.description}>{es ? "Desde el antirrayas hasta las capas superhidrofóbicas, una construcción diseñada para ofrecer alta resistencia a rayaduras y limpiezas frecuentes." : "Do antirrisco às camadas super-hidrofóbicas, uma construção desenvolvida para oferecer alta resistência a riscos e a limpezas frequentes."}</p>
+                <p className={styles.description}>{es ? "Transparencia superior y alta resistencia a rayaduras y limpiezas frecuentes, con una construcción multicapa." : "Transparência superior e alta resistência a riscos e a limpezas frequentes, com uma construção multicamadas."}</p>
                 <div className={styles.heroSpecs} aria-label={es ? "Características del Premium" : "Características do Premium"}>
                   <div className={styles.hydroSpec}>
                     <svg width="31" height="36" viewBox="0 0 32 40" fill="none" aria-hidden="true"><path d="M16 3C12 11 4 19 4 26a12 12 0 0 0 24 0c0-7-8-15-12-23Z" stroke="currentColor" strokeWidth="1.6"/><path d="M10 26a6 6 0 0 0 5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
@@ -200,12 +200,27 @@ export default function TreatmentsPage() {
               <div className={styles.technologyCopy}>
                 <span className={styles.goldEyebrow}>{es ? "INGENIERÍA DEL TRATAMIENTO" : "ENGENHARIA DO TRATAMENTO"}</span>
                 <h2 id="technology-title">{es ? "Antirreflejo" : "Antirreflexo"}<br/><strong>{es ? "superhidrofóbico." : "super-hidrofóbico."}</strong></h2>
-                <p>{es ? "Superior al antirreflejo convencional, su construcción de 16 capas integra desde el antirrayas hasta las capas superhidrofóbicas, para las lentes HayaMax Freeform." : "Superior ao antirreflexo convencional, sua construção de 16 camadas integra desde o antirrisco até as camadas super-hidrofóbicas, para as lentes HayaMax Freeform."}</p>
+                <p>{es ? "Superior al antirreflejo convencional, su construcción de 16 capas reúne capas antirrayas, antirreflejo y superhidrofóbicas, con transparencia superior para las lentes HayaMax Freeform." : "Superior ao antirreflexo convencional, sua construção de 16 camadas reúne camadas antirrisco, antirreflexo e super-hidrofóbicas, com transparência superior para as lentes HayaMax Freeform."}</p>
                 <div className={styles.benefitList}>
                   <div><span aria-hidden="true">◇</span><div><h3>{es ? "Resistencia a rayaduras" : "Resistência a riscos"}</h3><p>{es ? "Capas antirrayas para una mayor resistencia." : "Camadas antirrisco para maior resistência."}</p></div></div>
                   <div><span aria-hidden="true">◇</span><div><h3>{es ? "Superhidrofobicidad" : "Super-hidrofobicidade"}</h3><p>{es ? "Capas superhidrofóbicas y alta resistencia a limpiezas frecuentes." : "Camadas super-hidrofóbicas e alta resistência a limpezas frequentes."}</p></div></div>
+                  <div><span aria-hidden="true">◇</span><div><h3>{es ? "Transparencia superior" : "Transparência superior"}</h3><p>{es ? "Capas antirreflejo que reducen los reflejos y realzan la transparencia de las lentes." : "Camadas antirreflexo que reduzem os reflexos e valorizam a transparência das lentes."}</p></div></div>
                   <div id="garantia-premium"><span aria-hidden="true">◇</span><div><h3>{es ? "12 meses de garantía" : "12 meses de garantia"}</h3><p>{es ? "Contra defectos de fabricación. No cubre daños causados por un uso inadecuado durante la limpieza." : "Contra defeitos de fabricação. Não cobre danos decorrentes de uso inadequado durante a limpeza."}</p></div></div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="processo-antirreflexo" className={styles.processSection} aria-labelledby="process-title">
+          <div className={styles.wrap}>
+            <div className={styles.processGrid}>
+              <figure className={styles.processFigure}>
+                <Image src="/products/hayamax/calota-porta-lentes-antirreflexo.webp" width={1536} height={1024} sizes="(max-width: 800px) 95vw, 60vw" className={styles.processImage} unoptimized alt={es ? "Ilustración de una cúpula metálica portalentes con lentes ópticas transparentes posicionadas para el recubrimiento antirreflejo." : "Ilustração de uma calota metálica porta-lentes com lentes ópticas transparentes posicionadas para a aplicação do antirreflexo."}/>
+                <figcaption>{es ? "Imagen ilustrativa." : "Imagem ilustrativa."}</figcaption>
+              </figure>
+              <div className={styles.processCopy}>
+                <span className={styles.goldEyebrow}>{es ? "PROCESO DE APLICACIÓN" : "PROCESSO DE APLICAÇÃO"}</span>
+                <h2 id="process-title">{es ? "Tecnología en" : "Tecnologia em"} <strong>{es ? "cada etapa del proceso." : "cada etapa do processo."}</strong></h2>
               </div>
             </div>
           </div>
