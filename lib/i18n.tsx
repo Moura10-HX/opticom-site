@@ -17,7 +17,7 @@ export function LocalizedLink(props: ComponentProps<typeof NextLink>) {
   const locale = useLocale();
   const pathname = usePathname() || "/";
   const href = typeof props.href === "string" ? localizeHref(locale,props.href) : props.href;
-  const sensitive = (path: string) => /^\/(cadastro|contato)(?:[/?#]|$)/.test(withoutLocale(path));
+  const sensitive = (path: string) => /^\/(cadastro|contato|trabalhe-conosco)(?:[/?#]|$)/.test(withoutLocale(path));
   // Same-page anchors must scroll again even when the fragment is already in the URL.
   // Native anchor navigation handles repeat clicks, keyboard activation and browser history.
   if (typeof href === "string" && (href.startsWith("#") || sensitive(pathname) || sensitive(href))) {

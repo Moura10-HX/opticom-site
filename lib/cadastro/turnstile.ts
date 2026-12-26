@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-export type TurnstileAction = "cnpj_lookup" | "register_submit" | "contact_submit";
+export type TurnstileAction = "cnpj_lookup" | "register_submit" | "contact_submit" | "careers_submit";
 const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const hosts = new Set(["www.opticom.com.br", "opticom.com.br"]);
 const TOKEN_TTL = 300_000;

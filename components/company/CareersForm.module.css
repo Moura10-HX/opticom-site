@@ -1,0 +1,27 @@
+.panel { min-width:0;background:#f8fbff;border:1px solid #d5e5f5;border-radius:15px;padding:27px;color:#142b48;box-shadow:0 19px 50px #0002; }
+.panel h3 { font:700 25px/1.15 "DualFace Space",Arial,sans-serif;letter-spacing:-.035em;color:#173a65;margin:0 0 20px; }
+.panel p { color:#40536b;line-height:1.55;font-size:15px; }
+.fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 13px; }
+.fields label { min-width:0;display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#173a65; }
+.fields .full { grid-column:1/-1; }
+.fields input,.fields select { display:block;width:100%;min-width:0;min-height:44px;padding:10px 11px;font-size:15px;font-family:inherit;color:#112642;background:white;border:1px solid #cfdded;border-radius:6px; }
+.fields input[type=file] { padding:9px; color:#40536b;font-size:13px; }
+.fields input[type=file]::file-selector-button { border:0;background:#e4eef9;border-radius:5px;color:#163a66;font-weight:700;padding:8px;margin-right:7px;cursor:pointer; }
+.fields input:focus,.fields select:focus,.submit:focus-visible,.accept input:focus-visible { outline:2px solid #2775cc;outline-offset:2px; }
+.fileHint { color:#516881;font-size:12px;font-weight:400; }
+.accept { display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.5;color:#40536b;margin-top:17px;cursor:pointer; }
+.accept input { flex:0 0 18px;width:18px;height:18px;accent-color:#1558a7;margin-top:1px; }
+.submit { border:0;border-radius:6px;background:#1558a7;color:white;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:13px 17px;min-height:48px;font-size:15px;font-weight:700;margin-top:17px;cursor:pointer; }
+.submit:hover:not(:disabled) { background:#0d448b; }
+.submit:disabled { background:#d7e4f2;color:#536981;cursor:not-allowed; }
+.panel .error { margin-top:12px;color:#a52b27;font-size:13px; }
+.success { display:inline-flex;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:#dff0ff;color:#1558a7;font-size:24px;margin-bottom:15px; }
+@media(max-width:960px) { .panel { padding:22px; } }
+@media(max-width:760px) { .panel { padding:18px; } .fields { grid-template-columns:minmax(0,1fr);gap:14px; } }
+@media(max-width:350px) { .panel { padding:13px; } .fields input,.fields select{font-size:14px;} }
+
+.filePicker { position:relative;display:flex;align-items:center;gap:8px;min-width:0;min-height:48px;border:1px solid #cfdded;border-radius:6px;padding:8px;background:#fff;overflow:hidden; }
+.filePicker:focus-within { outline:2px solid #2775cc;outline-offset:2px; }
+.filePicker .fileButton { flex:0 0 auto;background:#e4eef9;border-radius:5px;color:#163a66;font-size:12px;font-weight:700;padding:8px; }
+.filePicker .fileName { min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#40536b;font-size:12px;font-weight:400; }
+.filePicker input[type=file] { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer; }
